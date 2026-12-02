@@ -37,7 +37,6 @@
   width: 100%;
   border-radius: 999px;
   background: var(--color-accent);
-  transition: height 80ms linear;
 }
 
 .noTransition {
@@ -57,7 +56,7 @@
   transform: translate(-50%, -50%);
   cursor: grab;
   pointer-events: auto;
-  transition: top 80ms linear, transform 0.2s ease, box-shadow 0.2s ease;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .thumb:hover,

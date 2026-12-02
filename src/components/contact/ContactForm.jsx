@@ -7,7 +7,7 @@ import styles from './ContactForm.module.css';
 
 const initialForm = { name: '', email: '', subject: '', message: '' };
 
-function ContactForm() {
+function ContactForm({ embedded = false }) {
   const [form, setForm] = useState(initialForm);
   const [status, setStatus] = useState('idle');
   const [errorMessage, setErrorMessage] = useState('');
@@ -46,7 +46,7 @@ function ContactForm() {
   ];
 
   return (
-    <form onSubmit={handleSubmit} className={styles.form}>
+    <form onSubmit={handleSubmit} className={`${styles.form} ${embedded ? styles.embedded : ''}`}>
       <div className={styles.fields}>
         {fields.map(({ id, label, type, placeholder }) => (
           <div key={id}>

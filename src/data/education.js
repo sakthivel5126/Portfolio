@@ -1,10 +1,10 @@
 export const education = [
   {
     id: 1,
-    degree: 'BE - Computer Science and Engineering',
-    school: 'Kongu Engineering College',
-    period: 'Current',
-    description: 'CGPA: 8.57',
+    degree: 'SSLC',
+    school: 'Sharanalya International Montessori School',
+    period: 'Completed in 2022',
+    description: 'Percentage: 85.4%',
   },
   {
     id: 2,
@@ -15,9 +15,9 @@ export const education = [
   },
   {
     id: 3,
-    degree: 'SSLC',
-    school: 'Sharanalya International Montessori School',
-    period: 'Completed in 2022',
-    description: 'Percentage: 85.4%',
+    degree: 'BE - Computer Science and Engineering',
+    school: 'Kongu Engineering College',
+    period: 'Current',
+    description: 'CGPA: 8.57',
   },
 ];

@@ -1,6 +1,66 @@
 export const projects = [
   {
     id: 1,
+    title: 'RainWise',
+    description:
+      'AI-powered rainwater harvesting advisor and IoT tank monitoring platform for districts across India.',
+    details: [
+      'Recommends suitable rainwater harvesting structures using client-side Random Forest models.',
+      'Covers 784 districts with rainfall, ENSO vulnerability, sizing, and conservation guidance.',
+      'Supports real-time ESP32 tank monitoring with Express.js and MongoDB Atlas.',
+    ],
+    tech: ['React', 'JavaScript', 'Machine Learning', 'ESP32', 'Express.js', 'MongoDB'],
+    github: 'https://github.com/sakthivel5126/Rainwater-advisory-system-',
+    demo: null,
+    image: null,
+  },
+  {
+    id: 2,
+    title: 'AgriEdge Order Management',
+    description:
+      'Salesforce-based order management solution for agricultural products, inventory, approvals, payments, and deliveries.',
+    details: [
+      'Centralises customer, product, inventory, order, payment, and delivery information.',
+      'Automates approval workflows, validations, notifications, and low-stock visibility.',
+      'Uses Salesforce reports and dashboards to support operational decisions.',
+    ],
+    tech: ['Salesforce', 'Apex', 'Flows', 'CRM', 'Reports & Dashboards'],
+    github: 'https://github.com/sakthivel5126/SalesForce_project',
+    demo: null,
+    image: null,
+  },
+  {
+    id: 3,
+    title: 'Legal AI',
+    description:
+      'AI-powered legal document assistant that extracts structured insights and relevant Indian statutory references.',
+    details: [
+      'Analyses PDF, DOCX, TXT, and pasted contract text for facts, clauses, obligations, and risk indicators.',
+      'Combines a fine-tuned Qwen model with an Indian Acts retrieval engine covering 35,892 legal sections.',
+      'Includes document history, export options, and resilient local or MongoDB-backed persistence.',
+    ],
+    tech: ['React', 'Tailwind CSS', 'FastAPI', 'Express.js', 'Qwen', 'MongoDB'],
+    github: 'https://github.com/sakthivel5126/leagal_AI',
+    demo: null,
+    image: null,
+  },
+  {
+    id: 4,
+    title: 'Food Ordering Application',
+    description:
+      'Food ordering web application inspired by familiar online delivery experiences such as Zomato and Swiggy.',
+    details: [
+      'Recreates a modern food discovery and ordering experience.',
+      'Built as a JavaScript-based web application project.',
+      'Explores the interface patterns used by popular food ordering platforms.',
+    ],
+    tech: ['JavaScript', 'Web Development', 'UI Design'],
+    github: 'https://github.com/sakthivel5126/food_application',
+    demo: null,
+    image: null,
+  },
+  {
+    id: 5,
     title: 'Wastewater Analysis System',
     description:
       'Predicts wastewater quality and recommends suitable treatment steps based on water parameters and pollutant levels.',
@@ -15,7 +75,7 @@ export const projects = [
     image: null,
   },
   {
-    id: 2,
+    id: 6,
     title: 'Notes App',
     description:
       'Flutter notes application built in Android Studio with Firestore-backed note storage.',
@@ -30,7 +90,7 @@ export const projects = [
     image: null,
   },
   {
-    id: 3,
+    id: 7,
     title: 'KEC Clubs and Cells',
     description:
       'College web platform for organizing club and cell activities with separate views for coordinators and students.',
@@ -45,7 +105,7 @@ export const projects = [
     image: null,
   },
   {
-    id: 4,
+    id: 8,
     title: 'OS Project',
     description:
       'Cloud storage allocation demo that shows how memory blocks can be assigned efficiently while reducing fragmentation.',
@@ -60,7 +120,7 @@ export const projects = [
     image: null,
   },
   {
-    id: 5,
+    id: 9,
     title: 'Hotel Table Booking Website',
     description:
       'Basic hotel table-booking website created as an early web development project.',

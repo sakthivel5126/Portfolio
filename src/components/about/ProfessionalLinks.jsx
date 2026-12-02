@@ -2,6 +2,7 @@ import { ExternalLink } from 'lucide-react';
 import { GitHubIcon, LinkedInIcon } from '../ui/BrandIcons';
 import { profile } from '../../data/profile';
 import ScrollReveal from '../ui/ScrollReveal';
+import styles from './ProfessionalLinks.module.css';
 
 function LeetCodeIcon({ size = 22 }) {
   return (
@@ -21,7 +22,7 @@ function ProfessionalLinks() {
   const visibleLinkCards = linkCards.filter((card) => card.href);
 
   return (
-    <div style={{ display: 'grid', gap: '2rem', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))' }}>
+    <div className={styles.grid}>
       {visibleLinkCards.map((card, i) => {
         const Icon = card.icon;
         return (
@@ -30,36 +31,18 @@ function ProfessionalLinks() {
               href={card.href}
               target="_blank"
               rel="noopener noreferrer"
-              style={{
-                display: 'flex',
-                flexDirection: 'column',
-                height: '100%',
-                borderRadius: '1.5rem',
-                border: '1px solid var(--color-border)',
-                background: 'var(--color-surface)',
-                padding: '2rem',
-                boxShadow: 'var(--shadow-soft)',
-                textDecoration: 'none',
-                transition: 'transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease',
-              }}
-              onMouseEnter={(e) => { e.currentTarget.style.transform = 'translateY(-4px)'; e.currentTarget.style.boxShadow = 'var(--shadow-hover)'; e.currentTarget.style.borderColor = 'rgba(45,18,18,0.2)'; }}
-              onMouseLeave={(e) => { e.currentTarget.style.transform = ''; e.currentTarget.style.boxShadow = 'var(--shadow-soft)'; e.currentTarget.style.borderColor = 'var(--color-border)'; }}
+              className={styles.card}
             >
-              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1rem' }}>
-                <div style={{
-                  display: 'flex', alignItems: 'center', justifyContent: 'center',
-                  width: '3rem', height: '3rem',
-                  borderRadius: '0.75rem', background: 'rgba(45, 18, 18, 0.08)',
-                  color: 'var(--color-accent)',
-                }}>
+              <div className={styles.cardHeader}>
+                <div className={styles.icon}>
                   <Icon size={22} />
                 </div>
-                <ExternalLink size={18} style={{ color: 'rgba(95,95,95,0.4)' }} />
+                <ExternalLink size={18} className={styles.externalIcon} />
               </div>
-              <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '1.125rem', fontWeight: 600, color: 'var(--color-primary)' }}>
+              <h3 className={styles.title}>
                 {card.label}
               </h3>
-              <p style={{ marginTop: '0.25rem', fontSize: '0.875rem', color: 'var(--color-muted)' }}>
+              <p className={styles.description}>
                 {card.description}
               </p>
             </a>

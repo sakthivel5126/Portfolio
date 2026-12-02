@@ -95,7 +95,6 @@ function Navbar() {
             window.scrollTo({ top: 0, behavior: 'smooth' });
           }}
         >
-          <span className={styles.logoMark}>{profile.firstName.charAt(0)}</span>
           {profile.firstName}
         </button>
 

@@ -1,0 +1,107 @@
+.timeline {
+  --milestone-size: 2.5rem;
+  width: 100%;
+}
+
+.viewport {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  padding: 0.25rem 0 0.75rem;
+  scrollbar-color: rgba(45, 18, 18, 0.22) transparent;
+  scrollbar-width: thin;
+}
+
+.track {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(var(--timeline-count), minmax(0, 1fr));
+  min-width: var(--timeline-min-width);
+}
+
+.connector {
+  position: absolute;
+  top: calc((var(--milestone-size) - 2px) / 2);
+  left: calc((100% / var(--timeline-count)) / 2);
+  width: calc(100% - (100% / var(--timeline-count)));
+  transform: scaleX(0);
+  transform-origin: left center;
+  border-top: 2px dotted rgba(45, 18, 18, 0.28);
+}
+
+.visible .connector {
+  animation: drawConnector 850ms ease-out forwards;
+}
+
+.entry {
+  position: relative;
+  display: grid;
+  grid-template-rows: var(--milestone-size) auto;
+  min-width: 0;
+  padding: 0 1rem;
+}
+
+.milestone {
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--milestone-size);
+  height: var(--milestone-size);
+  justify-self: center;
+  border: 2px solid var(--color-accent);
+  border-radius: 50%;
+  background: var(--color-white);
+  color: var(--color-accent);
+  box-shadow: 0 0 0 5px var(--color-white);
+  opacity: 0;
+  transform: scale(0.68);
+  transition: transform 240ms ease, background 220ms ease, color 220ms ease, box-shadow 220ms ease;
+  transition-delay: var(--timeline-delay);
+}
+
+.entry:hover .milestone {
+  background: var(--color-accent);
+  color: var(--color-white);
+  box-shadow: 0 0 0 5px var(--color-white), 0 5px 14px rgba(45, 18, 18, 0.16);
+  transform: scale(1.06);
+}
+
+.cardWrap {
+  height: 100%;
+  margin-top: 1.25rem;
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 480ms ease, transform 480ms ease;
+  transition-delay: calc(var(--timeline-delay) + 190ms);
+}
+
+.visible .milestone {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.visible .cardWrap {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@keyframes drawConnector {
+  to { transform: scaleX(1); }
+}
+
+@media (max-width: 767px) {
+  .entry {
+    padding: 0 0.625rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .connector,
+  .milestone,
+  .cardWrap {
+    animation: none;
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}

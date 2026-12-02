@@ -43,6 +43,7 @@ export const skillCategories = [
     id: 'creative-tools',
     title: 'Design & Media Tools',
     skills: [
+      { name: 'Figma' },
       { name: 'Canva' },
       { name: 'Adobe Illustrator' },
       { name: 'Adobe Photoshop' },

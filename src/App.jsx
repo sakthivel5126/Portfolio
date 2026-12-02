@@ -1,16 +1,19 @@
-import { Mail } from 'lucide-react';
+import { useCallback, useState } from 'react';
+import { GraduationCap } from 'lucide-react';
 
 import Navbar        from './components/layout/Navbar';
+import Preloader     from './components/ui/Preloader';
 import ScrollProgress from './components/ui/ScrollProgress';
 import Hero          from './components/home/Hero';
 import SectionHeading from './components/ui/SectionHeading';
 import ScrollReveal  from './components/ui/ScrollReveal';
 import SkillCategoryCard  from './components/about/SkillCategoryCard';
 import EducationCard      from './components/about/EducationCard';
+import HorizontalTimeline from './components/about/HorizontalTimeline';
+import CertificationCarousel from './components/about/CertificationCarousel';
 import ProfessionalLinks  from './components/about/ProfessionalLinks';
-import ProjectCard   from './components/projects/ProjectCard';
+import ProjectCarousel from './components/projects/ProjectCarousel';
 import Timeline           from './components/about/Timeline';
-import CertificationCard  from './components/about/CertificationCard';
 import ResumeViewer       from './components/about/ResumeViewer';
 import ContactForm   from './components/contact/ContactForm';
 
@@ -23,9 +26,19 @@ import { certifications, experience } from './data/certifications';
 import s  from './App.module.css';
 import layout from './styles/shared.module.css';
 
+let hasPreloaderFinished = false;
+
 function App() {
+  const [showPreloader, setShowPreloader] = useState(() => !hasPreloaderFinished);
+
+  const handlePreloaderComplete = useCallback(() => {
+    hasPreloaderFinished = true;
+    setShowPreloader(false);
+  }, []);
+
   return (
     <div className={s.page}>
+      <Preloader isActive={showPreloader} onComplete={handlePreloaderComplete} />
       <ScrollProgress />
       <Navbar />
 
@@ -90,11 +103,12 @@ function App() {
               subtitle="My educational journey and foundations."
               align="center"
             />
-            <div style={{ display: 'grid', gap: '2rem', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))' }}>
-              {education.map((item, i) => (
-                <EducationCard key={item.id} item={item} index={i} />
-              ))}
-            </div>
+            <HorizontalTimeline
+              items={education}
+              icon={GraduationCap}
+              minWidth="52.5rem"
+              renderCard={(item) => <EducationCard item={item} />}
+            />
           </div>
         </section>
 
@@ -117,13 +131,7 @@ function App() {
             <div className={s.credentialsBlock}>
               <h3 className={s.subsectionTitle}>Certifications</h3>
               <p className={s.subsectionSubtitle}>Industry-recognised certifications.</p>
-              <div style={{ display: 'grid', gap: '1.25rem', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))' }}>
-                {certifications.map((cert, i) => (
-                  <ScrollReveal key={cert.id} delay={i * 0.08}>
-                    <CertificationCard cert={cert} />
-                  </ScrollReveal>
-                ))}
-              </div>
+              <CertificationCarousel certifications={certifications} />
             </div>
           </div>
         </section>
@@ -150,13 +158,9 @@ function App() {
               subtitle="Applications and tools I've built — from concept to deployment."
               align="center"
             />
-            <div style={{ display: 'grid', gap: '2rem', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))' }}>
-              {projects.map((project, i) => (
-                <ScrollReveal key={project.id} delay={(i % 3) * 0.08}>
-                  <ProjectCard project={project} />
-                </ScrollReveal>
-              ))}
-            </div>
+            <ScrollReveal>
+              <ProjectCarousel projects={projects} />
+            </ScrollReveal>
           </div>
         </section>
 
@@ -220,33 +224,19 @@ function App() {
               </div>
             </ScrollReveal>
 
-            <div className={s.contactGrid}>
-              <ScrollReveal>
-                <div className={`${layout.card} ${s.contactInfoCard}`}>
+            <ScrollReveal>
+              <div className={`${layout.card} ${s.contactPanel}`}>
+                <div className={s.contactInfoCard}>
                   <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '1.5rem', fontWeight: 600, color: 'var(--color-primary)' }}>
                     Let&apos;s Connect
                   </h3>
                   <p style={{ marginTop: '1rem', fontSize: '1.0625rem', lineHeight: 1.7, color: 'var(--color-muted)' }}>
                     I&apos;m open to collaborations, opportunities, and meaningful conversations.
                   </p>
-                  <div style={{ marginTop: '2rem', borderRadius: '1rem', border: '1px solid var(--color-border)', background: 'var(--color-surface)', padding: '1.5rem' }}>
-                    <p style={{ marginBottom: '0.5rem', fontSize: '0.875rem', fontWeight: 500, textTransform: 'uppercase', letterSpacing: '0.05em', color: 'var(--color-muted)' }}>
-                      Direct Email
-                    </p>
-                    <a href={`mailto:${profile.email}`} className={s.emailRow}>
-                      <span className={s.emailIcon}><Mail size={18} /></span>
-                      <span style={{ fontSize: '0.9375rem', fontWeight: 500, wordBreak: 'break-all' }}>
-                        {profile.email}
-                      </span>
-                    </a>
-                  </div>
                 </div>
-              </ScrollReveal>
-
-              <ScrollReveal delay={0.1}>
-                <ContactForm />
-              </ScrollReveal>
-            </div>
+                <ContactForm embedded />
+              </div>
+            </ScrollReveal>
           </div>
         </section>
 

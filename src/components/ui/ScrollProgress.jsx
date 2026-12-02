@@ -19,7 +19,20 @@ function ScrollProgress() {
   const [progress, setProgress] = useState(0);
   const [isDragging, setIsDragging] = useState(false);
   const trackRef = useRef(null);
+  const fillRef = useRef(null);
+  const thumbRef = useRef(null);
   const skipTrackClick = useRef(false);
+  const progressRef = useRef(0);
+  const draggingRef = useRef(false);
+  const frameRef = useRef(0);
+
+  const renderProgress = useCallback((nextProgress) => {
+    const boundedProgress = Math.min(100, Math.max(0, nextProgress));
+    progressRef.current = boundedProgress;
+
+    if (fillRef.current) fillRef.current.style.height = `${boundedProgress}%`;
+    if (thumbRef.current) thumbRef.current.style.top = `${boundedProgress}%`;
+  }, []);
 
   const getProgressFromPointer = useCallback((clientY) => {
     const track = trackRef.current;
@@ -32,24 +45,31 @@ function ScrollProgress() {
 
   const moveToPointer = useCallback((clientY) => {
     const nextProgress = getProgressFromPointer(clientY);
+    renderProgress(nextProgress);
     setProgress(nextProgress);
     scrollToProgress(nextProgress);
-  }, [getProgressFromPointer]);
+  }, [getProgressFromPointer, renderProgress]);
 
   useEffect(() => {
     const update = () => {
-      if (!isDragging) setProgress(getProgressFromScroll());
+      if (draggingRef.current || frameRef.current) return;
+
+      frameRef.current = window.requestAnimationFrame(() => {
+        frameRef.current = 0;
+        if (!draggingRef.current) renderProgress(getProgressFromScroll());
+      });
     };
 
-    update();
+    renderProgress(getProgressFromScroll());
     window.addEventListener('scroll', update, { passive: true });
     window.addEventListener('resize', update);
 
     return () => {
+      window.cancelAnimationFrame(frameRef.current);
       window.removeEventListener('scroll', update);
       window.removeEventListener('resize', update);
     };
-  }, [isDragging]);
+  }, [renderProgress]);
 
   useEffect(() => {
     if (!isDragging) return undefined;
@@ -63,7 +83,9 @@ function ScrollProgress() {
 
     const stopDragging = () => {
       skipTrackClick.current = true;
+      draggingRef.current = false;
       setIsDragging(false);
+      setProgress(progressRef.current);
       window.setTimeout(() => {
         skipTrackClick.current = false;
       }, 0);
@@ -90,6 +112,7 @@ function ScrollProgress() {
   const startDragging = (event) => {
     event.preventDefault();
     event.stopPropagation();
+    draggingRef.current = true;
     setIsDragging(true);
   };
 
@@ -104,16 +127,16 @@ function ScrollProgress() {
       >
         <span className={styles.track}>
           <span
+            ref={fillRef}
             className={`${styles.fill} ${isDragging ? styles.noTransition : ''}`}
-            style={{ height: `${progress}%` }}
           />
         </span>
       </button>
 
       <button
         type="button"
+        ref={thumbRef}
         className={`${styles.thumb} ${isDragging ? styles.thumbDragging : ''}`}
-        style={{ top: `${progress}%` }}
         onMouseDown={startDragging}
         onTouchStart={startDragging}
         aria-label="Drag to scroll page"

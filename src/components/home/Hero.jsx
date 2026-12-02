@@ -1,12 +1,32 @@
+import { useState } from 'react';
 import { profile } from '../../data/profile';
 import RoleText from './RoleText';
-import ProfileImage from './ProfileImage';
+import InteractiveCharacter from './InteractiveCharacter';
 import AnimatedTextReveal from '../reactbits/AnimatedTextReveal';
 import styles from './Hero.module.css';
 
 function Hero() {
+  const [pointer, setPointer] = useState({ x: 0, y: 0 });
+
+  const handlePointerMove = (event) => {
+    const bounds = event.currentTarget.getBoundingClientRect();
+    const x = ((event.clientX - bounds.left) / bounds.width - 0.5) * 2;
+    const y = ((event.clientY - bounds.top) / bounds.height - 0.5) * 2;
+
+    setPointer({
+      x: Math.max(-1, Math.min(1, x)),
+      y: Math.max(-1, Math.min(1, y)),
+    });
+  };
+
+  const handlePointerLeave = () => setPointer({ x: 0, y: 0 });
+
   return (
-    <div className={styles.section}>
+    <div
+      className={styles.section}
+      onMouseLeave={handlePointerLeave}
+      onMouseMove={handlePointerMove}
+    >
       <div className={styles.glow} />
       <div className={styles.grid}>
         <div className={styles.content}>
@@ -20,7 +40,7 @@ function Hero() {
           <p className={styles.description}>{profile.heroDescription}</p>
         </div>
         <div className={styles.imageCol}>
-          <ProfileImage />
+          <InteractiveCharacter pointer={pointer} />
         </div>
       </div>
     </div>

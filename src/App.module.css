@@ -11,7 +11,7 @@
 
 /* Section backgrounds */
 .sectionSurface { background: var(--color-surface); padding: 5rem 0; }
-.sectionWhite   { background: var(--color-white);   padding: 5rem 0; }
+.sectionWhite   { background: rgba(255, 255, 250, 0.72); padding: 5rem 0; }
 
 .aboutBody {
   padding-top: 0;
@@ -32,8 +32,16 @@
   margin: 0 auto;
 }
 
+.contactPanel {
+  display: grid;
+  gap: 2rem;
+  max-width: 72rem;
+  margin: 0 auto;
+}
+
 @media (min-width: 1024px) {
   .contactGrid { grid-template-columns: 1fr 1.25fr; }
+  .contactPanel { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); }
 }
 
 .credentialsBlock {
@@ -96,6 +104,24 @@
   width: 2.5rem;
   height: 2.5rem;
   border-radius: 0.75rem;
-  background: rgba(45, 18, 18, 0.08);
+  background: rgba(45, 18, 18, 0.1);
   flex-shrink: 0;
+}
+
+@media (max-width: 767px) {
+  .sectionSurface,
+  .sectionWhite { padding: 3.5rem 0; }
+
+  .credentialsBlock { margin-top: 2.5rem; }
+
+  .subsectionTitle { font-size: 1.25rem; }
+
+  .resumeHeader {
+    gap: 1.25rem;
+    padding-bottom: 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .contactGrid { gap: 1.25rem; }
+  .contactPanel { gap: 1.5rem; }
 }
