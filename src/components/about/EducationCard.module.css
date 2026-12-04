@@ -1,11 +1,10 @@
 .card {
   display: flex;
   flex-direction: column;
-  height: 100%;
   border-radius: 0.75rem;
   border: 1px solid var(--color-border);
   background: var(--glass-surface);
-  padding: 2rem;
+  padding: 1.25rem;
   box-shadow: var(--shadow-soft);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
@@ -20,15 +19,22 @@
 
 .header {
   display: flex;
-  gap: 1rem;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.meta {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
 }
 
 .icon {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 3rem;
-  height: 3rem;
+  width: 2.5rem;
+  height: 2.5rem;
   flex-shrink: 0;
   border-radius: 0.5rem;
   background: rgba(45, 18, 18, 0.1);
@@ -49,27 +55,26 @@
 }
 
 .degree {
-  margin-top: 0.25rem;
   font-family: var(--font-display);
-  font-size: 1.25rem;
+  font-size: 1.125rem;
   font-weight: 600;
-  line-height: 1.35;
+  line-height: 1.3;
   color: var(--color-primary);
 }
 
 .school {
   margin-top: 0.25rem;
-  font-size: 0.9375rem;
+  font-size: 0.875rem;
   font-weight: 500;
   line-height: 1.5;
   color: var(--color-muted);
 }
 
 .footer {
-  margin-top: auto;
-  padding-top: 1.25rem;
+  margin-top: 1rem;
+  padding-top: 0.875rem;
   border-top: 1px solid var(--color-border);
-  font-size: 0.9375rem;
-  line-height: 1.7;
+  font-size: 0.875rem;
+  line-height: 1.55;
   color: var(--color-muted);
 }

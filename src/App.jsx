@@ -1,9 +1,9 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { GraduationCap } from 'lucide-react';
+import { Route, Routes, useLocation, useNavigate } from 'react-router-dom';
 
 import Navbar        from './components/layout/Navbar';
 import Preloader     from './components/ui/Preloader';
-import ScrollProgress from './components/ui/ScrollProgress';
 import Hero          from './components/home/Hero';
 import SectionHeading from './components/ui/SectionHeading';
 import ScrollReveal  from './components/ui/ScrollReveal';
@@ -16,6 +16,8 @@ import ProjectCarousel from './components/projects/ProjectCarousel';
 import Timeline           from './components/about/Timeline';
 import ResumeViewer       from './components/about/ResumeViewer';
 import ContactForm   from './components/contact/ContactForm';
+import CertificationsPage from './components/about/CertificationsPage';
+import ProjectsPage from './components/projects/ProjectsPage';
 
 import { profile }       from './data/profile';
 import { education }     from './data/education';
@@ -28,18 +30,57 @@ import layout from './styles/shared.module.css';
 
 let hasPreloaderFinished = false;
 
-function App() {
+function PortfolioHome() {
   const [showPreloader, setShowPreloader] = useState(() => !hasPreloaderFinished);
+  const isInitialLoadRef = useRef(!hasPreloaderFinished);
+  const location = useLocation();
+  const navigate = useNavigate();
 
   const handlePreloaderComplete = useCallback(() => {
     hasPreloaderFinished = true;
     setShowPreloader(false);
   }, []);
 
+  useEffect(() => {
+    if ('scrollRestoration' in window.history) {
+      window.history.scrollRestoration = 'manual';
+    }
+  }, []);
+
+  useEffect(() => {
+    if (!showPreloader && isInitialLoadRef.current) {
+      isInitialLoadRef.current = false;
+      window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+    }
+  }, [showPreloader]);
+
+  useEffect(() => {
+    if (isInitialLoadRef.current) {
+      if (location.hash || location.state?.scrollTo) {
+        navigate('/', { replace: true, state: null });
+      }
+      window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+      return undefined;
+    }
+
+    const targetId = location.state?.scrollTo
+      || (location.hash ? decodeURIComponent(location.hash.slice(1)) : '');
+    if (!targetId) return undefined;
+
+    const frame = window.requestAnimationFrame(() => {
+      const target = document.getElementById(targetId);
+      if (!target) return;
+
+      const top = target.getBoundingClientRect().top + window.scrollY - 72;
+      window.scrollTo({ top, behavior: 'auto' });
+    });
+
+    return () => window.cancelAnimationFrame(frame);
+  }, [location.hash, location.state, navigate]);
+
   return (
     <div className={s.page}>
       <Preloader isActive={showPreloader} onComplete={handlePreloaderComplete} />
-      <ScrollProgress />
       <Navbar />
 
       <main className={s.main}>
@@ -78,7 +119,7 @@ function App() {
         </section>
 
         {/* ── SKILLS ── */}
-        <section id="skills" className={s.sectionSurface}>
+        <section id="skills" className={s.sectionSkills}>
           <div className={layout.container}>
             <SectionHeading
               label="Expertise"
@@ -106,7 +147,7 @@ function App() {
             <HorizontalTimeline
               items={education}
               icon={GraduationCap}
-              minWidth="52.5rem"
+              minWidth="42rem"
               renderCard={(item) => <EducationCard item={item} />}
             />
           </div>
@@ -118,7 +159,7 @@ function App() {
             <SectionHeading
               label="Credentials"
               title="Training & Certifications"
-              subtitle="In-plant training programs and industry certifications."
+              subtitle="Training Programs and Industry Certifications."
               align="center"
             />
 
@@ -136,21 +177,8 @@ function App() {
           </div>
         </section>
 
-        {/* ── PROFESSIONAL LINKS ── */}
-        <section id="links" className={s.sectionWhite}>
-          <div className={layout.container}>
-            <SectionHeading
-              label="Connect"
-              title="Professional Links"
-              subtitle="Find me on these platforms."
-              align="center"
-            />
-            <ProfessionalLinks />
-          </div>
-        </section>
-
         {/* ── PROJECTS ── */}
-        <section id="projects" className={s.sectionSurface}>
+        <section id="projects" className={s.sectionWhite}>
           <div className={layout.containerNarrow}>
             <SectionHeading
               label="Work"
@@ -165,7 +193,7 @@ function App() {
         </section>
 
         {/* ── RESUME ── */}
-        <section id="resume" className={s.sectionWhite}>
+        <section id="resume" className={s.sectionSurface}>
           <div className={layout.containerNarrow}>
             <SectionHeading
               label="Resume"
@@ -185,7 +213,7 @@ function App() {
                       {[profile.email, profile.phone, profile.location].filter(Boolean).join(' | ')}
                     </p>
                   </div>
-                  <ResumeViewer resumePath={profile.resumePath} />
+                  <ResumeViewer resumePaths={profile.resumePaths} />
                 </div>
 
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
@@ -208,7 +236,7 @@ function App() {
         </section>
 
         {/* ── CONTACT ── */}
-        <section id="contact" className={s.sectionSurface}>
+        <section id="contact" className={s.sectionWhite}>
           <div className={layout.container}>
             <ScrollReveal>
               <div style={{ maxWidth: '42rem', margin: '0 auto 3rem', textAlign: 'center' }}>
@@ -225,7 +253,7 @@ function App() {
             </ScrollReveal>
 
             <ScrollReveal>
-              <div className={`${layout.card} ${s.contactPanel}`}>
+              <div id="connect" className={`${layout.card} ${s.contactPanel}`}>
                 <div className={s.contactInfoCard}>
                   <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '1.5rem', fontWeight: 600, color: 'var(--color-primary)' }}>
                     Let&apos;s Connect
@@ -240,10 +268,33 @@ function App() {
           </div>
         </section>
 
+        {/* ── PROFESSIONAL LINKS ── */}
+        <section id="links" className={s.sectionSurface}>
+          <div className={layout.container}>
+            <SectionHeading
+              label="Connect"
+              title="Professional Links"
+              subtitle="Find me on these platforms."
+              align="center"
+            />
+            <ProfessionalLinks />
+          </div>
+        </section>
+
       </main>
 
      
     </div>
+  );
+}
+
+function App() {
+  return (
+    <Routes>
+      <Route path="/" element={<PortfolioHome />} />
+      <Route path="/certifications" element={<CertificationsPage />} />
+      <Route path="/projects" element={<ProjectsPage />} />
+    </Routes>
   );
 }
 

@@ -9,40 +9,44 @@ import styles from './ResumeViewer.module.css';
 
 pdfjsLib.GlobalWorkerOptions.workerSrc = pdfjsWorker;
 
-async function loadPdfPages(resumePath) {
-  const response = await fetch(resumePath);
+async function loadResumePages(resumePaths) {
+  for (const resumePath of resumePaths) {
+    const response = await fetch(resumePath);
+    if (!response.ok) continue;
 
-  if (!response.ok) {
-    throw new Error('Resume file not found.');
+    if (/\.(png|jpe?g|webp)$/i.test(resumePath)) {
+      return [resumePath];
+    }
+
+    const buffer = await response.arrayBuffer();
+    const header = new TextDecoder().decode(buffer.slice(0, 4));
+    if (!header.startsWith('%PDF')) continue;
+
+    const pdf = await pdfjsLib.getDocument({ data: buffer }).promise;
+    const renderedPages = [];
+
+    for (let pageNumber = 1; pageNumber <= pdf.numPages; pageNumber += 1) {
+      const page = await pdf.getPage(pageNumber);
+      const viewport = page.getViewport({ scale: 2.2 });
+      const canvas = document.createElement('canvas');
+      const context = canvas.getContext('2d', { alpha: false });
+
+      canvas.width = viewport.width;
+      canvas.height = viewport.height;
+      context.imageSmoothingEnabled = true;
+      context.imageSmoothingQuality = 'high';
+
+      await page.render({ canvasContext: context, viewport }).promise;
+      renderedPages.push(canvas.toDataURL('image/png'));
+    }
+
+    return renderedPages;
   }
 
-  const buffer = await response.arrayBuffer();
-  const header = new TextDecoder().decode(buffer.slice(0, 4));
-
-  if (!header.startsWith('%PDF')) {
-    throw new Error('Resume file is not a valid PDF.');
-  }
-
-  const pdf = await pdfjsLib.getDocument({ data: buffer }).promise;
-  const renderedPages = [];
-
-  for (let pageNumber = 1; pageNumber <= pdf.numPages; pageNumber += 1) {
-    const page = await pdf.getPage(pageNumber);
-    const viewport = page.getViewport({ scale: 1.45 });
-    const canvas = document.createElement('canvas');
-    const context = canvas.getContext('2d');
-
-    canvas.width = viewport.width;
-    canvas.height = viewport.height;
-
-    await page.render({ canvasContext: context, viewport, canvas }).promise;
-    renderedPages.push(canvas.toDataURL('image/png'));
-  }
-
-  return renderedPages;
+  throw new Error('Resume file not found.');
 }
 
-function ResumeViewer({ resumePath, label = 'View Resume' }) {
+function ResumeViewer({ resumePaths, label = 'View Resume' }) {
   const [isOpen, setIsOpen] = useState(false);
   const [pages, setPages] = useState([]);
   const [useHtmlPreview, setUseHtmlPreview] = useState(false);
@@ -75,7 +79,7 @@ function ResumeViewer({ resumePath, label = 'View Resume' }) {
       setUseHtmlPreview(false);
 
       try {
-        const renderedPages = await loadPdfPages(resumePath);
+        const renderedPages = await loadResumePages(resumePaths);
         if (!cancelled) setPages(renderedPages);
       } catch {
         if (!cancelled) setUseHtmlPreview(true);
@@ -92,7 +96,7 @@ function ResumeViewer({ resumePath, label = 'View Resume' }) {
       setUseHtmlPreview(false);
       setLoading(false);
     };
-  }, [isOpen, resumePath]);
+  }, [isOpen, resumePaths]);
 
   return (
     <>

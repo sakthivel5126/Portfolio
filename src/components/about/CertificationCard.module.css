@@ -138,11 +138,11 @@
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
 }
 
-.certificatePdf {
-  display: block;
-  width: 100%;
-  height: min(72vh, 48rem);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 0.75rem;
-  background: var(--color-white);
+@media (max-width: 640px) {
+  .card { padding: 1.25rem; }
+  .header { gap: 0.75rem; }
+  .icon { width: 2.5rem; height: 2.5rem; }
+  .title { font-size: 1rem; }
+  .imageFrame { width: min(100%, 42rem); }
 }
+

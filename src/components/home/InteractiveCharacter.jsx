@@ -1,9 +1,7 @@
 import bodyTypingImg from '../../assets/character/body_typing_base.png';
 import headFullImg from '../../assets/character/head_full_sclera.png';
 import foregroundOccluderImg from '../../assets/character/foreground_occluder.png';
-import foregroundCollarImg from '../../assets/character/foreground_collar_only.png';
 import rightHandImg from '../../assets/character/right_hand_typing.png';
-import coffeeCupTableImg from '../../assets/character/coffee_cup_table.png';
 import irisLeftImg from '../../assets/character/iris_left.png';
 import irisRightImg from '../../assets/character/iris_right.png';
 import styles from './InteractiveCharacter.module.css';
@@ -36,50 +34,21 @@ function InteractiveCharacter({ pointer }) {
           }}
         >
           <image href={headFullImg} x="0" y="0" width="1024" height="938" />
-          <image
-            href={irisLeftImg}
-            x={494 + irisX}
-            y={239 + irisY}
-            width="18"
-            height="18"
-            className={styles.iris}
-          />
-          <image
-            href={irisRightImg}
-            x={530 + irisX}
-            y={239 + irisY}
-            width="18"
-            height="18"
-            className={styles.iris}
-          />
+          <image href={irisLeftImg} x={494 + irisX} y={239 + irisY} width="18" height="18" />
+          <image href={irisRightImg} x={530 + irisX} y={239 + irisY} width="18" height="18" />
           <image href={foregroundOccluderImg} x="0" y="0" width="1024" height="938" />
           <g className={styles.glasses} aria-hidden="true">
-            <rect x="490" y="238" width="26" height="20" rx="8" />
-            <rect x="526" y="238" width="26" height="20" rx="8" />
-            <path d="M516 248h10" />
-            <path d="M490 244l-7-2M552 244l7-2" />
+            <rect x="490" y="239" width="26" height="20" rx="9" />
+            <rect x="526" y="239" width="26" height="20" rx="9" />
+            <path d="M516 249h10" />
+            <path d="M490 245l-7-2M552 245l7-2" />
           </g>
         </svg>
-
-        <img
-          src={foregroundCollarImg}
-          alt=""
-          aria-hidden="true"
-          className={styles.layer}
-          draggable={false}
-        />
         <img
           src={rightHandImg}
           alt=""
           aria-hidden="true"
           className={`${styles.layer} ${styles.rightHand}`}
-          draggable={false}
-        />
-        <img
-          src={coffeeCupTableImg}
-          alt=""
-          aria-hidden="true"
-          className={`${styles.layer} ${styles.tableCup}`}
           draggable={false}
         />
       </div>

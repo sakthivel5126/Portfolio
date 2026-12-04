@@ -10,8 +10,9 @@
 }
 
 /* Section backgrounds */
-.sectionSurface { background: var(--color-surface); padding: 5rem 0; }
+.sectionSurface { background: var(--color-white); padding: 5rem 0; }
 .sectionWhite   { background: rgba(255, 255, 250, 0.72); padding: 5rem 0; }
+.sectionSkills  { background: var(--color-white); padding: 5rem 0; }
 
 .aboutBody {
   padding-top: 0;
@@ -20,6 +21,7 @@
 /* All sections need scroll-margin so fixed navbar doesn't clip them */
 .aboutSection,
 .sectionSurface,
+.sectionSkills,
 .sectionWhite {
   scroll-margin-top: 72px;
 }
@@ -110,6 +112,7 @@
 
 @media (max-width: 767px) {
   .sectionSurface,
+  .sectionSkills,
   .sectionWhite { padding: 3.5rem 0; }
 
   .credentialsBlock { margin-top: 2.5rem; }

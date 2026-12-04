@@ -12,7 +12,7 @@ export function buildEmailParams(form) {
     from_email: form.email,
     user_name: form.name,
     user_email: form.email,
-    subject: form.subject,
+    subject: 'From Portfolio',
     message: form.message,
     to_email: profile.email,
     reply_to: form.email,

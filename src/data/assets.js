@@ -5,9 +5,9 @@
 // ║      Place your photo at:                            ║
 // ║      public/uploads/photos/profile.jpg               ║
 // ║                                                      ║
-// ║  📄  RESUME (PDF)                                    ║
-// ║      Place your resume at:                           ║
-// ║      public/uploads/resume/Genral_Resume.pdf         ║
+// ║  📄  RESUME (PDF OR IMAGE)                           ║
+// ║      Replace one file inside:                        ║
+// ║      public/uploads/resume/                          ║
 // ║                                                      ║
 // ║  🏅  CERTIFICATIONS                                  ║
 // ║      Place certificate PDFs at:                      ║
@@ -19,6 +19,6 @@ export const uploads = {
   photos: {
     profile: '/uploads/photos/profile.jpg',
   },
-  resume: '/uploads/resume/Genral_Resume.pdf',
+  resume: '/uploads/resume/resume.pdf',
   certifications: '/uploads/certifications',
 };

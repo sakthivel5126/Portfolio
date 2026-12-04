@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import CertificationCard from './CertificationCard';
 import styles from './CertificationCarousel.module.css';
 
@@ -10,7 +11,7 @@ function CertificationCarousel({ certifications }) {
   const currentIndex = Math.min(activeIndex, certifications.length - 1);
   const gap = 20;
   const slideWidth = viewportWidth
-    ? Math.min(360, Math.max(260, viewportWidth * (viewportWidth < 700 ? 0.78 : 0.45)))
+    ? Math.min(360, Math.max(240, viewportWidth * (viewportWidth < 700 ? 0.9 : 0.45)))
     : 0;
   const centerOffset = Math.max(0, (viewportWidth - slideWidth) / 2);
 
@@ -80,6 +81,12 @@ function CertificationCarousel({ certifications }) {
             aria-current={index === currentIndex ? 'true' : undefined}
           />
         ))}
+      </div>
+
+      <div className={styles.allLinkWrap}>
+        <Link className={styles.allLink} to="/certifications">
+          See all certifications
+        </Link>
       </div>
     </div>
   );

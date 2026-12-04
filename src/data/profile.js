@@ -4,6 +4,7 @@ import { resume } from './resume.js';
 export const profile = {
   name: 'Sakthivel V',
   firstName: 'Sakthivel',
+  brandName: "Sakthi's Portfolio",
 
   heroTagline: 'WELCOME TO MY PORTFOLIO',
   heroHeading: "Hi, I'm Sakthivel V",
@@ -28,5 +29,5 @@ export const profile = {
     leetcode: 'https://leetcode.com/u/Sakthivel_5/',
   },
 
-  resumePath: resume.path,
+  resumePaths: resume.paths,
 };

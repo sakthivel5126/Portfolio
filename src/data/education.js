@@ -2,7 +2,7 @@ export const education = [
   {
     id: 1,
     degree: 'SSLC',
-    school: 'Sharanalya International Montessori School',
+    school: 'Sri Chaitanya Techno School',
     period: 'Completed in 2022',
     description: 'Percentage: 85.4%',
   },

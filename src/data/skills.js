@@ -4,7 +4,6 @@ export const skillCategories = [
     title: 'Programming Languages',
     skills: [
       { name: 'C' },
-      { name: 'C++' },
       { name: 'Java' },
       { name: 'Python' },
     ],
@@ -37,6 +36,8 @@ export const skillCategories = [
       { name: 'VS Code' },
       { name: 'Android Studio' },
       { name: 'Colab' },
+      { name: 'Codex' },
+      { name: 'Antigravity' },
     ],
   },
   {

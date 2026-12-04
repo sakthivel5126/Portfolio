@@ -1,8 +1,9 @@
-# Resume Upload
+# Resume Updates
 
-Place your real resume PDF here as `Genral_Resume.pdf`.
+This is the only folder you need when updating the portfolio resume.
 
-Path: `public/uploads/resume/Genral_Resume.pdf`
+1. For the best quality, replace `resume.pdf` with your new PDF.
+2. You can also use one image named `resume.png` or `resume.jpg`.
+3. Keep only one resume file in this folder at a time.
 
-When a valid PDF is present, **View Resume** opens the PDF in the browser.
-If the file is missing or not a valid PDF, the portfolio shows a built-in resume preview instead.
+The **View Resume** button uses the PDF first, then PNG, then JPG. If none is found, the portfolio displays its built-in preview.

@@ -5,7 +5,7 @@ import Button from '../ui/Button';
 import { emailjsConfig, buildEmailParams } from '../../data/emailjs';
 import styles from './ContactForm.module.css';
 
-const initialForm = { name: '', email: '', subject: '', message: '' };
+const initialForm = { name: '', email: '', message: '' };
 
 function ContactForm({ embedded = false }) {
   const [form, setForm] = useState(initialForm);
@@ -42,7 +42,6 @@ function ContactForm({ embedded = false }) {
   const fields = [
     { id: 'name', label: 'Name', type: 'text', placeholder: 'Your name' },
     { id: 'email', label: 'Email', type: 'email', placeholder: 'you@example.com' },
-    { id: 'subject', label: 'Subject', type: 'text', placeholder: 'What is this about?' },
   ];
 
   return (

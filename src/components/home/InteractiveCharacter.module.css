@@ -26,21 +26,21 @@
 }
 
 .glasses {
-  fill: rgba(23, 21, 21, 0.05);
+  fill: rgba(23, 21, 21, 0.04);
   stroke: #171515;
-  stroke-width: 1.8;
+  stroke-width: 1.65;
   stroke-linecap: round;
   stroke-linejoin: round;
+}
+
+.rightHand {
+  transform: none;
 }
 
 .headSvg {
   transform: translate3d(var(--head-x), var(--head-y), 0) rotateX(var(--head-rotate-x)) rotateY(var(--head-rotate-y));
   transform-origin: 50% 35%;
   transition: transform 180ms ease-out;
-}
-
-.rightHand {
-  transform: none;
 }
 
 @media (min-width: 768px) {
@@ -52,7 +52,6 @@
     width: clamp(460px, 51vw, 610px);
     margin: -2.75rem -2.5rem -1.5rem auto;
   }
-
 }
 
 @media (min-width: 1024px) {
@@ -70,8 +69,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .headSvg,
-  .rightHand {
+  .headSvg {
     transition: none;
   }
 }

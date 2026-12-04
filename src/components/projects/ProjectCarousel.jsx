@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import ProjectCard from './ProjectCard';
 import styles from './ProjectCarousel.module.css';
 
@@ -10,7 +11,7 @@ function ProjectCarousel({ projects }) {
   const currentIndex = Math.min(activeIndex, projects.length - 1);
   const gap = 20;
   const slideWidth = viewportWidth
-    ? Math.min(430, Math.max(290, viewportWidth * (viewportWidth < 700 ? 0.84 : 0.52)))
+    ? Math.min(430, Math.max(250, viewportWidth * (viewportWidth < 700 ? 0.9 : 0.52)))
     : 0;
   const centerOffset = Math.max(0, (viewportWidth - slideWidth) / 2);
 
@@ -80,6 +81,12 @@ function ProjectCarousel({ projects }) {
             aria-current={index === currentIndex ? 'true' : undefined}
           />
         ))}
+      </div>
+
+      <div className={styles.allLinkWrap}>
+        <Link className={styles.allLink} to="/projects">
+          See all projects
+        </Link>
       </div>
     </div>
   );

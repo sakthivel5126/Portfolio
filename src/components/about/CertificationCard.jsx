@@ -5,7 +5,6 @@ import styles from './CertificationCard.module.css';
 
 function CertificationCard({ cert }) {
   const [isOpen, setIsOpen] = useState(false);
-  const isPdf = cert.file?.toLowerCase().endsWith('.pdf');
 
   useEffect(() => {
     if (!isOpen) return undefined;
@@ -67,19 +66,11 @@ function CertificationCard({ cert }) {
             className={styles.imageFrame}
             onClick={(event) => event.stopPropagation()}
           >
-            {isPdf ? (
-              <iframe
-                src={cert.file}
-                title={`${cert.name} certificate from ${cert.issuer}`}
-                className={styles.certificatePdf}
-              />
-            ) : (
-              <img
-                src={cert.file}
-                alt={`${cert.name} certificate from ${cert.issuer}`}
-                className={styles.certificateImage}
-              />
-            )}
+            <img
+              src={cert.file}
+              alt={`${cert.name} certificate from ${cert.issuer}`}
+              className={styles.certificateImage}
+            />
           </div>
         </div>,
         document.body,

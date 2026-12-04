@@ -5,11 +5,13 @@ function EducationCard({ item }) {
   return (
     <article className={styles.card}>
       <div className={styles.header}>
-        <div className={styles.icon}>
-          <GraduationCap size={22} strokeWidth={1.75} />
+        <div className={styles.meta}>
+          <div className={styles.icon}>
+            <GraduationCap size={22} strokeWidth={1.75} />
+          </div>
+          <span className={styles.period}>{item.period}</span>
         </div>
         <div className={styles.body}>
-          <span className={styles.period}>{item.period}</span>
           <h3 className={styles.degree}>{item.degree}</h3>
           <p className={styles.school}>{item.school}</p>
         </div>

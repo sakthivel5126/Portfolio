@@ -115,3 +115,13 @@
 .collegeLabel {
   color: var(--color-muted);
 }
+
+@media (max-width: 640px) {
+  .body { padding: 1.25rem; }
+  .title { font-size: 1.125rem; }
+  .desc { font-size: 0.9rem; }
+  .detailList { font-size: 0.8125rem; }
+  .techList { margin: 1rem 0; }
+  .githubLink,
+  .collegeLabel { width: 100%; justify-content: center; }
+}
