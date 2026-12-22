@@ -1,4 +1,4 @@
-import {profile} from '../../data/profile';
+import nightBot from '../home/night-bot.svg';
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import bodyTypingImg from '../../assets/character/body_typing_base.png';
@@ -68,7 +68,7 @@ function NightIntro({isActive,onComplete,onExitComplete}){
     const timer=setTimeout(onComplete,850);
     return ()=>clearTimeout(timer);
   },[isActive,onComplete]);
-  return <AnimatePresence onExitComplete={onExitComplete}>{isActive && <motion.div className="night-intro" exit={{opacity:0}} transition={{duration:.25}}><img className="night-photo" src={profile.profileImage} alt="Sakthivel V"/></motion.div>}</AnimatePresence>
+  return <AnimatePresence onExitComplete={onExitComplete}>{isActive && <motion.div className="night-intro" exit={{opacity:0}} transition={{duration:.25}}><img className="night-photo" src={nightBot} alt="A little robot coding under a crescent moon"/></motion.div>}</AnimatePresence>
 }
 function DayIntro({ isActive, onComplete, onExitComplete }) {
   const prefersReducedMotion = useReducedMotion();
