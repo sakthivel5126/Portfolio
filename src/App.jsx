@@ -18,7 +18,7 @@ import './portfolio.css';
 const ResumeViewer = lazy(() => import('./components/about/ResumeViewer'));
 const sections = [
   ['Home','home'], ['About','about'], ['Skills','skills'], ['Education','education'],
-  ['Experience','experience'], ['Certifications','credentials'], ['Projects','projects'],
+  ['Experience','experience'], ['Certifications','credentials'], ['Badges','badges'], ['Projects','projects'],
   ['Resume','resume'], ['Contact','contact'], ['Coding profiles','links']
 ];
 const resumePath = profile.resumePaths[0];
@@ -93,12 +93,12 @@ function IdentityCard() {
   const dragging=useRef(null);
   const [pos,setPos]=useState({x:0,y:0});
   return <div className="id-wrap"><div className="lanyard" aria-hidden="true"/><div className="id-card" role="group" aria-label="Interactive personal identity card" style={{transform:'translate('+pos.x+'px,'+pos.y+'px) rotateX('+tilt.x+'deg) rotateY('+tilt.y+'deg)'}} onPointerDown={e=>{if(e.target.closest('a'))return;dragging.current={x:e.clientX-pos.x,y:e.clientY-pos.y};e.currentTarget.setPointerCapture(e.pointerId);}} onPointerMove={e=>{if(dragging.current){setPos({x:Math.max(-65,Math.min(65,e.clientX-dragging.current.x)),y:Math.max(-35,Math.min(35,e.clientY-dragging.current.y))});}else{const r=e.currentTarget.getBoundingClientRect();setTilt({x:(.5-(e.clientY-r.top)/r.height)*12,y:((e.clientX-r.left)/r.width-.5)*16});}}} onPointerUp={()=>{dragging.current=null;setPos({x:0,y:0});setTilt({x:0,y:0});}} onPointerCancel={()=>{dragging.current=null;setPos({x:0,y:0});setTilt({x:0,y:0});}} onPointerLeave={()=>{if(!dragging.current)setTilt({x:0,y:0});}}>
-    <div className="id-top"><b>SV.</b><span>DEVELOPER ID</span></div><img src={profile.profileImage} alt="Sakthivel V portrait" loading="lazy"/><strong>{profile.name}</strong><span>Full Stack Developer</span><small>Kongu Engineering College</small><a className="id-link" href={profile.links.github} target="_blank" rel="noreferrer"><Github size={16}/> GitHub profile <ArrowUpRight size={13}/></a>
+    <div className="id-top"><span>DEVELOPER ID</span></div><img src={profile.profileImage} alt="Sakthivel V portrait" loading="lazy"/><strong>{profile.name}</strong><span>Full Stack Developer</span><small>Kongu Engineering College</small><a className="id-link" href={profile.links.github} target="_blank" rel="noreferrer"><Github size={16}/> GitHub profile <ArrowUpRight size={13}/></a>
   </div><small className="id-hint">Drag or move your cursor over the card</small></div>;
 }
 function About() {
   return <section id="about" className="section about-section"><div className="wrap">
-    <Reveal className="about-feature"><div className="about-copy"><div className="eyebrow">About me</div><h2>Meet the person<br/>behind the avatar.</h2><p>I’m Sakthivel, a student at Kongu Engineering College who enjoys building practical applications, solving problems, and exploring how technology can improve everyday life.</p><p>My interests span software development, full-stack projects, AI and user-centered design.</p><div className="about-meta"><span><GraduationCap size={18}/> Kongu Engineering College</span></div><div className="signature" aria-label="Sakthivel V">Sakthivel V.</div></div><div className="portrait"><div className="portrait-name" aria-hidden="true">SAKTHIVEL</div><img src={profile.profileImage} alt="Sakthivel V in a navy suit" loading="lazy"/><div className="portrait-caption"><span>SAKTHIVEL V</span><span>Student · Developer</span></div></div></Reveal>
+    <Reveal className="about-feature"><div className="about-copy"><h2>About me</h2><p>I’m Sakthivel, a student at Kongu Engineering College who enjoys building practical applications, solving problems, and exploring how technology can improve everyday life.</p><p>My interests span software development, full-stack projects, AI and user-centered design.</p><div className="about-meta"><span><GraduationCap size={18}/> Kongu Engineering College</span></div><div className="signature" aria-label="Sakthivel V">Sakthivel V.</div></div><div className="portrait"><img src={profile.profileImage} alt="Sakthivel V in a navy suit" loading="lazy"/></div></Reveal>
     <div className="about-bento"><Reveal className="bento identity-bento"><h3>My developer identity</h3><IdentityCard/></Reveal><Reveal className="bento interests"><div className="eyebrow">What drives me</div><h3>Ideas into working software.</h3><p>Learning continuously through hands-on projects, exploring emerging technology, and building skills for a software development career.</p><a className="text-button" href="#skills">See my skills <ArrowRight size={16}/></a></Reveal></div>
   </div></section>;
 }
@@ -115,8 +115,37 @@ function CertificateGallery({all=false}) {
 const count=certifications.length;
 const step=dir=>setPage(v=>(v+dir+count)%count);
 const visible=all?certifications:[certifications[page]];
-  return <><div className={all?'certificate-grid':'cert-slider'}>{!all&&<button className="icon-btn" aria-label="Previous certificate" onClick={()=>step(-1)}><ChevronLeft/></button>}{visible.map((c,i)=><Reveal className="cert-card" key={c.id} delay={i%4*.06}><button type="button" className="cert-image" onClick={()=>setSelected(c)} aria-label={'View '+c.name}><img loading="lazy" src={c.file} alt={c.name+' certificate'}/><span><Search size={18}/> View</span></button><div className="cert-meta"><Award size={19}/><div><h3>{c.name}</h3><p>{c.issuer} · {c.year}</p></div></div>{c.verificationUrl&&<a className="text-button cert-verify" href={c.verificationUrl} target="_blank" rel="noreferrer">Verification portal <ArrowUpRight size={14}/></a>}</Reveal>)}{!all&&<button className="icon-btn" aria-label="Next certificate" onClick={()=>step(1)}><ChevronRight/></button>}</div>{!all&&<p className="counter" aria-live="polite">{page+1} / {count}</p>}{!all&&<div className="center"><Link className="btn secondary" to="/certifications">All {certifications.length} certifications <ArrowRight size={17}/></Link></div>}{selected&&<Modal title={selected.name} wide onClose={()=>setSelected(null)}><img className="certificate-full" src={selected.file} alt={selected.name+' certificate'}/>{selected.verificationUrl&&<a href={selected.verificationUrl} target="_blank" rel="noreferrer" className="btn secondary">Verification portal <ArrowUpRight size={16}/></a>}</Modal>}</>;
+  return <><div className={all?'certificate-grid':'cert-slider'}>{!all&&<button className="icon-btn" aria-label="Previous certificate" onClick={()=>step(-1)}><ChevronLeft/></button>}{visible.map((c,i)=><Reveal className="cert-card" key={c.id} delay={i%4*.06}><button type="button" className="cert-image" onClick={()=>setSelected(c)} aria-label={'View '+c.name}><img loading="lazy" src={c.file} alt={c.name+' certificate'}/><span><Search size={18}/> View</span></button><div className="cert-meta"><Award size={19}/><div><h3>{c.name}</h3><p>{c.issuer} · {c.year}</p></div></div></Reveal>)}{!all&&<button className="icon-btn" aria-label="Next certificate" onClick={()=>step(1)}><ChevronRight/></button>}</div>{!all&&<p className="counter" aria-live="polite">{page+1} / {count}</p>}{!all&&<div className="center"><Link className="btn secondary" to="/certifications">All {certifications.length} certifications <ArrowRight size={17}/></Link></div>}{selected&&<Modal title={selected.name} wide onClose={()=>setSelected(null)}><img className="certificate-full" src={selected.file} alt={selected.name+' certificate'}/></Modal>}</>;
 }
+const highlights = [
+  ['salesforce-platform-developer', Code2, 'Cloud development'],
+  ['ibm-ai-fundamentals', Zap, 'Artificial intelligence'],
+  ['exploratory-data-analysis', Database, 'Data analysis'],
+  ['human-computer-interaction', Layers3, 'Interaction design'],
+];
+
+function Badges() {
+  const [selected, setSelected] = useState(null);
+  return <Section id="badges" eyebrow="Selected credentials" title="Badges"
+    intro="Choose a badge to see the certificate behind it.">
+    <div className="badge-gallery">
+      {highlights.map(([slug, Icon, topic]) => {
+        const cert = certifications.find(item => item.file.endsWith('/'+slug+'.png'));
+        if (!cert) return null;
+        return <button type="button" className="credential-badge" key={slug}
+          onClick={() => setSelected(cert)} aria-label={'View certificate for '+cert.name}>
+          <span className="badge-emblem"><Icon size={30} aria-hidden="true"/></span>
+          <strong>{topic}</strong><small>{cert.issuer}</small>
+          <span className="badge-open">View certificate <ArrowUpRight size={15}/></span>
+        </button>;
+      })}
+    </div>
+    {selected && <Modal title={selected.name} wide onClose={() => setSelected(null)}>
+      <img className="certificate-full" src={selected.file} alt={selected.name+' certificate'}/>
+    </Modal>}
+  </Section>;
+}
+
 function CodingProfiles(){
   const [stats,setStats]=useState(null);
   const [lc,setLc]=useState(null);
@@ -124,7 +153,7 @@ function CodingProfiles(){
   return <Section id="links" eyebrow="GitHub & LeetCode" title="Coding profiles"><div className="coding-grid">{social.map(({label,href,icon:Icon,handle})=><Reveal className="coding-card" key={label}><div className="coding-top"><Icon size={25}/><a href={href} target="_blank" rel="noreferrer" aria-label={'Open '+label}><ArrowUpRight size={22}/></a></div><h3>{label}</h3><p>{handle}</p>{label==='GitHub'&&stats&&<div className="stats-row"><div><strong>{stats.public_repos}</strong><small>Public repositories</small></div><div><strong>{stats.followers}</strong><small>Followers</small></div></div>}{label==='LeetCode'&&lc&&<div className="stats-row"><div><strong>{lc.solved}</strong><small>Problems solved</small></div><div><strong>{lc.medium}</strong><small>Medium</small></div></div>}<a href={href} target="_blank" rel="noreferrer" className="text-button">View profile <ArrowUpRight size={16}/></a></Reveal>)}</div></Section>;
 }
 function Resume(){return <Section id="resume" eyebrow="Resume" title="A quick look at my experience."><Reveal className="resume-block"><div className="resume-paper"><div className="paper-top"><strong>{profile.name}</strong><span>Software Development</span></div><div className="paper-line"/><b>PROFILE</b><i/><i/><b>TECHNICAL SKILLS</b><i/><i/><b>PROJECTS & EXPERIENCE</b><i/><i/><i/><b>EDUCATION</b><i/><div className="paper-footer"><BookOpen size={17}/> Resume preview</div></div><div><h3>{profile.name}</h3><p>Get my current resume for a concise overview of my skills, education, projects and training.</p><div className="row"><Suspense fallback={<a className="btn secondary" href={resumePath} target="_blank" rel="noreferrer">Open resume</a>}><ResumeViewer resumePaths={profile.resumePaths}/></Suspense><ResumeDownload/></div></div></Reveal></Section>}
-function Contact(){return <Section id="contact" eyebrow="Contact" title="Let’s build something together." intro="Have an internship opportunity, a project idea, or a question? I’d love to hear from you."><Reveal className="contact-layout"><div className="contact-copy"><div className="contact-icon"><Mail size={30}/></div><h3>Send a message</h3><p>I’m happy to discuss opportunities and collaborations.</p><div className="social-row">{social.map(({label,href,icon:Icon})=><a href={href} key={label} target="_blank" rel="noreferrer" aria-label={label}><Icon size={19}/></a>)}</div></div><div className="form-panel"><ContactForm embedded/></div></Reveal></Section>}
+function Contact(){return <Section id="contact" eyebrow="Contact" title="Let’s build something together." intro="Have an internship opportunity, a project idea, or a question? I’d love to hear from you."><Reveal className="contact-layout"><div className="contact-copy"><div className="contact-icon"><Mail size={30}/></div><h3>Send a message</h3><p>I’m happy to discuss opportunities and collaborations.</p></div><div className="form-panel"><ContactForm embedded/></div></Reveal></Section>}
 function BackTop(){
 const [show,setShow]=useState(false);
 useEffect(()=>{const update=()=>setShow(window.scrollY>450);update();window.addEventListener('scroll',update);return()=>window.removeEventListener('scroll',update)},[]);
@@ -227,7 +256,7 @@ function CommandPalette({close,toggleTheme}){
   function run(c){c.action();close();}
   return <Modal title="Quick navigation" onClose={close}><div className="command-search"><Search size={19}/><input autoFocus placeholder="Search for a page or action" value={q} onChange={e=>setQ(e.target.value)} onKeyDown={e=>{if(e.key==='Enter'&&items.length)run(items[0]);}}/></div><div className="command-items">{items.map(c=><button key={c.label} onClick={()=>run(c)}>{c.label}<ArrowRight size={15}/></button>)}{!items.length&&<p>No matching actions.</p>}</div><small>Ctrl / ⌘ + K to open · Esc to close</small></Modal>;
 }
-function Home({theme}){return <main><div id="home"><Hero theme={theme}/></div><About/><Skills/><Education/><Experience/><Section id="credentials" eyebrow="Credentials" title="Certifications"><CertificateGallery/></Section><Section id="projects" eyebrow="Selected work" title="Projects I’ve built." intro="Explore applications across web development, AI, IoT and enterprise software."><ProjectGallery/></Section><Resume/><Contact/><CodingProfiles/></main>}
+function Home({theme}){return <main><div id="home"><Hero theme={theme}/></div><About/><Skills/><Education/><Experience/><Section id="credentials" eyebrow="Credentials" title="Certifications"><CertificateGallery/></Section><Badges/><Section id="projects" eyebrow="Selected work" title="Projects I’ve built." intro="Explore applications across web development, AI, IoT and enterprise software."><ProjectGallery/></Section><Resume/><Contact/><CodingProfiles/></main>}
 function App(){
   const [theme,setTheme]=useState(()=>localStorage.getItem('portfolio-theme')||'light');
   const [command,setCommand]=useState(false);const location=useLocation();
