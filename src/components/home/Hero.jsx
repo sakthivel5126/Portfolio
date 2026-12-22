@@ -1,3 +1,4 @@
+import { LinkedInIcon } from '../ui/BrandIcons';
 import nightBot from '../home/night-bot.svg';
 import { useState } from 'react';
 import { profile } from '../../data/profile';
@@ -39,6 +40,9 @@ function Hero({theme}) {
             <RoleText roles={profile.roles} />
           </div>
           <p className={styles.description}>{profile.heroDescription}</p>
+          <a className="hero-linkedin" href={profile.links.linkedin} target="_blank" rel="noopener noreferrer">
+            <LinkedInIcon size={19}/> Connect on LinkedIn <span aria-hidden="true">&#8599;</span>
+          </a>
         </div>
         <div className={styles.imageCol}>
           {theme==="dark" ? <img className="night-photo" src={nightBot} alt="A little robot coding under a crescent moon"/> : <InteractiveCharacter pointer={pointer} />}
