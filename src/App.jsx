@@ -117,32 +117,48 @@ const step=dir=>setPage(v=>(v+dir+count)%count);
 const visible=all?certifications:[certifications[page]];
   return <><div className={all?'certificate-grid':'cert-slider'}>{!all&&<button className="icon-btn" aria-label="Previous certificate" onClick={()=>step(-1)}><ChevronLeft/></button>}{visible.map((c,i)=><Reveal className="cert-card" key={c.id} delay={i%4*.06}><button type="button" className="cert-image" onClick={()=>setSelected(c)} aria-label={'View '+c.name}><img loading="lazy" src={c.file} alt={c.name+' certificate'}/><span><Search size={18}/> View</span></button><div className="cert-meta"><Award size={19}/><div><h3>{c.name}</h3><p>{c.issuer} · {c.year}</p></div></div></Reveal>)}{!all&&<button className="icon-btn" aria-label="Next certificate" onClick={()=>step(1)}><ChevronRight/></button>}</div>{!all&&<p className="counter" aria-live="polite">{page+1} / {count}</p>}{!all&&<div className="center"><Link className="btn secondary" to="/certifications">All {certifications.length} certifications <ArrowRight size={17}/></Link></div>}{selected&&<Modal title={selected.name} wide onClose={()=>setSelected(null)}><img className="certificate-full" src={selected.file} alt={selected.name+' certificate'}/></Modal>}</>;
 }
-const highlights = [
-  ['salesforce-platform-developer', Code2, 'Cloud development'],
-  ['ibm-ai-fundamentals', Zap, 'Artificial intelligence'],
-  ['exploratory-data-analysis', Database, 'Data analysis'],
-  ['human-computer-interaction', Layers3, 'Interaction design'],
+const badges = [
+  {
+    name: 'Salesforce Certified Platform Developer',
+    issuer: 'Salesforce',
+    image: '/salesforce-developer.png'
+  },
+  {
+    name: '50 Days Badge 2026',
+    issuer: 'LeetCode',
+    image: '/leetcode-50.png',
+    url: profile.links.leetcode,
+    action: 'View profile'
+  },
+  {
+    name: 'Artificial Intelligence Fundamentals',
+    issuer: 'IBM SkillsBuild',
+    image: '/ibm-ai-fundamentals.png',
+    url: 'https://www.credly.com/badges/97f8aea6-0515-494c-b96e-e3a6342ac81e',
+    action: 'View on Credly'
+  },
+  {
+    name: 'Getting Started with Artificial Intelligence',
+    issuer: 'IBM SkillsBuild',
+    image: '/ibm-ai-start.png',
+    url: 'https://www.credly.com/badges/d756ab90-92b8-42fd-a672-cecbdf5bde3c',
+    action: 'View on Credly'
+  }
 ];
 
 function Badges() {
-  const [selected, setSelected] = useState(null);
-  return <Section id="badges" eyebrow="Selected credentials" title="Badges"
-    intro="Choose a badge to see the certificate behind it.">
+  return <Section id="badges" eyebrow="Achievements" title="Badges">
     <div className="badge-gallery">
-      {highlights.map(([slug, Icon, topic]) => {
-        const cert = certifications.find(item => item.file.endsWith('/'+slug+'.png'));
-        if (!cert) return null;
-        return <button type="button" className="credential-badge" key={slug}
-          onClick={() => setSelected(cert)} aria-label={'View certificate for '+cert.name}>
-          <span className="badge-emblem"><Icon size={30} aria-hidden="true"/></span>
-          <strong>{topic}</strong><small>{cert.issuer}</small>
-          <span className="badge-open">View certificate <ArrowUpRight size={15}/></span>
-        </button>;
-      })}
+      {badges.map(({name,issuer,image,url,action}) => (
+        <article className="credential-badge" key={name}>
+          <img className="badge-art" loading="lazy" src={image} alt="" width="140" height="140"/>
+          <strong>{name}</strong>
+          <small>{issuer}</small>
+          {url && <a href={url} target="_blank" rel="noopener noreferrer" className="badge-open"
+            aria-label={action+' - '+name}>{action}<ArrowUpRight size={16}/></a>}
+        </article>
+      ))}
     </div>
-    {selected && <Modal title={selected.name} wide onClose={() => setSelected(null)}>
-      <img className="certificate-full" src={selected.file} alt={selected.name+' certificate'}/>
-    </Modal>}
   </Section>;
 }
 

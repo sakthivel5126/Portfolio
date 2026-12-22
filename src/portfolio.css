@@ -145,10 +145,16 @@ main :is(section[id],#home):focus{outline:none}
 .badge-gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
 .credential-badge{--ink:#3574a2;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;padding:28px 14px 22px;border-radius:22px;border:1px solid var(--line);color:var(--text);background:linear-gradient(160deg,color-mix(in srgb,var(--ink) 10%,var(--surface)),var(--surface) 75%);transition:box-shadow .2s,border-color .2s}
 .credential-badge:nth-child(2){--ink:#7653a6}.credential-badge:nth-child(3){--ink:#227b70}.credential-badge:nth-child(4){--ink:#a95334}
-.credential-badge:is(:hover,:focus-visible){border-color:var(--ink);box-shadow:var(--shadow)}
-.badge-emblem{width:82px;height:90px;clip-path:polygon(50% 0,98% 24%,98% 76%,50% 100%,2% 76%,2% 24%);display:grid;place-items:center;background:linear-gradient(140deg,color-mix(in srgb,var(--ink) 68%,white),var(--ink) 50%,color-mix(in srgb,var(--ink) 70%,black));color:white;margin-bottom:8px}
-.badge-emblem svg{box-sizing:content-box;border:1px solid #ffffff70;border-radius:50%;padding:12px}
+.credential-badge:has(a):is(:hover,:focus-within){border-color:var(--ink);box-shadow:var(--shadow)}
+
+
 .credential-badge small{color:var(--muted);margin-bottom:10px;line-height:1.5}
 .badge-open{margin-top:auto;display:flex;align-items:center;gap:4px;color:var(--accent);font-size:.85rem;font-weight:650}
 @media(max-width:960px){.badge-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:540px){.badge-gallery{grid-template-columns:1fr}.credential-badge{display:grid;grid-template-columns:74px 1fr;text-align:left;padding:16px;gap:4px 12px}.badge-emblem{grid-row:1/4;width:70px;height:78px;margin:0}.credential-badge small{margin:0}}
+@media(max-width:540px){.badge-gallery{grid-template-columns:1fr}.credential-badge{display:grid;grid-template-columns:74px 1fr;text-align:left;padding:16px;gap:4px 12px}.credential-badge small{margin:0}}
+
+.badge-art{display:block;width:140px;height:140px;object-fit:contain;margin:0 auto 10px}
+.credential-badge strong{line-height:1.35;text-wrap:balance}
+.badge-open{padding:8px 10px;border-radius:12px}
+.badge-open:hover,.badge-open:focus-visible{background:var(--accent-bg)}
+@media(max-width:540px){.credential-badge{grid-template-columns:94px minmax(0,1fr)}.badge-art{width:94px;height:104px;grid-row:1/4;margin:0}.badge-open{padding-left:0}}
