@@ -1,3 +1,4 @@
+import nightBot from '../home/night-bot.svg';
 import { useState } from 'react';
 import { profile } from '../../data/profile';
 import RoleText from './RoleText';
@@ -40,7 +41,7 @@ function Hero({theme}) {
           <p className={styles.description}>{profile.heroDescription}</p>
         </div>
         <div className={styles.imageCol}>
-          {theme==="dark" ? <img className="night-photo" src={profile.profileImage} alt="Sakthivel V"/> : <InteractiveCharacter pointer={pointer} />}
+          {theme==="dark" ? <img className="night-photo" src={nightBot} alt="A little robot coding under a crescent moon"/> : <InteractiveCharacter pointer={pointer} />}
         </div>
       </div>
     </div>
