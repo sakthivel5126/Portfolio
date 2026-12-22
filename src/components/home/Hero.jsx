@@ -5,7 +5,7 @@ import InteractiveCharacter from './InteractiveCharacter';
 import AnimatedTextReveal from '../reactbits/AnimatedTextReveal';
 import styles from './Hero.module.css';
 
-function Hero() {
+function Hero({theme}) {
   const [pointer, setPointer] = useState({ x: 0, y: 0 });
 
   const handlePointerMove = (event) => {
@@ -40,7 +40,7 @@ function Hero() {
           <p className={styles.description}>{profile.heroDescription}</p>
         </div>
         <div className={styles.imageCol}>
-          <InteractiveCharacter pointer={pointer} />
+          {theme==="dark" ? <img className="night-photo" src={profile.profileImage} alt="Sakthivel V"/> : <InteractiveCharacter pointer={pointer} />}
         </div>
       </div>
     </div>

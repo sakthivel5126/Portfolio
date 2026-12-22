@@ -16,7 +16,7 @@ function InteractiveCharacter({ pointer }) {
     <div className={styles.wrapper}>
       <div className={styles.stage}>
         <img
-          src={bodyTypingImg}
+          data-avatar-base="" src={bodyTypingImg}
           alt="Illustrated character working on a laptop at a desk"
           className={styles.layer}
           draggable={false}
