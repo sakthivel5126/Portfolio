@@ -20,21 +20,28 @@ function ContactForm({ embedded = false }) {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (status === 'loading') return;
+    const values = { name: form.name.trim(), email: form.email.trim(), message: form.message.trim() };
+    if (!values.name || !values.message || !values.email) {
+      setStatus('error');
+      setErrorMessage('Enter your name, email address and message.');
+      return;
+    }
     setStatus('loading');
     setErrorMessage('');
     try {
       await emailjs.send(
         emailjsConfig.serviceId,
         emailjsConfig.templateId,
-        buildEmailParams(form),
-        emailjsConfig.publicKey
+        buildEmailParams(values),
+        { publicKey: emailjsConfig.publicKey }
       );
       setStatus('success');
       setForm(initialForm);
       setTimeout(() => setStatus('idle'), 6000);
     } catch {
       setStatus('error');
-      setErrorMessage('Something went wrong. Please try again or email directly.');
+      setErrorMessage('Your message could not be sent. Check your connection and try again.');
     }
   };
 
