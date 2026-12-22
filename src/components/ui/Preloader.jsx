@@ -1,3 +1,4 @@
+import {profile} from '../../data/profile';
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import bodyTypingImg from '../../assets/character/body_typing_base.png';
@@ -58,7 +59,18 @@ function evaluateProgressCurve(t) {
   return 51 + 49 * (1 - Math.pow(1 - p, 2.4));
 }
 
-function Preloader({ isActive, onComplete }) {
+function Preloader({dark,...props}) {
+  return dark ? <NightIntro {...props}/> : <DayIntro {...props}/>;
+}
+function NightIntro({isActive,onComplete,onExitComplete}){
+  useEffect(()=>{
+    if(!isActive)return;
+    const timer=setTimeout(onComplete,850);
+    return ()=>clearTimeout(timer);
+  },[isActive,onComplete]);
+  return <AnimatePresence onExitComplete={onExitComplete}>{isActive && <motion.div className="night-intro" exit={{opacity:0}} transition={{duration:.25}}><img className="night-photo" src={profile.profileImage} alt="Sakthivel V"/></motion.div>}</AnimatePresence>
+}
+function DayIntro({ isActive, onComplete, onExitComplete }) {
   const prefersReducedMotion = useReducedMotion();
   const [percent, setPercent] = useState(0);
   const [charReady, setCharReady] = useState(false);
@@ -147,7 +159,7 @@ function Preloader({ isActive, onComplete }) {
   }, [isActive, charReady, prefersReducedMotion, onComplete]);
 
   return (
-    <AnimatePresence>
+    <AnimatePresence onExitComplete={onExitComplete}>
       {isActive && (
         <motion.div
           key="site-preloader"
@@ -176,7 +188,7 @@ function Preloader({ isActive, onComplete }) {
             transition={{ duration: 0.18, ease: 'easeOut' }}
           >
             <div className={styles.characterScene} aria-label="3D character typing at a laptop">
-              <img src={bodyTypingImg} alt="" className={styles.characterLayer} draggable={false} />
+              <img data-avatar-base="" src={bodyTypingImg} alt="" className={styles.characterLayer} draggable={false} />
               <svg viewBox="0 0 1024 938" className={styles.characterLayer} aria-hidden="true">
                 <image href={headFullImg} x="0" y="0" width="1024" height="938" />
                 <image href={irisLeftImg} x="492" y="238" width="24" height="24" />
