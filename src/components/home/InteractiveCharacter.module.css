@@ -34,6 +34,12 @@
 }
 
 .rightHand {
+  /* Exact 72 × 56 patch at (420, 376) in the original 1024 × 938 artwork. */
+  inset: auto;
+  left: 41.015625%;
+  top: 40.0852878465%;
+  width: 7.03125%;
+  height: 5.9701492537%;
   transform: none;
 }
 
