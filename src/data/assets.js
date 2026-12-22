@@ -3,7 +3,7 @@
 // ╠══════════════════════════════════════════════════════╣
 // ║  📷  PROFILE PHOTO                                   ║
 // ║      Place your photo at:                            ║
-// ║      public/uploads/photos/profile.jpg               ║
+// ║      public/uploads/photos/profile-portrait.png               ║
 // ║                                                      ║
 // ║  📄  RESUME (PDF OR IMAGE)                           ║
 // ║      Replace one file inside:                        ║
@@ -17,7 +17,7 @@
 
 export const uploads = {
   photos: {
-    profile: '/uploads/photos/profile.jpg',
+    profile: '/uploads/photos/profile-portrait.png',
   },
   resume: '/uploads/resume/resume.pdf',
   certifications: '/uploads/certifications',
