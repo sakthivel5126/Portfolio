@@ -134,4 +134,33 @@ export const projects = [
     demo: null,
     image: null,
   },
+  {
+    id: 10,
+    title: 'Leave Desk',
+    description: 'Employee leave-management and advisory demo with policy checks and HR review.',
+    details: [
+      'Checks working days, leave balances and overlapping role conflicts before employees submit requests.',
+      'Provides employee and HR dashboards for reviewing submitted leave requests.',
+      'Uses fictional employee records and a sample policy for demonstrations.',
+    ],
+    tech: ['Python', 'Streamlit', 'SQLite', 'LangGraph', 'Groq'],
+    github: null,
+    demo: null,
+    image: null,
+  },
+  {
+    id: 11,
+    title: 'Prep-1000',
+    description: 'Placement preparation website covering programming, core computer science and aptitude.',
+    details: [
+      'Organises practice questions in Java and Python alongside DBMS, OS and computer networks.',
+      'Provides topic search and progress tracking for placement preparation.',
+      'Uses a responsive React interface for study across devices.',
+    ],
+    tech: ['React', 'JavaScript', 'Vercel', 'Google Sign-In'],
+    github: 'https://github.com/sakthivel5126/Prep-1000',
+    demo: null,
+    image: null,
+  },
 ];
+
