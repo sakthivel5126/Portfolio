@@ -36,8 +36,6 @@ export const skillCategories = [
       { name: 'VS Code' },
       { name: 'Android Studio' },
       { name: 'Colab' },
-      { name: 'Codex' },
-      { name: 'Antigravity' },
     ],
   },
   {
@@ -51,5 +49,18 @@ export const skillCategories = [
       { name: 'Adobe Premiere Pro' },
     ],
   },
-  
+  {
+    id: 'ai-agents',
+    title: 'AI Agents & Tools (Familiar)',
+    skills: [
+      { name: 'Codex' },
+      { name: 'GitHub Copilot' },
+      { name: 'Dot' },
+      { name: 'Skydive' },
+      { name: 'Antigravity' },
+      { name: 'Claude' },
+      { name: 'Claude Code' },
+      { name: 'Cursor' },
+    ],
+  },
 ];
