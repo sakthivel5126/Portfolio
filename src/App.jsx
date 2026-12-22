@@ -3,7 +3,7 @@ import { Link, Route, Routes, useLocation, useNavigate } from 'react-router-dom'
 import { ArrowRight, ArrowUpRight, Award, BookOpen, BriefcaseBusiness, Check, Code2, Command, Database, Download, ExternalLink, GraduationCap, Globe2, Layers3, Mail, Menu, Moon, Search, Sun, Terminal, X, Zap } from 'lucide-react';
 import { motion, useReducedMotion } from 'framer-motion';
 import ContactForm from './components/contact/ContactForm';
-import { GitHubIcon as Github, LinkedInIcon as Linkedin } from './components/ui/BrandIcons';
+import { GitHubIcon as Github } from './components/ui/BrandIcons';
 import { profile } from './data/profile';
 import { education } from './data/education';
 import { certifications, experience } from './data/certifications';
@@ -16,7 +16,11 @@ import {ArrowUp,ChevronLeft,ChevronRight} from 'lucide-react';
 import './portfolio.css';
 
 const ResumeViewer = lazy(() => import('./components/about/ResumeViewer'));
-const sections = [['Home','home'],['Projects','projects'],['About','about'],['Experience','experience'],['Skills','skills'],['Contact','contact']];
+const sections = [
+  ['Home','home'], ['About','about'], ['Skills','skills'], ['Education','education'],
+  ['Experience','experience'], ['Certifications','credentials'], ['Projects','projects'],
+  ['Resume','resume'], ['Contact','contact'], ['Coding profiles','links']
+];
 const resumePath = profile.resumePaths[0];
 const projectCategories = {1:'AI / IoT',2:'Salesforce',3:'AI / ML',4:'Web',5:'AI / ML',6:'Mobile',7:'Web',8:'Web',9:'Web',10:'Web',11:'Web'};
 const projectVisuals = {
@@ -36,7 +40,6 @@ const projectVisuals = {
 const skillGroups = [...skillCategories.slice(0,2), {id:'backend',title:'Backend Development',skills:[{name:'Node.js'},{name:'Express.js'},{name:'REST APIs'}]}, ...skillCategories.slice(2)];
 const social = [
   {label:'GitHub',href:profile.links.github,icon:Github,handle:'sakthivel5126'},
-  {label:'LinkedIn',href:profile.links.linkedin,icon:Linkedin,handle:'Sakthivel V'},
   {label:'LeetCode',href:profile.links.leetcode,icon:Code2,handle:'Sakthivel_5'},
 ];
 
@@ -118,10 +121,10 @@ function CodingProfiles(){
   const [stats,setStats]=useState(null);
   const [lc,setLc]=useState(null);
   useEffect(()=>{const c=new AbortController();fetch('https://api.github.com/users/sakthivel5126',{signal:c.signal}).then(r=>{if(!r.ok)throw Error();return r.json();}).then(d=>{if(typeof d.public_repos==='number')setStats(d);}).catch(()=>{});fetch('/api/leetcode',{signal:c.signal}).then(r=>{if(!r.ok)throw Error();return r.json()}).then(d=>{if(typeof d.solved==='number')setLc(d)}).catch(()=>{});return ()=>c.abort();},[]);
-  return <Section id="links" eyebrow="Coding profiles" title="Find me online"><div className="coding-grid">{social.map(({label,href,icon:Icon,handle})=><Reveal className="coding-card" key={label}><div className="coding-top"><Icon size={25}/><a href={href} target="_blank" rel="noreferrer" aria-label={'Open '+label}><ArrowUpRight size={22}/></a></div><h3>{label}</h3><p>{handle}</p>{label==='GitHub'&&stats&&<div className="stats-row"><div><strong>{stats.public_repos}</strong><small>Public repositories</small></div><div><strong>{stats.followers}</strong><small>Followers</small></div></div>}{label==='LeetCode'&&lc&&<div className="stats-row"><div><strong>{lc.solved}</strong><small>Problems solved</small></div><div><strong>{lc.medium}</strong><small>Medium</small></div></div>}<a href={href} target="_blank" rel="noreferrer" className="text-button">View profile <ArrowUpRight size={16}/></a></Reveal>)}</div></Section>;
+  return <Section id="links" eyebrow="GitHub & LeetCode" title="Coding profiles"><div className="coding-grid">{social.map(({label,href,icon:Icon,handle})=><Reveal className="coding-card" key={label}><div className="coding-top"><Icon size={25}/><a href={href} target="_blank" rel="noreferrer" aria-label={'Open '+label}><ArrowUpRight size={22}/></a></div><h3>{label}</h3><p>{handle}</p>{label==='GitHub'&&stats&&<div className="stats-row"><div><strong>{stats.public_repos}</strong><small>Public repositories</small></div><div><strong>{stats.followers}</strong><small>Followers</small></div></div>}{label==='LeetCode'&&lc&&<div className="stats-row"><div><strong>{lc.solved}</strong><small>Problems solved</small></div><div><strong>{lc.medium}</strong><small>Medium</small></div></div>}<a href={href} target="_blank" rel="noreferrer" className="text-button">View profile <ArrowUpRight size={16}/></a></Reveal>)}</div></Section>;
 }
 function Resume(){return <Section id="resume" eyebrow="Resume" title="A quick look at my experience."><Reveal className="resume-block"><div className="resume-paper"><div className="paper-top"><strong>{profile.name}</strong><span>Software Development</span></div><div className="paper-line"/><b>PROFILE</b><i/><i/><b>TECHNICAL SKILLS</b><i/><i/><b>PROJECTS & EXPERIENCE</b><i/><i/><i/><b>EDUCATION</b><i/><div className="paper-footer"><BookOpen size={17}/> Resume preview</div></div><div><h3>{profile.name}</h3><p>Get my current resume for a concise overview of my skills, education, projects and training.</p><div className="row"><Suspense fallback={<a className="btn secondary" href={resumePath} target="_blank" rel="noreferrer">Open resume</a>}><ResumeViewer resumePaths={profile.resumePaths}/></Suspense><ResumeDownload/></div></div></Reveal></Section>}
-function Contact(){return <Section id="contact" eyebrow="Contact" title="Let’s build something together." intro="Have an internship opportunity, a project idea, or a question? I’d love to hear from you."><Reveal className="contact-layout"><div className="contact-copy"><div className="contact-icon"><Mail size={30}/></div><h3>Get in touch</h3><p>I’m happy to discuss opportunities and collaborations.</p><div className="social-row">{social.map(({label,href,icon:Icon})=><a href={href} key={label} target="_blank" rel="noreferrer" aria-label={label}><Icon size={19}/></a>)}</div></div><div className="form-panel"><ContactForm embedded/></div></Reveal></Section>}
+function Contact(){return <Section id="contact" eyebrow="Contact" title="Let’s build something together." intro="Have an internship opportunity, a project idea, or a question? I’d love to hear from you."><Reveal className="contact-layout"><div className="contact-copy"><div className="contact-icon"><Mail size={30}/></div><h3>Send a message</h3><p>I’m happy to discuss opportunities and collaborations.</p><div className="social-row">{social.map(({label,href,icon:Icon})=><a href={href} key={label} target="_blank" rel="noreferrer" aria-label={label}><Icon size={19}/></a>)}</div></div><div className="form-panel"><ContactForm embedded/></div></Reveal></Section>}
 function BackTop(){
 const [show,setShow]=useState(false);
 useEffect(()=>{const update=()=>setShow(window.scrollY>450);update();window.addEventListener('scroll',update);return()=>window.removeEventListener('scroll',update)},[]);
@@ -129,13 +132,97 @@ return show?<button className="backtop" title="Back to top" aria-label="Back to 
 }
 function Header({theme,toggleTheme,onCommand}) {
   const location=useLocation();const [menu,setMenu]=useState(false);const [active,setActive]=useState('home');const [progress,setProgress]=useState(0);
-  useEffect(()=>{const update=()=>{const max=document.documentElement.scrollHeight-window.innerHeight;setProgress(max>0?window.scrollY/max*100:0);let current='home';document.querySelectorAll('main section[id]').forEach(e=>{if(e.getBoundingClientRect().top<=160)current=e.id;});setActive(current);};update();window.addEventListener('scroll',update,{passive:true});window.addEventListener('resize',update);return()=>{window.removeEventListener('scroll',update);window.removeEventListener('resize',update);};},[location.pathname]);
-  const href=id=>location.pathname==='/'?'#'+id:'/#'+id;
-  return <header className="nav-shell"><div className="nav-wrap"><Link className="wordmark" to="/#home" aria-label="Sakthivel portfolio home">SV<span>.</span></Link><nav className={'nav-links '+(menu?'open':'')} aria-label="Main navigation">{sections.map(([label,id])=><a key={id} href={href(id)} className={active===id&&location.pathname==='/'?'active':''} onClick={()=>setMenu(false)}>{label}</a>)}</nav><div className="nav-controls"><button className="icon-btn command-btn" onClick={onCommand} aria-label="Quick navigation"><Command size={17}/></button><button className="icon-btn" onClick={toggleTheme} aria-label={theme==='dark'?'Switch to light mode':'Switch to dark mode'}>{theme==='dark'?<Sun size={20}/>:<Moon size={19}/>}</button><button className="icon-btn menu-btn" onClick={()=>setMenu(v=>!v)} aria-expanded={menu} aria-label="Toggle menu">{menu?<X size={22}/>:<Menu size={22}/>}</button></div><div className="progress-bar" aria-hidden="true" style={{width:progress+'%'}}/></div></header>
+  useEffect(() => {
+    const update = () => {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      setProgress(max > 0 ? Math.min(100, Math.max(0, window.scrollY / max * 100)) : 0);
+      const targets = document.querySelectorAll('main section[id]');
+      let current = 'home';
+      for (const target of targets) {
+        if (target.getBoundingClientRect().top <= 160) current = target.id;
+      }
+      if (max > 0 && window.scrollY >= max - 1 && targets.length) {
+        current = targets[targets.length - 1].id;
+      }
+      setActive(current);
+    };
+    update();
+    window.addEventListener('scroll', update, {passive:true});
+    window.addEventListener('resize', update);
+    return () => {
+      window.removeEventListener('scroll', update);
+      window.removeEventListener('resize', update);
+    };
+  }, [location.pathname]);
+  const [query,setQuery] = useState('');
+  const navigate = useNavigate();
+  const matches = sections.filter(([label]) => label.toLowerCase().includes(query.trim().toLowerCase()));
+  const wrapper = useRef(null);
+  const trigger = useRef(null);
+  useEffect(() => {
+    if (!menu) return;
+    const dismiss = event => {
+      if (!wrapper.current?.contains(event.target)) setMenu(false);
+    };
+    const onKey = event => {
+      if (event.key === 'Escape') {
+        setMenu(false);
+        trigger.current?.focus();
+      }
+      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') setMenu(false);
+    };
+    document.addEventListener('pointerdown', dismiss);
+    document.addEventListener('focusin', dismiss);
+    document.addEventListener('keydown', onKey);
+    return () => {
+      document.removeEventListener('pointerdown', dismiss);
+      document.removeEventListener('focusin', dismiss);
+      document.removeEventListener('keydown', onKey);
+    };
+  }, [menu]);
+
+  return <header className="nav-shell">
+    <div className="nav-wrap">
+      <Link className="wordmark" to="/#home">Sakthi's Portfolio</Link>
+      <div className="nav-controls">
+        <button className="icon-btn command-btn" onClick={onCommand} aria-label="Quick navigation"><Command size={17}/></button>
+        <button className="icon-btn" onClick={toggleTheme} aria-label={theme==='dark'?'Switch to light mode':'Switch to dark mode'}>
+          {theme==='dark'?<Sun size={20}/>:<Moon size={19}/>}
+        </button>
+        <div ref={wrapper}>
+          <button ref={trigger} className="icon-btn menu-btn" onClick={()=>{setQuery('');setMenu(v=>!v)}}
+            aria-controls="portfolio-menu" aria-expanded={menu} aria-label={menu?'Close menu':'Open menu'}>
+            {menu?<X size={22}/>:<Menu size={23}/>}
+          </button>
+          <nav id="portfolio-menu" className="nav-links" inert={!menu} aria-label="Main navigation">
+            <div className="section-search">
+              <label htmlFor="section-query">Go to section</label>
+              <div>
+                <Search size={17} aria-hidden="true"/>
+                <input id="section-query" type="search" autoComplete="off" enterKeyHint="go"
+                  placeholder="Search sections" value={query} onChange={e=>setQuery(e.target.value)}
+                  onKeyDown={e=>{
+                    if (e.key !== 'Enter' || e.nativeEvent.isComposing || !matches.length) return;
+                    e.preventDefault();
+                    setMenu(false);
+                    navigate('/#'+matches[0][1]);
+                  }}/>
+              </div>
+            </div>
+            {!matches.length && <p className="section-empty" role="status">No matching section</p>}
+            {matches.map(([label,id])=><Link key={id} to={'/#'+id}
+              aria-current={active===id && location.pathname==='/'?'location':undefined}
+              onClick={()=>setMenu(false)}>{label}</Link>)}
+          </nav>
+        </div>
+      </div>
+      <div className="progress-bar" aria-hidden="true" style={{width:progress+'%'}}/>
+    </div>
+  </header>
 }
 function CommandPalette({close,toggleTheme}){
   const [q,setQ]=useState('');const navigate=useNavigate();const location=useLocation();
-  const commands=[...sections.map(([label,id])=>({label:'Go to '+label,action:()=>{if(location.pathname==='/'){document.getElementById(id)?.scrollIntoView();}else{navigate('/#'+id)}}})),{label:'Go to Education',action:()=>navigate('/#education')},{label:'View certifications',action:()=>navigate('/certifications')},{label:'Download resume',action:()=>{const a=document.createElement('a');a.href=resumePath;a.download='Sakthivel_V_Resume.pdf';a.click();}},{label:'Switch theme',action:toggleTheme},{label:'Open GitHub',action:()=>window.open(profile.links.github,'_blank','noopener,noreferrer')}];
+  const commands=[...sections.map(([label,id])=>({label:'Go to '+label,action:()=>{if(location.pathname==='/'){document.getElementById(id)?.scrollIntoView();}else{navigate('/#'+id)}}})),{label:'View certifications',action:()=>navigate('/certifications')},{label:'Download resume',action:()=>{const a=document.createElement('a');a.href=resumePath;a.download='Sakthivel_V_Resume.pdf';a.click();}},{label:'Switch theme',action:toggleTheme},{label:'Open GitHub',action:()=>window.open(profile.links.github,'_blank','noopener,noreferrer')}];
   const items=commands.filter(c=>c.label.toLowerCase().includes(q.toLowerCase()));
   function run(c){c.action();close();}
   return <Modal title="Quick navigation" onClose={close}><div className="command-search"><Search size={19}/><input autoFocus placeholder="Search for a page or action" value={q} onChange={e=>setQ(e.target.value)} onKeyDown={e=>{if(e.key==='Enter'&&items.length)run(items[0]);}}/></div><div className="command-items">{items.map(c=><button key={c.label} onClick={()=>run(c)}>{c.label}<ArrowRight size={15}/></button>)}{!items.length&&<p>No matching actions.</p>}</div><small>Ctrl / ⌘ + K to open · Esc to close</small></Modal>;
@@ -148,7 +235,20 @@ function App(){
   const [loading,setLoading]=useState(()=>location.pathname==='/'&&!location.hash);
 const [ready,setReady]=useState(!loading);const finish=useCallback(()=>setLoading(false),[]);
 useEffect(()=>{document.documentElement.dataset.theme=theme;localStorage.setItem('portfolio-theme',theme);document.querySelector('meta[name=theme-color]')?.setAttribute('content',theme==='dark'?'#101218':'#fafbfc');},[theme]);
-  useEffect(()=>{if(location.hash){const id=decodeURIComponent(location.hash.slice(1));requestAnimationFrame(()=>document.getElementById(id)?.scrollIntoView());}else{window.scrollTo({top:0,behavior:'instant'});}},[location.pathname,location.hash]);
+  useEffect(() => {
+    if (!location.hash) {
+      window.scrollTo({top:0,behavior:'instant'});
+      return;
+    }
+    const frame = requestAnimationFrame(() => {
+      const target = document.getElementById(location.hash.slice(1));
+      if (!target) return;
+      target.tabIndex = -1;
+      target.focus({preventScroll:true});
+      target.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [location.key,location.hash]);
   useEffect(()=>{const handle=e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();setCommand(v=>!v);}};window.addEventListener('keydown',handle);return()=>window.removeEventListener('keydown',handle);},[]);
   return <div className='site'><a className="skip-link" href="#projects">Skip to projects</a><Preloader dark={theme==="dark"} isActive={loading} onComplete={finish} onExitComplete={()=>setReady(true)}/>{ready&&<><BackTop/><Header theme={theme} toggleTheme={toggleTheme} onCommand={()=>setCommand(true)}/></>}<Routes><Route path="/" element={<Home theme={theme}/>}/><Route path="/projects" element={<main className="subpage"><Section id="projects" eyebrow="Portfolio" title="All projects" intro="Browse my applications by category."><ProjectGallery all/></Section><div className="wrap return-home"><Link className="btn secondary" to="/">Back home <ArrowRight size={18}/></Link></div></main>}/><Route path="/certifications" element={<main className="subpage"><Section id="credentials" eyebrow="Credentials" title="All certifications"><CertificateGallery all/></Section><div className="wrap return-home"><Link to="/" className="btn secondary">Back home <ArrowRight size={18}/></Link></div></main>}/><Route path="*" element={<main className="subpage wrap"><h1>Page not found</h1><Link to="/">Return home</Link></main>}/></Routes>{command&&<CommandPalette close={()=>setCommand(false)} toggleTheme={toggleTheme}/>}</div>
 }
