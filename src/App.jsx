@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, lazy, Suspense } from 'react';
 import { Link, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
-import { ArrowRight, ArrowUpRight, Award, BookOpen, BriefcaseBusiness, Check, Code2, Command, Database, Download, ExternalLink, GraduationCap, Globe2, Layers3, Mail, Menu, Moon, Search, Sun, Terminal, X, Zap } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Award, BookOpen, BriefcaseBusiness, Check, Code2, Database, Download, ExternalLink, GraduationCap, Globe2, Layers3, Mail, Menu, Moon, Search, Sun, Terminal, X, Zap } from 'lucide-react';
 import { motion, useReducedMotion } from 'framer-motion';
 import ContactForm from './components/contact/ContactForm';
 import { GitHubIcon as Github } from './components/ui/BrandIcons';
@@ -19,7 +19,7 @@ const ResumeViewer = lazy(() => import('./components/about/ResumeViewer'));
 const sections = [
   ['Home','home'], ['About','about'], ['Skills','skills'], ['Education','education'],
   ['Experience','experience'], ['Certifications','credentials'], ['Badges','badges'], ['Projects','projects'],
-  ['Resume','resume'], ['Contact','contact'], ['Coding profiles','links']
+  ['Resume','resume'], ['Contact','contact'], ['Other Profiles','links']
 ];
 const resumePath = profile.resumePaths[0];
 const projectCategories = {1:'AI / IoT',2:'Salesforce',3:'AI / ML',4:'Web',5:'AI / ML',6:'Mobile',7:'Web',8:'Web',9:'Web',10:'Web',11:'Web'};
@@ -163,7 +163,7 @@ function Badges() {
 }
 
 function CodingProfiles(){
-  return <Section id="links" eyebrow="GitHub & LeetCode" title="Coding profiles"><div className="coding-grid">{social.map(({label,href,icon:Icon,handle})=><Reveal className="coding-card" key={label}><div className="coding-top"><Icon size={25}/><a href={href} target="_blank" rel="noreferrer" aria-label={'Open '+label}><ArrowUpRight size={22}/></a></div><h3>{label}</h3><p>{handle}</p><a href={href} target="_blank" rel="noreferrer" className="text-button">View profile <ArrowUpRight size={16}/></a></Reveal>)}</div></Section>;
+  return <Section id="links" eyebrow="GitHub & LeetCode" title="Other Profiles"><div className="coding-grid">{social.map(({label,href,icon:Icon,handle})=><Reveal className="coding-card" key={label}><div className="coding-top"><Icon size={25}/><a href={href} target="_blank" rel="noreferrer" aria-label={'Open '+label}><ArrowUpRight size={22}/></a></div><h3>{label}</h3><p>{handle}</p><a href={href} target="_blank" rel="noreferrer" className="text-button">View profile <ArrowUpRight size={16}/></a></Reveal>)}</div></Section>;
 }
 function Resume(){return <Section id="resume" eyebrow="Resume" title="A quick look at my experience."><Reveal className="resume-block"><div className="resume-paper"><div className="paper-top"><strong>{profile.name}</strong><span>Software Development</span></div><div className="paper-line"/><b>PROFILE</b><i/><i/><b>TECHNICAL SKILLS</b><i/><i/><b>PROJECTS & EXPERIENCE</b><i/><i/><i/><b>EDUCATION</b><i/><div className="paper-footer"><BookOpen size={17}/> Resume preview</div></div><div><h3>{profile.name}</h3><p>Get my current resume for a concise overview of my skills, education, projects and training.</p><div className="row"><Suspense fallback={<a className="btn secondary" href={resumePath} target="_blank" rel="noreferrer">Open resume</a>}><ResumeViewer resumePaths={profile.resumePaths}/></Suspense><ResumeDownload/></div></div></Reveal></Section>}
 function Contact(){return <Section id="contact" eyebrow="Contact" title="Let’s build something together." intro="Have an internship opportunity, a project idea, or a question? I’d love to hear from you."><Reveal className="contact-layout"><div className="contact-copy"><div className="contact-icon"><Mail size={30}/></div><h3>Send a message</h3><p>I’m happy to discuss opportunities and collaborations.</p></div><div className="form-panel"><ContactForm embedded/></div></Reveal></Section>}
@@ -172,7 +172,7 @@ const [show,setShow]=useState(false);
 useEffect(()=>{const update=()=>setShow(window.scrollY>450);update();window.addEventListener('scroll',update);return()=>window.removeEventListener('scroll',update)},[]);
 return show?<button className="backtop" title="Back to top" aria-label="Back to top" onClick={()=>window.scrollTo({top:0})}><ArrowUp/></button>:null
 }
-function Header({theme,toggleTheme,onCommand}) {
+function Header({theme,toggleTheme}) {
   const location=useLocation();const [menu,setMenu]=useState(false);const [active,setActive]=useState('home');const [progress,setProgress]=useState(0);
   useEffect(() => {
     const update = () => {
@@ -227,7 +227,6 @@ function Header({theme,toggleTheme,onCommand}) {
     <div className="nav-wrap">
       <Link className="wordmark" to="/#home">Sakthi's Portfolio</Link>
       <div className="nav-controls">
-        <button className="icon-btn command-btn" onClick={onCommand} aria-label="Quick navigation"><Command size={17}/></button>
         <button className="icon-btn" onClick={toggleTheme} aria-label={theme==='dark'?'Switch to light mode':'Switch to dark mode'}>
           {theme==='dark'?<Sun size={20}/>:<Moon size={19}/>}
         </button>
@@ -292,7 +291,7 @@ useEffect(()=>{document.documentElement.dataset.theme=theme;localStorage.setItem
     return () => cancelAnimationFrame(frame);
   }, [location.key,location.hash]);
   useEffect(()=>{const handle=e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();setCommand(v=>!v);}};window.addEventListener('keydown',handle);return()=>window.removeEventListener('keydown',handle);},[]);
-  return <div className='site'><a className="skip-link" href="#projects">Skip to projects</a><Preloader dark={theme==="dark"} isActive={loading} onComplete={finish} onExitComplete={()=>setReady(true)}/>{ready&&<><BackTop/><Header theme={theme} toggleTheme={toggleTheme} onCommand={()=>setCommand(true)}/></>}<Routes><Route path="/" element={<Home theme={theme}/>}/><Route path="/projects" element={<main className="subpage"><Section id="projects" eyebrow="Portfolio" title="All projects" intro="Browse my applications by category."><ProjectGallery all/></Section><div className="wrap return-home"><Link className="btn secondary" to="/">Back home <ArrowRight size={18}/></Link></div></main>}/><Route path="/certifications" element={<main className="subpage"><Section id="credentials" eyebrow="Credentials" title="All certifications"><CertificateGallery all/></Section><div className="wrap return-home"><Link to="/" className="btn secondary">Back home <ArrowRight size={18}/></Link></div></main>}/><Route path="*" element={<main className="subpage wrap"><h1>Page not found</h1><Link to="/">Return home</Link></main>}/></Routes>{command&&<CommandPalette close={()=>setCommand(false)} toggleTheme={toggleTheme}/>}</div>
+  return <div className='site'><a className="skip-link" href="#projects">Skip to projects</a><Preloader dark={theme==="dark"} isActive={loading} onComplete={finish} onExitComplete={()=>setReady(true)}/>{ready&&<><BackTop/><Header theme={theme} toggleTheme={toggleTheme}/></>}<Routes><Route path="/" element={<Home theme={theme}/>}/><Route path="/projects" element={<main className="subpage"><Section id="projects" eyebrow="Portfolio" title="All projects" intro="Browse my applications by category."><ProjectGallery all/></Section><div className="wrap return-home"><Link className="btn secondary" to="/">Back home <ArrowRight size={18}/></Link></div></main>}/><Route path="/certifications" element={<main className="subpage"><Section id="credentials" eyebrow="Credentials" title="All certifications"><CertificateGallery all/></Section><div className="wrap return-home"><Link to="/" className="btn secondary">Back home <ArrowRight size={18}/></Link></div></main>}/><Route path="*" element={<main className="subpage wrap"><h1>Page not found</h1><Link to="/">Return home</Link></main>}/></Routes>{command&&<CommandPalette close={()=>setCommand(false)} toggleTheme={toggleTheme}/>}</div>
 }
 export default App;
 
