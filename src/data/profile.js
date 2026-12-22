@@ -24,7 +24,7 @@ export const profile = {
   location: 'Erode, Tamil Nadu.',
 
   links: {
-    linkedin: 'https://www.linkedin.com/in/sakthivel-v-366b7429a',
+    linkedin: 'https://www.linkedin.com/in/sakthivel5126',
     github: 'https://github.com/sakthivel5126',
     leetcode: 'https://leetcode.com/u/Sakthivel_5/',
   },
