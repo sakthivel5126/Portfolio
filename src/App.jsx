@@ -39,8 +39,8 @@ const projectVisuals = {
 
 const skillGroups = [...skillCategories.slice(0,2), {id:'backend',title:'Backend Development',skills:[{name:'Node.js'},{name:'Express.js'},{name:'REST APIs'}]}, ...skillCategories.slice(2)];
 const social = [
-  {label:'GitHub',href:profile.links.github,icon:Github,handle:'sakthivel5126'},
-  {label:'LeetCode',href:profile.links.leetcode,icon:Code2,handle:'Sakthivel_5'},
+  {label:'GitHub',href:profile.links.github,icon:Github},
+  {label:'LeetCode',href:profile.links.leetcode,icon:Code2},
 ];
 
 function Reveal({children,className='',delay=0}) {
@@ -176,7 +176,7 @@ function Badges() {
 }
 
 function CodingProfiles(){
-  return <Section id="links" eyebrow="GitHub & LeetCode" title="Other Profiles"><div className="coding-grid">{social.map(({label,href,icon:Icon,handle})=><Reveal className="coding-card" key={label}><div className="coding-top"><Icon size={25}/><a href={href} target="_blank" rel="noreferrer" aria-label={'Open '+label}><ArrowUpRight size={22}/></a></div><h3>{label}</h3><p>{handle}</p><a href={href} target="_blank" rel="noreferrer" className="text-button">View profile <ArrowUpRight size={16}/></a></Reveal>)}</div></Section>;
+  return <Section id="links" eyebrow="GitHub & LeetCode" title="Other Profiles"><div className="coding-grid">{social.map(({label,href,icon:Icon})=><Reveal className="coding-card" key={label}><div className="coding-top"><Icon size={25}/><a href={href} target="_blank" rel="noreferrer" aria-label={'Open '+label}><ArrowUpRight size={22}/></a></div><h3>{label}</h3><a href={href} target="_blank" rel="noreferrer" className="text-button">View profile <ArrowUpRight size={16}/></a></Reveal>)}</div></Section>;
 }
 function Resume(){return <Section id="resume" eyebrow="Resume" title="A quick look at my experience."><Reveal className="resume-block"><div className="resume-paper"><div className="paper-top"><strong>{profile.name}</strong><span>Software Development</span></div><div className="paper-line"/><b>PROFILE</b><i/><i/><b>TECHNICAL SKILLS</b><i/><i/><b>PROJECTS & EXPERIENCE</b><i/><i/><i/><b>EDUCATION</b><i/><div className="paper-footer"><BookOpen size={17}/> Resume preview</div></div><div><h3>{profile.name}</h3><p>Get my current resume for a concise overview of my skills, education, projects and training.</p><div className="row"><Suspense fallback={<a className="btn secondary" href={resumePath} target="_blank" rel="noreferrer">Open resume</a>}><ResumeViewer resumePaths={profile.resumePaths}/></Suspense><ResumeDownload/></div></div></Reveal></Section>}
 function Contact(){return <Section id="contact" eyebrow="Contact" title="Let’s build something together." intro="Have an internship opportunity, a project idea, or a question? I’d love to hear from you."><Reveal className="contact-layout"><div className="contact-copy"><div className="contact-icon"><Mail size={30}/></div><h3>Send a message</h3><p>I’m happy to discuss opportunities and collaborations.</p></div><div className="form-panel"><ContactForm embedded/></div></Reveal></Section>}
@@ -307,6 +307,5 @@ useEffect(()=>{document.documentElement.dataset.theme=theme;localStorage.setItem
   return <div className='site'><a className="skip-link" href="#projects">Skip to projects</a><Preloader dark={theme==="dark"} isActive={loading} onComplete={finish} onExitComplete={()=>setReady(true)}/>{ready&&<><BackTop/><Header theme={theme} toggleTheme={toggleTheme}/></>}<Routes><Route path="/" element={<Home theme={theme}/>}/><Route path="/projects" element={<main className="subpage"><Section id="projects" eyebrow="Portfolio" title="All projects" intro="Browse my applications by category."><ProjectGallery all/></Section><div className="wrap return-home"><Link className="btn secondary" to="/">Back home <ArrowRight size={18}/></Link></div></main>}/><Route path="/certifications" element={<main className="subpage"><Section id="credentials" eyebrow="Credentials" title="All certifications"><CertificateGallery all/></Section><div className="wrap return-home"><Link to="/" className="btn secondary">Back home <ArrowRight size={18}/></Link></div></main>}/><Route path="*" element={<main className="subpage wrap"><h1>Page not found</h1><Link to="/">Return home</Link></main>}/></Routes>{command&&<CommandPalette close={()=>setCommand(false)} toggleTheme={toggleTheme}/>}</div>
 }
 export default App;
-
 
 
