@@ -107,16 +107,21 @@ function Experience() {
   return <Section id="experience" eyebrow="Experience" title="Training & experience" intro="Training programs and practical learning experiences."><div className="timeline">{[...experience].reverse().map((item,i)=><Reveal key={item.id} className="timeline-item" delay={i*.08}><div className="timeline-dot"><BriefcaseBusiness size={20}/></div><div className="timeline-card"><div className="timeline-top"><span>{item.company}</span><small>{item.period}</small></div><h3>{item.role}</h3><p>{item.description}</p></div></Reveal>)}</div></Section>;
 }
 function Summits() {
+  const [selected,setSelected]=useState(null);
   return <Section id="summits" eyebrow="Events" title="Summits Attended">
     <div style={{display:'grid',gap:15,maxWidth:900}}>
       {summits.map(item=><Reveal key={item.id} className="timeline-card">
         <div className="timeline-top"><span>{item.company}</span><small>{item.period}</small></div>
         <div style={{display:'flex',flexWrap:'wrap',alignItems:'flex-start',gap:20}}>
           <div style={{flex:'1 1 240px',minWidth:0}}><h3>{item.role}</h3><p>{item.description}</p></div>
-          <img loading="lazy" src={item.image} alt="ServiceNow University AI Skills Summit attendee badge at Le Meridien" width="160" height="284" style={{display:'block',width:'min(100%,160px)',height:'auto',borderRadius:12,flexShrink:0}}/>
+          <button type="button" aria-label="Enlarge summit photo" onClick={()=>setSelected(item)} style={{position:'relative',display:'block',width:'min(100%,160px)',padding:0,border:0,borderRadius:12,background:'transparent',cursor:'zoom-in',flexShrink:0}}>
+            <img loading="lazy" src={item.image} alt="ServiceNow University AI Skills Summit attendee badge at Le Meridien" width="160" height="284" style={{display:'block',width:'100%',height:'auto',borderRadius:12}}/>
+            <span aria-hidden="true" style={{position:'absolute',right:8,bottom:8,display:'grid',placeItems:'center',width:32,height:32,borderRadius:8,background:'#1e1e1ee0',color:'#fff'}}><Search size={17}/></span>
+          </button>
         </div>
       </Reveal>)}
     </div>
+    {selected&&<Modal title={selected.role} wide onClose={()=>setSelected(null)}><img src={selected.image} alt={selected.role+' attendee badge photograph'} style={{display:'block',width:'auto',maxWidth:'100%',height:'auto',maxHeight:'72dvh',objectFit:'contain',margin:'0 auto',borderRadius:12}}/></Modal>}
   </Section>;
 }
 const skillIcons=[Terminal,Code2,Layers3,Database,Globe2,Zap];
@@ -307,5 +312,4 @@ useEffect(()=>{document.documentElement.dataset.theme=theme;localStorage.setItem
   return <div className='site'><a className="skip-link" href="#projects">Skip to projects</a><Preloader dark={theme==="dark"} isActive={loading} onComplete={finish} onExitComplete={()=>setReady(true)}/>{ready&&<><BackTop/><Header theme={theme} toggleTheme={toggleTheme}/></>}<Routes><Route path="/" element={<Home theme={theme}/>}/><Route path="/projects" element={<main className="subpage"><Section id="projects" eyebrow="Portfolio" title="All projects" intro="Browse my applications by category."><ProjectGallery all/></Section><div className="wrap return-home"><Link className="btn secondary" to="/">Back home <ArrowRight size={18}/></Link></div></main>}/><Route path="/certifications" element={<main className="subpage"><Section id="credentials" eyebrow="Credentials" title="All certifications"><CertificateGallery all/></Section><div className="wrap return-home"><Link to="/" className="btn secondary">Back home <ArrowRight size={18}/></Link></div></main>}/><Route path="*" element={<main className="subpage wrap"><h1>Page not found</h1><Link to="/">Return home</Link></main>}/></Routes>{command&&<CommandPalette close={()=>setCommand(false)} toggleTheme={toggleTheme}/>}</div>
 }
 export default App;
-
 
