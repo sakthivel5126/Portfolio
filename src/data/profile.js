@@ -11,7 +11,7 @@ export const profile = {
   heroDescription:
     'Aspiring technology professional with a keen interest in software development and innovation. Focused on learning, growing, and developing the skills needed to contribute effectively in the technology sector.',
 
-  roles: ['Student',' Aspiring Full Stack Developer'],
+  roles: ['Student',' Aspiring Software Developer'],
 
   profileImage: uploads.photos.profile,
 
