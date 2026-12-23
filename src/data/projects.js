@@ -144,7 +144,7 @@ export const projects = [
       'Uses fictional employee records and a sample policy for demonstrations.',
     ],
     tech: ['Python', 'Streamlit', 'SQLite', 'LangGraph', 'Groq'],
-    github: null,
+    github: 'https://github.com/sakthivel5126/Leave-Desk',
     demo: null,
     image: null,
   },
@@ -163,4 +163,3 @@ export const projects = [
     image: null,
   },
 ];
-
