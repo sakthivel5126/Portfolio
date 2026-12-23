@@ -6,7 +6,7 @@ import ContactForm from './components/contact/ContactForm';
 import { GitHubIcon as Github } from './components/ui/BrandIcons';
 import { profile } from './data/profile';
 import { education } from './data/education';
-import { certifications, experience } from './data/certifications';
+import { certifications, experience, summits } from './data/certifications';
 import { skillCategories } from './data/skills';
 import { projects } from './data/projects';
 import Hero from './components/home/Hero';
@@ -18,7 +18,7 @@ import './portfolio.css';
 const ResumeViewer = lazy(() => import('./components/about/ResumeViewer'));
 const sections = [
   ['Home','home'], ['About','about'], ['Skills','skills'], ['Education','education'],
-  ['Experience','experience'], ['Certifications','credentials'], ['Badges','badges'], ['Projects','projects'],
+  ['Experience','experience'], ['Summits Attended','summits'], ['Certifications','credentials'], ['Badges','badges'], ['Projects','projects'],
   ['Resume','resume'], ['Contact','contact'], ['Other Profiles','links']
 ];
 const resumePath = profile.resumePaths[0];
@@ -104,7 +104,20 @@ function About() {
 }
 
 function Experience() {
-  return <Section id="experience" eyebrow="Experience" title="Training & experience" intro="Training programs and practical learning experiences."><div className="timeline">{[...experience].reverse().map((item,i)=><Reveal key={item.id} className="timeline-item" delay={i*.08}><div className="timeline-dot"><BriefcaseBusiness size={20}/></div><div className="timeline-card"><div className="timeline-top"><span>{item.company}</span><small>{item.period}</small></div><div style={item.image?{display:"flex",flexWrap:"wrap",alignItems:"flex-start",gap:20}:undefined}><div style={item.image?{flex:"1 1 260px"}:undefined}><h3>{item.role}</h3><p>{item.description}</p>{item.postUrl&&<a className="text-button" style={{display:"inline-flex",marginTop:12}} href={item.postUrl} target="_blank" rel="noreferrer">View LinkedIn post <ArrowUpRight size={14}/></a>}</div>{item.image&&<a href={item.postUrl} target="_blank" rel="noreferrer" aria-label="View summit photo and LinkedIn post" style={{display:"block",width:"min(100%,160px)",flexShrink:0}}><img loading="lazy" src={item.image} alt="ServiceNow University AI Skills Summit attendee badge at Le Meridien" style={{display:"block",width:"100%",height:"auto",borderRadius:12}}/></a>}</div></div></Reveal>)}</div></Section>;
+  return <Section id="experience" eyebrow="Experience" title="Training & experience" intro="Training programs and practical learning experiences."><div className="timeline">{[...experience].reverse().map((item,i)=><Reveal key={item.id} className="timeline-item" delay={i*.08}><div className="timeline-dot"><BriefcaseBusiness size={20}/></div><div className="timeline-card"><div className="timeline-top"><span>{item.company}</span><small>{item.period}</small></div><h3>{item.role}</h3><p>{item.description}</p></div></Reveal>)}</div></Section>;
+}
+function Summits() {
+  return <Section id="summits" eyebrow="Events" title="Summits Attended">
+    <div style={{display:'grid',gap:15,maxWidth:900}}>
+      {summits.map(item=><Reveal key={item.id} className="timeline-card">
+        <div className="timeline-top"><span>{item.company}</span><small>{item.period}</small></div>
+        <div style={{display:'flex',flexWrap:'wrap',alignItems:'flex-start',gap:20}}>
+          <div style={{flex:'1 1 240px',minWidth:0}}><h3>{item.role}</h3><p>{item.description}</p></div>
+          <img loading="lazy" src={item.image} alt="ServiceNow University AI Skills Summit attendee badge at Le Meridien" width="160" height="284" style={{display:'block',width:'min(100%,160px)',height:'auto',borderRadius:12,flexShrink:0}}/>
+        </div>
+      </Reveal>)}
+    </div>
+  </Section>;
 }
 const skillIcons=[Terminal,Code2,Layers3,Database,Globe2,Zap];
 function Skills(){return <Section id="skills" eyebrow="Toolkit" title="Skills & technologies" intro="Languages, frameworks and tools I use to bring projects to life."><div className="skills-grid">{skillGroups.map((g,i)=>{const Icon=skillIcons[i%skillIcons.length];return <Reveal key={g.id} className="skill-card" delay={i%3*.07}><div className="skill-heading"><div className="skill-icon"><Icon size={24}/></div><h3>{g.title.trim()}</h3></div><div className="tags">{g.skills.map(s=><span key={s.name}><b aria-hidden="true">{({Python:"Py",Java:"J",JavaScript:"JS",React:"⚛",HTML:"</>",CSS:"#","Node.js":"N","REST APIs":"{}",MySQL:"SQL",MongoDB:"M",PostgreSQL:"Pg","Adobe Illustrator":"Ai","Adobe Photoshop":"Ps","Adobe Premiere Pro":"Pr"})[s.name]||s.name[0]}</b>{s.name}</span>)}</div></Reveal>;})}</div></Section>}
@@ -268,7 +281,7 @@ function CommandPalette({close,toggleTheme}){
   function run(c){c.action();close();}
   return <Modal title="Quick navigation" onClose={close}><div className="command-search"><Search size={19}/><input autoFocus placeholder="Search for a page or action" value={q} onChange={e=>setQ(e.target.value)} onKeyDown={e=>{if(e.key==='Enter'&&items.length)run(items[0]);}}/></div><div className="command-items">{items.map(c=><button key={c.label} onClick={()=>run(c)}>{c.label}<ArrowRight size={15}/></button>)}{!items.length&&<p>No matching actions.</p>}</div><small>Ctrl / ⌘ + K to open · Esc to close</small></Modal>;
 }
-function Home({theme}){return <main><div id="home"><Hero theme={theme}/></div><About/><Skills/><Education/><Experience/><Section id="credentials" eyebrow="Credentials" title="Certifications"><CertificateGallery/></Section><Badges/><Section id="projects" eyebrow="Selected work" title="Projects I’ve built." intro="Explore applications across web development, AI, IoT and enterprise software."><ProjectGallery/></Section><Resume/><Contact/><CodingProfiles/></main>}
+function Home({theme}){return <main><div id="home"><Hero theme={theme}/></div><About/><Skills/><Education/><Experience/><Summits/><Section id="credentials" eyebrow="Credentials" title="Certifications"><CertificateGallery/></Section><Badges/><Section id="projects" eyebrow="Selected work" title="Projects I’ve built." intro="Explore applications across web development, AI, IoT and enterprise software."><ProjectGallery/></Section><Resume/><Contact/><CodingProfiles/></main>}
 function App(){
   const [theme,setTheme]=useState(()=>localStorage.getItem('portfolio-theme')||'light');
   const [command,setCommand]=useState(false);const location=useLocation();
@@ -294,7 +307,6 @@ useEffect(()=>{document.documentElement.dataset.theme=theme;localStorage.setItem
   return <div className='site'><a className="skip-link" href="#projects">Skip to projects</a><Preloader dark={theme==="dark"} isActive={loading} onComplete={finish} onExitComplete={()=>setReady(true)}/>{ready&&<><BackTop/><Header theme={theme} toggleTheme={toggleTheme}/></>}<Routes><Route path="/" element={<Home theme={theme}/>}/><Route path="/projects" element={<main className="subpage"><Section id="projects" eyebrow="Portfolio" title="All projects" intro="Browse my applications by category."><ProjectGallery all/></Section><div className="wrap return-home"><Link className="btn secondary" to="/">Back home <ArrowRight size={18}/></Link></div></main>}/><Route path="/certifications" element={<main className="subpage"><Section id="credentials" eyebrow="Credentials" title="All certifications"><CertificateGallery all/></Section><div className="wrap return-home"><Link to="/" className="btn secondary">Back home <ArrowRight size={18}/></Link></div></main>}/><Route path="*" element={<main className="subpage wrap"><h1>Page not found</h1><Link to="/">Return home</Link></main>}/></Routes>{command&&<CommandPalette close={()=>setCommand(false)} toggleTheme={toggleTheme}/>}</div>
 }
 export default App;
-
 
 
 
