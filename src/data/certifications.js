@@ -105,6 +105,15 @@ export const experience = [
     description: 'Completed full stack web development training.',
   },
   {
+    id: 4,
+    role: 'ServiceNow University AI Skills Summit',
+    company: 'ServiceNow University',
+    period: '1 Jul 2026 · Le Méridien, Coimbatore',
+    description: 'Explored the ServiceNow platform, AI fundamentals and classifications, AI agents in enterprise workflows, and customer use cases. Learned about AI-enabled career readiness, evolving interview processes, and digital transformation through perspectives from ServiceNow and industry partners including Capgemini, ICT Academy, NASSCOM and LTIMindtree.',
+    image: '/uploads/photos/servicenow-ai-skills-summit.jpg',
+    postUrl: 'https://www.linkedin.com/feed/update/urn:li:activity:7478112956585758720/',
+  },
+  {
     id: 3,
     role: 'AI and Large Language Models with Python Training',
     company: 'HCLTech',
