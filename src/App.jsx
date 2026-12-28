@@ -22,8 +22,10 @@ const sections = [
   ['Resume','resume'], ['Contact','contact'], ['Other Profiles','links']
 ];
 const resumePath = profile.resumePaths[0];
-const projectCategories = {1:'AI / IoT',2:'Salesforce',3:'AI / ML',4:'Web',5:'AI / ML',6:'Mobile',7:'Web',8:'Web',9:'Web',10:'Web',11:'Web'};
+const projectCategories = {1:'AI / IoT',2:'Salesforce',3:'AI / ML',4:'Web',5:'AI / ML',6:'Mobile',7:'Web',8:'Web',9:'Web',10:'Web',11:'Web',12:'Web',13:'Desktop'};
 const projectVisuals = {
+  12:{color:'#425ea1',title:'CareerAI',metric:'Skills',caption:'career planning',tags:['Goals','Resume','Jobs']},
+  13:{color:'#34785b',title:'Direct Market',metric:'Orders',caption:'farm produce',tags:['Stock','Prices','Sales']},
   1:{ color:'#146c78', icon:'rain', title:'Harvesting advisor', metric:'784', caption:'districts covered', tags:['Rainfall','Tank monitoring','Recommendations'] },
   2:{ color:'#4867bc', icon:'orders', title:'Order management', metric:'CRM', caption:'centralised workflows', tags:['Inventory','Approvals','Deliveries'] },
   3:{ color:'#7250aa', icon:'legal', title:'Document assistant', metric:'35,892', caption:'legal sections indexed', tags:['Extract','Review','Export'] },
@@ -71,14 +73,14 @@ function ProjectVisual({project}) {
 function ProjectCard({project,onOpen}) {
   return <article className="project-card">
     <ProjectVisual project={project}/>
-    <div className="project-content"><div className="project-category">{projectCategories[project.id]}</div><h3>{project.title}</h3><p>{project.description}</p><div className="tags">{project.tech.slice(0,5).map(t=><span key={t}>{t}</span>)}</div><div className="row project-actions"><button className="text-button" onClick={()=>onOpen(project)}>Case study <ArrowUpRight size={16}/></button>{project.github&&<a href={project.github} target="_blank" rel="noreferrer" className="icon-btn" aria-label={'GitHub repository for '+project.title}><Github size={19}/></a>}{project.demo&&<a href={project.demo} target="_blank" rel="noreferrer" className="icon-btn" aria-label="Live demo"><ExternalLink size={19}/></a>}</div></div>
+    <div className="project-content"><div className="project-category">{projectCategories[project.id]}</div><h3>{project.title}</h3><p>{project.description}</p><div className="tags">{project.tech.slice(0,5).map(t=><span key={t}>{t}</span>)}</div><div className="row project-actions"><button className="text-button" onClick={()=>onOpen(project)}>Case study <ArrowUpRight size={16}/></button>{project.github&&<a href={project.github} target="_blank" rel="noreferrer" className="icon-btn" aria-label={'GitHub repository for '+project.title}><Github size={19}/></a>}{project.demo&&<a href={project.demo} target="_blank" rel="noreferrer" className="text-button" aria-label={'Live demo for '+project.title}>Live demo <ExternalLink size={15}/></a>}</div></div>
   </article>;
 }
 function ProjectGallery({all=false}) {
   const [filter,setFilter]=useState('All');
   const [selected,setSelected]=useState(null);
   const categories=['All',...new Set(Object.values(projectCategories))];
-  const ranked = [1,10,11,2,3,4,5,6,7,8,9].map(id=>projects.find(p=>p.id===id)).filter(Boolean); const filtered=ranked.filter(p=>filter==='All'||projectCategories[p.id]===filter);
+  const ranked = [1,10,12,5,4,3,7,8,2,13,6,9,11].map(id=>projects.find(p=>p.id===id)).filter(Boolean); const filtered=ranked.filter(p=>filter==='All'||projectCategories[p.id]===filter);
   const visible=all||filter!=='All'?filtered:filtered.slice(0,6);
   return <>
     <div className="filter-row" aria-label="Project filters">{categories.map(c=><button onClick={()=>setFilter(c)} className={filter===c?'selected':''} key={c}>{c}</button>)}</div>
@@ -98,7 +100,7 @@ function IdentityCard() {
 }
 function About() {
   return <section id="about" className="section about-section"><div className="wrap">
-    <Reveal className="about-feature"><div className="about-copy"><h2>About me</h2><p>I’m Sakthivel, a student at Kongu Engineering College who enjoys building practical applications, solving problems, and exploring how technology can improve everyday life.</p><p>My interests span software development, full-stack projects, AI and user-centered design.</p><div className="about-meta"><span><GraduationCap size={18}/> Kongu Engineering College</span></div><div className="signature" aria-label="Sakthivel V">Sakthivel V.</div></div><div className="portrait"><img src={profile.profileImage} alt="Sakthivel V in a black suit" loading="lazy"/></div></Reveal>
+    <Reveal className="about-feature"><div className="about-copy"><h2>About me</h2><p>I’m Sakthivel, a student at Kongu Engineering College who enjoys building practical applications, solving problems, and exploring how technology can improve everyday life.</p><p>My interests span software development, full-stack projects, AI and user-centered design.</p><div className="about-meta"><span><GraduationCap size={18}/> Kongu Engineering College</span></div><div className="signature" aria-label="Sakthivel V">Sakthivel V.</div></div><div className="portrait"><img src="/about.webp" style={{objectPosition:"center 72%"}} alt="Sakthivel V outdoors in a navy suit" loading="lazy"/></div></Reveal>
     <div className="about-bento"><Reveal className="bento identity-bento"><h3>My developer identity</h3><IdentityCard/></Reveal><Reveal className="bento interests"><div className="eyebrow">What drives me</div><h3>Ideas into working software.</h3><p>Learning continuously through hands-on projects, exploring emerging technology, and building skills for a software development career.</p><a className="text-button" href="#skills">See my skills <ArrowRight size={16}/></a></Reveal></div>
   </div></section>;
 }
@@ -312,4 +314,3 @@ useEffect(()=>{document.documentElement.dataset.theme=theme;localStorage.setItem
   return <div className='site'><a className="skip-link" href="#projects">Skip to projects</a><Preloader dark={theme==="dark"} isActive={loading} onComplete={finish} onExitComplete={()=>setReady(true)}/>{ready&&<><BackTop/><Header theme={theme} toggleTheme={toggleTheme}/></>}<Routes><Route path="/" element={<Home theme={theme}/>}/><Route path="/projects" element={<main className="subpage"><Section id="projects" eyebrow="Portfolio" title="All projects" intro="Browse my applications by category."><ProjectGallery all/></Section><div className="wrap return-home"><Link className="btn secondary" to="/">Back home <ArrowRight size={18}/></Link></div></main>}/><Route path="/certifications" element={<main className="subpage"><Section id="credentials" eyebrow="Credentials" title="All certifications"><CertificateGallery all/></Section><div className="wrap return-home"><Link to="/" className="btn secondary">Back home <ArrowRight size={18}/></Link></div></main>}/><Route path="*" element={<main className="subpage wrap"><h1>Page not found</h1><Link to="/">Return home</Link></main>}/></Routes>{command&&<CommandPalette close={()=>setCommand(false)} toggleTheme={toggleTheme}/>}</div>
 }
 export default App;
-
