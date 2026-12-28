@@ -145,7 +145,7 @@ main :is(section[id],#home):focus{outline:none}
 .badge-gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
 .credential-badge{--ink:#3574a2;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;padding:28px 14px 22px;border-radius:22px;border:1px solid var(--line);color:var(--text);background:linear-gradient(160deg,color-mix(in srgb,var(--ink) 10%,var(--surface)),var(--surface) 75%);transition:box-shadow .2s,border-color .2s}
 .credential-badge:nth-child(2){--ink:#7653a6}.credential-badge:nth-child(3){--ink:#227b70}.credential-badge:nth-child(4){--ink:#a95334}
-.credential-badge:has(a):is(:hover,:focus-within){border-color:var(--ink);box-shadow:var(--shadow)}
+.credential-badge:is(:hover,:focus-within){border-color:var(--ink);box-shadow:var(--shadow)}
 
 
 .credential-badge small{color:var(--muted);margin-bottom:10px;line-height:1.5}
