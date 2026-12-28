@@ -11,7 +11,7 @@ export const projects = [
     ],
     tech: ['React', 'JavaScript', 'Machine Learning', 'ESP32', 'Express.js', 'MongoDB'],
     github: 'https://github.com/sakthivel5126/Rainwater-advisory-system-',
-    demo: null,
+    demo: 'https://rainwise-sv.vercel.app',
     image: null,
   },
   {
@@ -41,7 +41,7 @@ export const projects = [
     ],
     tech: ['React', 'Tailwind CSS', 'FastAPI', 'Express.js', 'Qwen', 'MongoDB'],
     github: 'https://github.com/sakthivel5126/leagal_AI',
-    demo: null,
+    demo: 'https://legalai-sv.vercel.app',
     image: null,
   },
   {
@@ -56,7 +56,7 @@ export const projects = [
     ],
     tech: ['JavaScript', 'Web Development', 'UI Design'],
     github: 'https://github.com/sakthivel5126/food_application',
-    demo: null,
+    demo: 'https://foodhub-sv.vercel.app',
     image: null,
   },
   {
@@ -71,7 +71,7 @@ export const projects = [
     ],
     tech: ['Python', 'Pandas', 'Scikit-learn', 'Matplotlib', 'Seaborn'],
     github: 'https://github.com/sakthivel5126/Waster-water-Analysis-System-',
-    demo: null,
+    demo: 'https://aquasense-sv.vercel.app',
     image: null,
   },
   {
@@ -101,7 +101,7 @@ export const projects = [
     ],
     tech: ['HTML', 'CSS', 'JavaScript', 'SQL'],
     github: 'https://github.com/sakthivel5126/KEC-CLUBS_AND_CELLS',
-    demo: null,
+    demo: 'https://kecclubs-sv.onrender.com',
     image: null,
   },
   {
@@ -116,7 +116,7 @@ export const projects = [
     ],
     tech: ['JavaScript', 'Operating Systems', 'Memory Allocation'],
     github: 'https://github.com/sakthivel5126/Project-in-Os',
-    demo: null,
+    demo: 'https://osmemory-sv.vercel.app',
     image: null,
   },
   {
@@ -145,7 +145,7 @@ export const projects = [
     ],
     tech: ['Python', 'Streamlit', 'SQLite', 'LangGraph', 'Groq'],
     github: 'https://github.com/sakthivel5126/Leave-Desk',
-    demo: null,
+    demo: 'https://leavedesk-sv.onrender.com',
     image: null,
   },
   {
@@ -161,5 +161,41 @@ export const projects = [
     github: 'https://github.com/sakthivel5126/Prep-1000',
     demo: null,
     image: null,
+  },
+  {
+    "id": 12,
+    "title": "CareerAI",
+    "description": "Plan a career path, compare skills with a target role and track job applications.",
+    "details": [
+      "Build a resume and review skill gaps for a chosen role.",
+      "Organize learning goals, mock interviews and job applications in a personal dashboard."
+    ],
+    "tech": [
+      "React",
+      "Node.js",
+      "Express",
+      "MongoDB"
+    ],
+    "github": "https://github.com/sakthivel5126/Career_Enhancement_System",
+    "demo": "https://careerai-sv.vercel.app",
+    "image": null
+  },
+  {
+    "id": 13,
+    "title": "Direct Market",
+    "description": "A desktop marketplace where farmers list produce and customers compare prices and place orders.",
+    "details": [
+      "Manage farmer listings, customer profiles and order history.",
+      "Update stock and record orders in one database transaction."
+    ],
+    "tech": [
+      "Java",
+      "Swing",
+      "JDBC",
+      "MySQL"
+    ],
+    "github": "https://github.com/sakthivel5126/DirectMarketApp",
+    "demo": null,
+    "image": null
   },
 ];
