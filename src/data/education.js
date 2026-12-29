@@ -18,6 +18,6 @@ export const education = [
     degree: 'BE - Computer Science and Engineering',
     school: 'Kongu Engineering College',
     period: 'Current',
-    description: 'CGPA: 8.57',
+    description: 'CGPA: 8.48',
   },
 ];
