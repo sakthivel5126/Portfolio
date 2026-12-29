@@ -56,10 +56,10 @@
   .form-panel :is([role=status],[role=alert]) { animation:focus-in .28s var(--settle) }
   .modal[open] { animation:focus-in .3s var(--settle) }
   .modal[open]::backdrop { animation:shade .25s ease }
-  .btn,.icon-btn,.filter-row button,.hero-linkedin,.gallery-arrow { transition:scale .18s,background-color .22s,box-shadow .22s,transform .22s,opacity .22s }
+  .btn,.icon-btn,.filter-row button,.hero-linkedin,.gallery-arrow,.backtop,.text-button,.badge-open { transition:scale .18s,color .2s,border-color .2s,background-color .2s,box-shadow .22s,transform .22s,opacity .22s }
   :is(.btn,.icon-btn,.filter-row button,.hero-linkedin,.gallery-arrow):active { scale:.96 }
   .badge-art,.skill-icon,.text-button svg,.badge-open svg,.hero-linkedin span,.coding-top svg,
-  .resume-paper,#summits button img,.contact-icon svg,.btn svg {
+  .backtop svg,.resume-paper,#summits button img,.contact-icon svg,.btn svg {
     transition:translate .32s var(--settle),scale .42s var(--settle),rotate .42s var(--settle);
   }
   #summits button { overflow:hidden }
@@ -76,9 +76,33 @@
   #summits button:hover img { scale:1.05 }
   .contact-layout:focus-within .contact-icon svg { rotate:-9deg; scale:1.12 }
   .btn:hover svg { translate:2px 0 }
+  .return-home .btn:hover svg { translate:-3px 0 }
+  .backtop:hover svg { translate:0 -2px }
 }
 @media (prefers-reduced-motion:reduce) {
   .site *, .site *::before,.site *::after { animation:none!important; transition:none!important; scroll-behavior:auto!important }
   .id-hint { visibility:hidden }
   .gallery .cover:hover .glass-symbol { transform:none }
+}
+
+/* Shared controls use the current theme's foreground and surface pair. */
+.btn.secondary:is(:hover,:focus-visible),
+.filter-row button:not(.selected):is(:hover,:focus-visible),
+.icon-btn:is(:hover,:focus-visible),
+.badge-open:is(:hover,:focus-visible) {
+  background:var(--accent);
+  border-color:var(--accent);
+  color:var(--color-white);
+}
+.backtop:is(:hover,:focus-visible) {
+  background:var(--accent-bg);
+  color:var(--accent);
+  border-color:var(--accent);
+}
+.text-button:is(:hover,:focus-visible) {
+  color:var(--accent-hover);
+  background:var(--accent-bg);
+  box-shadow:0 0 0 4px var(--accent-bg);
+  border-radius:4px;
+  text-decoration:none;
 }

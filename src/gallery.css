@@ -114,7 +114,18 @@
   #home *{animation:none!important;opacity:1}
 }
 
-/* Both galleries share slide dimensions, cover ratio and arrow placement. */
+/* Keep three projects centred with slightly more of each neighbour visible. */
+#projects .gallery {
+  --columns:3;
+  --card:min(22vw,420px);
+  --gutter:calc((100vw - var(--columns) * (var(--card) + var(--gap)) + var(--gap)) / 2);
+}
+@media(max-width:1050px){
+  #projects .gallery { --columns:2; --card:35.5vw }
+}
+@media(max-width:680px){
+  #projects .gallery { --columns:1; --card:max(245px,72vw) }
+}
 #projects .gallery-track { align-items:stretch }
 #projects .gallery .project-card {
   height:100%;
