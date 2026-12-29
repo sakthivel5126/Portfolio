@@ -1,0 +1,84 @@
+/* Motion is opt-in. Keep a fully legible, stationary layout without it. */
+:root { --settle: cubic-bezier(.18,.78,.18,1); }
+.progress-bar { width:100%; transform-origin:left; transform:scaleX(0); }
+@keyframes lift-in { from { opacity:0; translate:0 22px } }
+@keyframes focus-in { from { opacity:0; scale:.94; translate:0 12px } }
+@keyframes draw-across { from { scale:0 1 } }
+@keyframes draw-down { from { scale:1 0 } }
+@keyframes write-name { from { clip-path:inset(-20% 100% -20% -5%) } to { clip-path:inset(-20% -5% -20% -5%) } }
+@keyframes unveil { from { clip-path:inset(0 0 100% round 22px) } to { clip-path:inset(0 round 22px) } }
+@keyframes mark { from { opacity:0; scale:.68; rotate:-12deg } 70% { scale:1.06 } }
+@keyframes unfold { from { opacity:0; rotate:-7deg; translate:-10px 24px } }
+@keyframes shade { from { opacity:0 } }
+@keyframes theme-wave {
+  from { clip-path:circle(0 at var(--theme-x) var(--theme-y)) }
+  to { clip-path:circle(145vmax at var(--theme-x) var(--theme-y)) }
+}
+@media (prefers-reduced-motion:no-preference) {
+  ::view-transition-old(root), ::view-transition-new(root) { animation:none; mix-blend-mode:normal }
+  ::view-transition-new(root) { animation:theme-wave .58s var(--settle) both }
+  html:active-view-transition * { transition-duration:0s !important }
+  #portfolio-menu:not([inert]) a { animation:lift-in .34s var(--settle) var(--menu-delay) backwards }
+  .menu-btn svg,.nav-controls>button svg,.backtop { animation:mark .32s var(--settle) backwards }
+  .nav-wrap { transition:box-shadow .35s,background-color .35s }
+  .nav-wrap:focus-within { box-shadow:var(--shadow-large) }
+  @supports (animation-timeline: view()) or (selector(:has(*))) {
+    [data-reveal="waiting"]:not(:focus-within) { opacity:0 }
+  }
+  [data-reveal="shown"] { animation:lift-in .65s var(--settle) var(--enter-delay) backwards }
+  .section-head[data-reveal="shown"] h2,.about-feature[data-reveal="shown"] h2 {
+    animation:unveil .7s var(--settle) backwards;
+  }
+  .section-head[data-reveal="shown"] p,.about-feature[data-reveal="shown"] .about-meta {
+    animation:lift-in .55s var(--settle) .12s backwards;
+  }
+  .about-feature[data-reveal="shown"] .portrait { animation:unveil .95s var(--settle) .07s backwards }
+  .about-feature[data-reveal="shown"] .signature { width:fit-content; animation:write-name .92s ease-in-out .27s backwards }
+  .skill-card[data-reveal="shown"] .skill-icon,
+  .education-step[data-reveal="shown"] .education-marker,
+  .timeline-item[data-reveal="shown"] .timeline-dot,
+  .contact-layout[data-reveal="shown"] .contact-icon {
+    animation:mark .58s var(--settle) calc(var(--enter-delay) + .13s) backwards;
+  }
+  .skill-card[data-reveal="shown"] .tags { animation:lift-in .5s var(--settle) calc(var(--enter-delay) + .12s) backwards }
+  .education-roadmap:has([data-reveal="shown"])::before {
+    transform-origin:top left; animation:draw-across 1s var(--settle) .12s backwards;
+  }
+  .timeline-item[data-reveal="shown"]::after {
+    transform-origin:top; animation:draw-down .72s var(--settle) calc(var(--enter-delay) + .16s) backwards;
+  }
+  .credential-badge[data-reveal="shown"] .badge-art { animation:focus-in .6s var(--settle) calc(var(--enter-delay) + .1s) backwards }
+  .resume-block[data-reveal="shown"] .resume-paper { animation:unfold .76s var(--settle) .1s backwards }
+  .resume-block[data-reveal="shown"] .resume-paper i { transform-origin:left; animation:draw-across .65s var(--settle) .36s backwards }
+  .contact-layout[data-reveal="shown"] .form-panel { animation:lift-in .65s var(--settle) .14s backwards }
+  .form-panel label { transition:color .2s,translate .22s;display:inline-block }
+  .form-panel label:has(+ :is(input,textarea):focus) { translate:0 -2px; color:var(--accent) }
+  .form-panel :is([role=status],[role=alert]) { animation:focus-in .28s var(--settle) }
+  .modal[open] { animation:focus-in .3s var(--settle) }
+  .modal[open]::backdrop { animation:shade .25s ease }
+  .btn,.icon-btn,.filter-row button,.hero-linkedin,.gallery-arrow { transition:scale .18s,background-color .22s,box-shadow .22s,transform .22s,opacity .22s }
+  :is(.btn,.icon-btn,.filter-row button,.hero-linkedin,.gallery-arrow):active { scale:.96 }
+  .badge-art,.skill-icon,.text-button svg,.badge-open svg,.hero-linkedin span,.coding-top svg,
+  .resume-paper,#summits button img,.contact-icon svg,.btn svg {
+    transition:translate .32s var(--settle),scale .42s var(--settle),rotate .42s var(--settle);
+  }
+  #summits button { overflow:hidden }
+  .subpage .project-grid > div[data-reveal="shown"],.gallery-track > div[data-reveal="shown"] { animation-name:focus-in }
+}
+@media (prefers-reduced-motion:no-preference) and (max-width:760px) {
+  .education-roadmap:has([data-reveal="shown"])::before { animation-name:draw-down }
+}
+@media (prefers-reduced-motion:no-preference) and (hover:hover) and (pointer:fine) {
+  .skill-card:hover .skill-icon,.coding-card:hover .coding-top>svg { rotate:-6deg; scale:1.08 }
+  .credential-badge:is(:hover,:focus-within) .badge-art { translate:0 -5px; scale:1.07; rotate:3deg }
+  .resume-block:hover .resume-paper { rotate:4deg; translate:0 -4px }
+  .text-button:hover svg,.badge-open:hover svg,.hero-linkedin:hover span { translate:3px -2px }
+  #summits button:hover img { scale:1.05 }
+  .contact-layout:focus-within .contact-icon svg { rotate:-9deg; scale:1.12 }
+  .btn:hover svg { translate:2px 0 }
+}
+@media (prefers-reduced-motion:reduce) {
+  .site *, .site *::before,.site *::after { animation:none!important; transition:none!important; scroll-behavior:auto!important }
+  .id-hint { visibility:hidden }
+  .gallery .cover:hover .glass-symbol { transform:none }
+}

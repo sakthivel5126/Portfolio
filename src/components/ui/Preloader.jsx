@@ -113,7 +113,7 @@ function DayIntro({ isActive, onComplete, onExitComplete }) {
         setCharReady(true);
         assetsReadyRef.current = true;
       }
-    }, 3500);
+    }, 1600);
 
     return () => {
       cancelled = true;
@@ -127,7 +127,7 @@ function DayIntro({ isActive, onComplete, onExitComplete }) {
 
     let rafId = 0;
     let doneTimer = 0;
-    const duration = prefersReducedMotion ? 350 : 1950;
+    const duration = prefersReducedMotion ? 350 : 980;
     const startTime = performance.now();
 
     const tick = (now) => {
@@ -146,7 +146,7 @@ function DayIntro({ isActive, onComplete, onExitComplete }) {
         setPercent(100);
         doneTimer = window.setTimeout(() => {
           onComplete?.();
-        }, prefersReducedMotion ? 120 : 240);
+        }, prefersReducedMotion ? 120 : 80);
       }
     };
 
@@ -162,11 +162,12 @@ function DayIntro({ isActive, onComplete, onExitComplete }) {
     <AnimatePresence onExitComplete={onExitComplete}>
       {isActive && (
         <motion.div
-          key="site-preloader"
+          key="site-preloader" style={{clipPath:"inset(0 0 0% 0)"}}
           className={styles.overlay}
           initial={{ opacity: 1 }}
           exit={{
             opacity: 0,
+            clipPath: 'inset(0 0 100% 0)',
             transition: {
               duration: prefersReducedMotion ? 0.25 : 0.55,
               ease: [0.22, 1, 0.36, 1],
