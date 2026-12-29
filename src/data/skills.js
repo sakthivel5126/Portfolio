@@ -49,7 +49,6 @@ export const skillCategories = [
       { name: 'Canva' },
       { name: 'Adobe Illustrator' },
       { name: 'Adobe Photoshop' },
-      { name: 'Adobe Premiere Pro' },
     ],
   },
 ];
