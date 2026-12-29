@@ -114,49 +114,27 @@
   #home *{animation:none!important;opacity:1}
 }
 
-/* Project cards group the artwork, copy and actions inside one outline. */
-#projects .gallery {
-  --columns:4;
-  --card:min(18.7vw,354px);
-  --gutter:calc((100vw - var(--columns) * (var(--card) + var(--gap)) + var(--gap)) / 2);
-}
+/* Both galleries share slide dimensions, cover ratio and arrow placement. */
 #projects .gallery-track { align-items:stretch }
-#projects .gallery-arrow { top:calc(12px + var(--card) / 2) }
 #projects .gallery .project-card {
   height:100%;
-  border:1px solid color-mix(in srgb,var(--text) 23%,var(--surface));
-  border-radius:22px;
+  border-radius:clamp(20px,1.8vw,35px);
+  outline:1px solid color-mix(in srgb,var(--text) 23%,var(--surface));
+  outline-offset:-1px;
   background:var(--surface);
   overflow:hidden;
-  padding:8px;
-  transition:border-color .25s,box-shadow .25s;
+  transition:outline-color .25s,box-shadow .25s;
 }
 #projects .gallery .project-card:is(:hover,:focus-within) {
-  border-color:color-mix(in srgb,var(--accent) 55%,var(--surface));
+  outline-color:color-mix(in srgb,var(--accent) 55%,var(--surface));
   box-shadow:var(--shadow);
 }
 #projects .gallery .cover {
-  aspect-ratio:1;
-  border-radius:14px;
+  border-radius:0;
   transform:none;
   box-shadow:none;
 }
-#projects .gallery .cover-badge { font-size:.75rem }
-#projects .gallery .glass-symbol { width:47% }
-#projects .gallery .project-content { padding:15px 9px 5px }
-#projects .gallery .project-content h3 { font-size:1.08rem }
-#projects .gallery .project-content p { font-size:.9rem; margin-bottom:14px }
-#projects .gallery .project-actions { margin-top:auto; gap:4px }
-#projects .gallery .project-actions .text-button { font-size:.8rem; gap:3px }
-@media(max-width:1350px){
-  #projects .gallery { --columns:3; --card:22.5vw }
-}
-@media(max-width:1050px){
-  #projects .gallery { --columns:2; --card:33vw }
-}
-@media(max-width:680px){
-  #projects .gallery { --columns:1; --card:min(73vw,325px) }
-}
-@media(max-width:360px){
-  #projects .gallery { --card:78vw }
-}
+#projects .gallery .cover:focus-visible { outline:3px solid white; outline-offset:-6px }
+#projects .gallery .project-content { padding:clamp(14px,1.2vw,22px) }
+#projects .gallery .project-content p { margin-bottom:14px }
+#projects .gallery .project-actions { margin-top:auto }
