@@ -1,6 +1,14 @@
 /* Motion is opt-in. Keep a fully legible, stationary layout without it. */
 :root { --settle: cubic-bezier(.18,.78,.18,1); }
-.progress-bar { width:100%; transform-origin:left; transform:scaleX(0); }
+/* Keep the fill on the flat edge of the pill without clipping the menu. */
+.nav-wrap .progress-bar {
+  inset-inline:32px;
+  bottom:2px;
+  width:auto;
+  transform-origin:left;
+  transform:scaleX(0);
+  pointer-events:none;
+}
 @keyframes lift-in { from { opacity:0; translate:0 22px } }
 @keyframes focus-in { from { opacity:0; scale:.94; translate:0 12px } }
 @keyframes draw-across { from { scale:0 1 } }
