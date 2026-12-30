@@ -1,9 +1,9 @@
 .theme-switch {
-  display:flex; align-items:center; gap:2px; padding:0 5px 0 0;
+  display:flex; align-items:center; padding:0;
   background:var(--surface); border:1px solid var(--line);
   border-radius:40px; margin-right:4px; view-transition-name:portfolio-orbit;
 }
-.orbit-toggle,.auto-toggle {
+.orbit-toggle {
   position:relative; display:flex; align-items:center; justify-content:center;
   background:transparent; padding:0; border:0; border-radius:32px;
 }
@@ -29,21 +29,10 @@
 [data-theme=dark] .orbit-ring::before { background:#bdceff; box-shadow:0 0 6px #829aff }
 [data-theme=dark] .orbit-disc { background:#e4ecff; box-shadow:0 0 12px #90a4ff88 }
 [data-theme=dark] .orbit-disc::after { transform:translate(27%,-20%) }
-.auto-toggle {
-  min-height:32px; gap:6px; padding:0 10px; font-size:.76rem;
-  font-weight:650; color:var(--muted);
-}
-.auto-toggle span {
-  width:6px; height:6px; border-radius:50%; border:1px solid currentColor;
-}
-.auto-toggle[aria-pressed=true] { background:var(--accent-bg); color:var(--accent) }
-.auto-toggle[aria-pressed=true] span { background:currentColor }
-.auto-toggle:is(:hover,:focus-visible) { background:var(--accent); color:var(--color-white) }
 .orbit-toggle:hover .orbit-ring { border-color:var(--accent) }
 @media(prefers-reduced-motion:no-preference) {
   .orbit-ring { transition:rotate 1.1s cubic-bezier(.42,0,.18,1),border-color .3s }
   .orbit-disc,.orbit-disc::after { transition:transform .85s var(--settle),box-shadow .6s }
-  .auto-toggle { transition:background-color .25s,color .25s }
   ::view-transition-group(portfolio-orbit) { z-index:10 }
   ::view-transition-old(portfolio-orbit) { animation:none; opacity:0 }
   ::view-transition-new(portfolio-orbit) { animation:none }
@@ -71,8 +60,7 @@
 @media(max-width:400px) {
   .nav-shell .nav-wrap { padding-inline:10px 6px }
   .nav-shell .nav-wrap .wordmark { font-size:clamp(.76rem,3.75vw,.94rem) }
-  .theme-switch { margin-right:0; padding-right:3px; gap:0 }
-  .auto-toggle { padding:0 6px; font-size:.7rem; gap:4px }
+  .theme-switch { margin-right:0 }
   .orbit-toggle { width:38px; height:38px }
 }
 @media(max-width:330px) {

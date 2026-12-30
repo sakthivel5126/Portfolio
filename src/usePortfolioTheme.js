@@ -2,12 +2,23 @@ import { useEffect, useLayoutEffect, useState } from 'react';
 import { flushSync } from 'react-dom';
 import { useReducedMotion } from 'framer-motion';
 
-const key = 'portfolio-theme-mode';
+const key = 'portfolio-theme-override';
+
+export function nextBoundary(now) {
+  const next = new Date(now);
+  const hour = [5, 8, 17, 19].find(h => h > now.getHours());
+  next.setHours(hour ?? 29, 0, 0, 0);
+  return next.getTime();
+}
+
 function readMode() {
   try {
-    const saved = localStorage.getItem(key);
-    return ['light','dark','auto'].includes(saved) ? saved : 'auto';
-  } catch { return 'auto'; }
+    const saved = JSON.parse(localStorage.getItem(key));
+    if (saved?.until === nextBoundary(new Date()) && ['light','dark'].includes(saved.mode)) {
+      return saved;
+    }
+  } catch { /* Use the local schedule when storage is unavailable. */ }
+  return null;
 }
 
 export function localSky(hour) {
@@ -22,19 +33,20 @@ export function resolveSky(mode, hour) {
 }
 
 export function usePortfolioTheme() {
-  const [mode, setMode] = useState(readMode);
+  const [override, setOverride] = useState(readMode);
   const [hour, setHour] = useState(() => new Date().getHours());
   const reduced = useReducedMotion();
-  const sky = resolveSky(mode, hour);
+  const sky = resolveSky(override?.mode ?? 'auto', hour);
   const theme = sky === 'night' || sky === 'sunset' ? 'dark' : 'light';
 
   useEffect(() => {
-    if (mode !== 'auto') return;
     let timer;
     function refresh() {
       clearTimeout(timer);
       const now = new Date();
       setHour(now.getHours());
+      const until = nextBoundary(now);
+      setOverride(saved => saved?.until === until ? saved : null);
       timer = setTimeout(refresh, 60000 - now.getSeconds()*1000 - now.getMilliseconds());
     }
     refresh();
@@ -45,7 +57,7 @@ export function usePortfolioTheme() {
       document.removeEventListener('visibilitychange', refresh);
       window.removeEventListener('pageshow', refresh);
     };
-  }, [mode]);
+  }, []);
 
   useLayoutEffect(() => {
     const root = document.documentElement;
@@ -56,11 +68,13 @@ export function usePortfolioTheme() {
   }, [theme, sky]);
 
   function select(next, event) {
-    const now = new Date().getHours();
+    const time = new Date();
+    const now = time.getHours();
     const change = () => {
       setHour(now);
-      setMode(next);
-      try { localStorage.setItem(key, next); } catch { /* Session only */ }
+      const saved = {mode:next, until:nextBoundary(time)};
+      setOverride(saved);
+      try { localStorage.setItem(key, JSON.stringify(saved)); } catch { /* Session only */ }
     };
     if (reduced || !document.startViewTransition || resolveSky(next, now) === sky) return change();
     const rect = event?.currentTarget?.getBoundingClientRect();
@@ -71,8 +85,8 @@ export function usePortfolioTheme() {
   }
 
   return {
-    theme, sky, automatic: mode === 'auto',
+    theme,
     toggleTheme: event => select(theme === 'dark' ? 'light' : 'dark', event),
-    toggleAuto: event => select(mode === 'auto' ? theme : 'auto', event)
+
   };
 }

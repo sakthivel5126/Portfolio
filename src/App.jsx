@@ -218,7 +218,7 @@ const [show,setShow]=useState(false);
 useEffect(()=>{const update=()=>setShow(window.scrollY>450);update();window.addEventListener('scroll',update);return()=>window.removeEventListener('scroll',update)},[]);
 return show?<button className="backtop" title="Back to top" aria-label="Back to top" onClick={()=>window.scrollTo({top:0})}><ArrowUp/></button>:null
 }
-function Header({theme,sky,automatic,toggleTheme,toggleAuto}) {
+function Header({theme,toggleTheme}) {
   const location=useLocation();const [menu,setMenu]=useState(false);const [active,setActive]=useState('home');const progress=useRef(null);
   useEffect(() => {
     const update = () => {
@@ -279,11 +279,6 @@ function Header({theme,sky,automatic,toggleTheme,toggleAuto}) {
             title={theme==='dark'?'Switch to light mode':'Switch to dark mode'}>
             <span className="orbit-ring" aria-hidden="true"/>
             <span className="orbit-disc" aria-hidden="true"/>
-          </button>
-          <button type="button" className="auto-toggle" onClick={toggleAuto}
-            aria-label="Automatic theme by local time" aria-pressed={automatic}
-            title={automatic?'Auto: '+sky+' (local time). Click to pause.':'Follow local time'}>
-            <span aria-hidden="true"/>Auto
           </button>
         </div>
         <div ref={wrapper}>

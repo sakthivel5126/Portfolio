@@ -48,8 +48,8 @@
   background-position:80px 74px;opacity:.4;
 }
 [data-theme=dark] .night-photo {
-  border:1px solid #c4d6ff77;
-  box-shadow:0 0 0 9px #acbdff09,0 0 0 25px #9db0ff08,0 0 74px #818cf859,0 24px 70px #050b2180;
+  border:2px solid #fff;
+  box-shadow:0 0 9px #ffffff66,0 0 0 9px #ecf2ff10,0 0 0 22px #cfdcff09,0 0 64px #818cf866;
 }
 [data-theme=dark] :is(.bento,.education-card,.timeline-card,.coding-card,.resume-block,.contact-layout,.cert-card) {
   background:linear-gradient(135deg,#17223ae6,#101828ef);
