@@ -240,18 +240,18 @@
     .credential-badge,.resume-block,.contact-layout,.certificate-grid .cert-card,
     #projects .project-card,.gallery .cert-image
   ):is(:active,:focus-visible,:has(:focus-visible)) {
-    border-color:var(--card-edge);
-    box-shadow:var(--card-glow);
+    border-color:var(--panel-edge,var(--card-edge));
+    box-shadow:var(--panel-raised,var(--card-glow));
   }
 }
 
-/* On phones, only the centered slide gets the persistent glow.
+/* The centered slide gets a neutral shadow by day and a glow at night.
    Use flat selectors so the effect works in mobile browsers without CSS nesting. */
 @media (max-width:680px) {
   :is(#projects,#credentials) .gallery-track { padding-block:24px 24px }
   :is(#projects,#credentials) .gallery-arrow { top:calc(24px + var(--card) / 2) }
-  :root[data-theme] .site #projects .gallery-track > [data-current] .project-card,
-  :root[data-theme] .site #credentials .gallery-track > [data-current] .cert-image {
+  :root[data-theme=dark] .site #projects .gallery-track > [data-current] .project-card,
+  :root[data-theme=dark] .site #credentials .gallery-track > [data-current] .cert-image {
     --active-glow:var(--accent);
     border-color:color-mix(in srgb,var(--active-glow) 75%,var(--line));
     outline-color:color-mix(in srgb,var(--active-glow) 75%,var(--line));
@@ -263,7 +263,7 @@
     --active-glow:var(--cover-tone,var(--accent));
   }
   :root[data-theme=light] .site :is(#projects,#credentials) .gallery-track > [data-current] :is(.project-card,.cert-image) {
-    --active-glow:color-mix(in srgb,var(--accent) 72%,#b9895c);
+    box-shadow:var(--panel-raised);
   }
   :root[data-theme] .site #credentials .gallery-track > [data-current] .cert-image span { opacity:1 }
 }
@@ -277,4 +277,12 @@
     border-color:#9bb9ff40;
     box-shadow:inset 0 1px #ffffff0d;
   }
+}
+
+/* Keep the resting edges on light cards, including after a touch. */
+:root[data-theme=light] .site #projects .gallery .project-card {
+  outline-color:color-mix(in srgb,var(--text) 23%,var(--surface));
+}
+:root[data-theme=light] .site #credentials .gallery .cert-image {
+  border-color:var(--line);
 }
