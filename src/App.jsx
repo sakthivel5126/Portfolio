@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState, lazy, Suspense } from 'react';
 import { Link, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
-import { ArrowLeft, ArrowRight, ArrowUpRight, Award, BookOpen, BriefcaseBusiness, Check, Code2, Database, Download, ExternalLink, GraduationCap, Globe2, Layers3, Mail, Menu, Moon, Search, Sun, Terminal, X, Zap } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ArrowUpRight, Award, BookOpen, BriefcaseBusiness, Check, Code2, Database, Download, ExternalLink, GraduationCap, Globe2, Layers3, Mail, Menu, Search, Terminal, X, Zap } from 'lucide-react';
 import { useInView, useReducedMotion } from 'framer-motion';
-import { flushSync } from 'react-dom';
+import { usePortfolioTheme } from './usePortfolioTheme';
 import ContactForm from './components/contact/ContactForm';
 import { GitHubIcon as Github } from './components/ui/BrandIcons';
 import { profile } from './data/profile';
@@ -19,6 +19,7 @@ import './portfolio.css';
 import './gallery.css';
 import './motion.css';
 import './midnight.css';
+import './orbit.css';
 import certPreviews from './data/certPreviews.json';
 import { scrollToSection } from './scrollToSection';
 
@@ -217,7 +218,7 @@ const [show,setShow]=useState(false);
 useEffect(()=>{const update=()=>setShow(window.scrollY>450);update();window.addEventListener('scroll',update);return()=>window.removeEventListener('scroll',update)},[]);
 return show?<button className="backtop" title="Back to top" aria-label="Back to top" onClick={()=>window.scrollTo({top:0})}><ArrowUp/></button>:null
 }
-function Header({theme,toggleTheme}) {
+function Header({theme,sky,automatic,toggleTheme,toggleAuto}) {
   const location=useLocation();const [menu,setMenu]=useState(false);const [active,setActive]=useState('home');const progress=useRef(null);
   useEffect(() => {
     const update = () => {
@@ -272,9 +273,19 @@ function Header({theme,toggleTheme}) {
     <div className="nav-wrap">
       <Link className="wordmark" to="/#home">Sakthi's Portfolio</Link>
       <div className="nav-controls">
-        <button className="icon-btn" onClick={toggleTheme} aria-label={theme==='dark'?'Switch to light mode':'Switch to dark mode'}>
-          {theme==='dark'?<Sun size={20}/>:<Moon size={19}/>}
-        </button>
+        <div className="theme-switch" role="group" aria-label="Theme settings">
+          <button type="button" className="orbit-toggle" onClick={toggleTheme}
+            aria-label={theme==='dark'?'Switch to light mode':'Switch to dark mode'}
+            title={theme==='dark'?'Switch to light mode':'Switch to dark mode'}>
+            <span className="orbit-ring" aria-hidden="true"/>
+            <span className="orbit-disc" aria-hidden="true"/>
+          </button>
+          <button type="button" className="auto-toggle" onClick={toggleAuto}
+            aria-label="Automatic theme by local time" aria-pressed={automatic}
+            title={automatic?'Auto: '+sky+' (local time). Click to pause.':'Follow local time'}>
+            <span aria-hidden="true"/>Auto
+          </button>
+        </div>
         <div ref={wrapper}>
           <button ref={trigger} className="icon-btn menu-btn" onClick={()=>{setQuery('');setMenu(v=>!v)}}
             aria-controls="portfolio-menu" aria-expanded={menu} aria-label={menu?'Close menu':'Open menu'}>
@@ -315,18 +326,9 @@ function CommandPalette({close,toggleTheme}){
 }
 function Home({theme}){return <main><div id="home"><Hero theme={theme}/></div><About/><Skills/><Education/><Experience/><Summits/><Section id="credentials" eyebrow="Credentials" title="Certifications"><CertificateGallery/></Section><Badges/><Section id="projects" eyebrow="Selected work" title="Projects I’ve built." intro="Explore applications across web development, AI, IoT and enterprise software."><ProjectGallery/></Section><Resume/><Contact/><CodingProfiles/></main>}
 function App(){
-  const [theme,setTheme]=useState(()=>{try{return localStorage.getItem('portfolio-theme')||'light'}catch{return 'light'}});
+  const appearance=usePortfolioTheme();
+  const {theme,toggleTheme}=appearance;
   const [command,setCommand]=useState(false);const location=useLocation();
-  const reduced = useReducedMotion();
-  function toggleTheme(event) {
-    const change = () => setTheme(t=>t==='dark'?'light':'dark');
-    if (reduced || !document.startViewTransition) return change();
-    const rect = event?.currentTarget?.getBoundingClientRect();
-    const root = document.documentElement;
-    root.style.setProperty('--theme-x', rect ? rect.left+rect.width/2+'px' : '50%');
-    root.style.setProperty('--theme-y', rect ? rect.top+rect.height/2+'px' : '40%');
-    document.startViewTransition(() => flushSync(change));
-  }
   const [loading,setLoading]=useState(()=>{
     if(location.pathname!=='/' || location.hash || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
     try { return !localStorage.getItem('portfolio-intro-v2'); } catch { return true; }
@@ -335,7 +337,7 @@ const finish=useCallback(()=>{
     try { localStorage.setItem('portfolio-intro-v2','seen'); } catch { /* Storage may be unavailable. */ }
     setLoading(false);
   },[]);
-useEffect(()=>{document.documentElement.dataset.theme=theme;try {localStorage.setItem('portfolio-theme',theme);} catch { /* Private browsing */ }document.querySelector('meta[name=theme-color]')?.setAttribute('content',theme==='dark'?'#090d16':'#fafbfc');},[theme]);
+
   useEffect(() => {
     if (!location.hash) {
       window.scrollTo({top:0,behavior:'instant'});
@@ -352,6 +354,6 @@ useEffect(()=>{document.documentElement.dataset.theme=theme;try {localStorage.se
     return () => { cancelAnimationFrame(frame); stop?.(); };
   }, [location.key,location.hash]);
   useEffect(()=>{const handle=e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();setCommand(v=>!v);}};window.addEventListener('keydown',handle);return()=>window.removeEventListener('keydown',handle);},[]);
-  return <div className={loading?'site introducing':'site'}><a className="skip-link" href="#projects">Skip to projects</a><Preloader dark={theme==="dark"} isActive={loading} onComplete={finish}/>{!loading&&<><BackTop/><Header theme={theme} toggleTheme={toggleTheme}/></>}<Routes><Route path="/" element={<Home theme={theme}/>}/><Route path="/projects" element={<main className="subpage"><Section id="projects" eyebrow="Portfolio" title="All projects" intro="Browse my applications by category."><ProjectGallery all/></Section><div className="wrap return-home"><Link className="btn secondary" to="/#projects"><ArrowLeft size={18}/> Back to Projects</Link></div></main>}/><Route path="/certifications" element={<main className="subpage"><Section id="credentials" eyebrow="Credentials" title="All certifications"><CertificateGallery all/></Section><div className="wrap return-home"><Link className="btn secondary" to="/#credentials"><ArrowLeft size={18}/> Back to Certifications</Link></div></main>}/><Route path="*" element={<main className="subpage wrap"><h1>Page not found</h1><Link to="/">Return home</Link></main>}/></Routes>{command&&<CommandPalette close={()=>setCommand(false)} toggleTheme={toggleTheme}/>}</div>
+  return <div className={loading?'site introducing':'site'}><a className="skip-link" href="#projects">Skip to projects</a><Preloader dark={theme==="dark"} isActive={loading} onComplete={finish}/>{!loading&&<><BackTop/><Header {...appearance}/></>}<Routes><Route path="/" element={<Home theme={theme}/>}/><Route path="/projects" element={<main className="subpage"><Section id="projects" eyebrow="Portfolio" title="All projects" intro="Browse my applications by category."><ProjectGallery all/></Section><div className="wrap return-home"><Link className="btn secondary" to="/#projects"><ArrowLeft size={18}/> Back to Projects</Link></div></main>}/><Route path="/certifications" element={<main className="subpage"><Section id="credentials" eyebrow="Credentials" title="All certifications"><CertificateGallery all/></Section><div className="wrap return-home"><Link className="btn secondary" to="/#credentials"><ArrowLeft size={18}/> Back to Certifications</Link></div></main>}/><Route path="*" element={<main className="subpage wrap"><h1>Page not found</h1><Link to="/">Return home</Link></main>}/></Routes>{command&&<CommandPalette close={()=>setCommand(false)} toggleTheme={toggleTheme}/>}</div>
 }
 export default App;
