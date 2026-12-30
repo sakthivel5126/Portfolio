@@ -25,7 +25,7 @@
 .gallery-track > div{flex:0 0 var(--card);min-width:0;scroll-snap-align:start}
 .gallery-track:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}
 .gallery-arrow{
-  position:absolute;top:calc(12px + var(--card) * .625);
+  position:absolute;top:calc(12px + var(--card) / 2);
   width:46px;height:46px;transform:translateY(-50%);
   border-radius:50%;display:grid;place-items:center;
   border:1px solid #ffffff75;background:#ffffff85;color:#172135;
@@ -44,20 +44,20 @@
   border:0;background:none;box-shadow:none;overflow:visible;transform:none;
 }
 .gallery .cert-image,.gallery .cover{
-  position:relative;aspect-ratio:4/5;width:100%;height:auto;
-  border-radius:7.5% / 6%;overflow:hidden;
+  position:relative;aspect-ratio:1;width:100%;height:auto;
+  border-radius:7.5%;overflow:hidden;
   transition:transform .45s cubic-bezier(.2,.75,.2,1),box-shadow .45s;
 }
 .gallery .cert-image{
   display:block;background:var(--surface);border:1px solid var(--line);padding:0;
 }
 .gallery .cert-image img{
-  position:absolute;inset:14% 5% 10%;width:90%;height:76%;min-height:0;
+  position:absolute;inset:18% 5% 8%;width:90%;height:74%;min-height:0;
   object-fit:contain;filter:drop-shadow(0 9px 10px #10152820);
 }
 .gallery .cert-image span{opacity:0;transition:opacity .25s;bottom:5%;right:6%}
 .gallery .cert-image:is(:hover,:focus-visible) span{opacity:1}
-.gallery .cert-meta{padding:20px 0 0}
+.gallery .cert-meta{padding:14px 0 0}
 .gallery .cert-meta svg,.gallery .project-category,.gallery .project-content .tags{display:none}
 .gallery .cert-meta h3,.gallery .project-content h3{font-size:clamp(1rem,1.13vw,1.34rem);line-height:1.35}
 .gallery .cert-meta p,.gallery .project-content p{font-size:clamp(.9rem,1.04vw,1.24rem);line-height:1.45;margin:0}
@@ -73,7 +73,7 @@
   padding:0;
   border:0;
   background:var(--elevated);
-  aspect-ratio:4/5;
+  aspect-ratio:1;
 }
 .project-card .cover:focus-visible { outline:3px solid white; outline-offset:-6px }
 .project-art { display:block; width:100%; height:100%; object-fit:cover }
@@ -98,7 +98,13 @@
 }
 .gallery .cert-image .cover-badge{background:var(--elevated);color:var(--text)}
 .gallery :is(.cover,.cert-image):hover{transform:translateY(-5px);box-shadow:var(--shadow-large)}
-.site main:not(.subpage) #credentials .wrap{width:min(75.5vw,1445px)}
+.site main:not(.subpage) #credentials {padding-block:clamp(40px,4vw,64px)}
+.site main:not(.subpage) #credentials .wrap{width:min(75.52vw,1445px)}
+#credentials .section-head h2 {margin-bottom:0}
+#credentials .gallery-track {padding-top:6px}
+#credentials .gallery-arrow {top:calc(6px + var(--card) / 2)}
+.subpage .section {padding-block:clamp(28px,4vw,60px)}
+.subpage .section-head {margin-bottom:22px}
 @media(max-width:1050px){
   .gallery{--card:39vw;--gap:2vw;--gutter:10vw}
   .site main:not(.subpage) #credentials .wrap{width:80vw}
@@ -135,12 +141,13 @@
   --gap:inherit;
   --gutter:calc((100vw - var(--content-width)) / 2);
 }
-#projects .section-head { margin-bottom:20px; max-width:100% }
+:is(#projects,#credentials) .section-head { margin-bottom:20px; max-width:100% }
 #projects .section-head h2 { margin-bottom:8px }
 #projects .section-head p { line-height:1.5 }
 #projects .filter-row { margin-bottom:10px; gap:8px }
-#projects .gallery-track { align-items:stretch; padding-bottom:16px }
-#projects .gallery + .center { margin-top:8px }
+:is(#projects,#credentials) .gallery-track { padding-bottom:16px }
+#projects .gallery-track { align-items:stretch }
+:is(#projects,#credentials) .gallery + .center { margin-top:8px }
 #projects .gallery .project-content h3 { margin-bottom:6px }
 #projects .gallery .project-actions {
   flex-wrap:nowrap;
@@ -152,10 +159,10 @@
 }
 @media(max-width:680px){
   .site main:not(.subpage) #projects { --columns:1; --card:min(90vw,max(245px,72vw)); --gap:14px }
-  #projects .section-head { margin-bottom:16px }
+  :is(#projects,#credentials) .section-head { margin-bottom:16px }
   #projects .filter-row { gap:6px; margin-bottom:6px }
   #projects .filter-row button { padding:7px 10px }
-  #projects .gallery + .center { margin-top:4px }
+  :is(#projects,#credentials) .gallery + .center { margin-top:4px }
 }
 @media(max-width:370px), (min-width:681px) and (max-width:810px), (min-width:1051px) and (max-width:1300px) {
   #projects .gallery .project-actions .text-button { font-size:.77rem }

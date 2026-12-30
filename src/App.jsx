@@ -223,21 +223,17 @@ function Header({theme,toggleTheme}) {
   const header = useRef(null);
   useEffect(() => {
     const bar = header.current;
-    const projects = document.querySelector('main:not(.subpage) #projects');
-    const heading = projects?.querySelector('.section-head');
+    const sections = [...document.querySelectorAll('main:not(.subpage) :is(#credentials,#projects)')];
     let previous = window.scrollY;
     const updateVisibility = () => {
-      if (!heading) {
-        bar.removeAttribute('data-tucked');
-        return;
-      }
       const y = window.scrollY;
       const delta = y - previous;
-      const top = heading.getBoundingClientRect().top;
-      const bottom = projects.getBoundingClientRect().bottom;
       const edge = bar.offsetHeight;
-      // Give the heading and artwork room as they pass under the floating bar.
-      if (top > edge + 16 || bottom < edge || delta < -5) {
+      const overGallery = sections.some(section => {
+        const bounds = section.getBoundingClientRect();
+        return bounds.top <= edge + 16 && bounds.bottom > edge;
+      });
+      if (!overGallery || delta < -5) {
         bar.removeAttribute('data-tucked');
       } else if (delta > 5) {
         bar.setAttribute('data-tucked','');

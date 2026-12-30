@@ -49,13 +49,20 @@ export function usePortfolioTheme() {
       setOverride(saved => saved?.until === until ? saved : null);
       timer = setTimeout(refresh, 60000 - now.getSeconds()*1000 - now.getMilliseconds());
     }
+    function sync(event) {
+      if (event.type === 'storage' && event.key !== key && event.key !== null) return;
+      if (event.type === 'storage' || event.persisted) setOverride(readMode());
+      refresh();
+    }
     refresh();
     document.addEventListener('visibilitychange', refresh);
-    window.addEventListener('pageshow', refresh);
+    window.addEventListener('pageshow', sync);
+    window.addEventListener('storage', sync);
     return () => {
       clearTimeout(timer);
       document.removeEventListener('visibilitychange', refresh);
-      window.removeEventListener('pageshow', refresh);
+      window.removeEventListener('pageshow', sync);
+      window.removeEventListener('storage', sync);
     };
   }, []);
 

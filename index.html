@@ -4,6 +4,28 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#ffffff" />
+    <script>
+      // Match the scheduled palette before React loads on any direct route.
+      (() => {
+        const now = new Date();
+        const h = now.getHours();
+        let sky = h < 5 || h >= 19 ? 'night' : h < 8 ? 'sunrise' : h < 17 ? 'day' : 'sunset';
+        try {
+          const saved = JSON.parse(localStorage.getItem('portfolio-theme-override'));
+          const until = now.setHours([5,8,17,19].find(hour => hour > h) ?? 29, 0, 0, 0);
+          if (saved?.until === until && ['light','dark'].includes(saved.mode)) {
+            sky = saved.mode === 'dark' ? 'night' : 'day';
+          }
+        } catch { /* Follow local time without storage. */ }
+        const root = document.documentElement;
+        root.dataset.sky = sky;
+        root.dataset.theme = sky === 'night' || sky === 'sunset' ? 'dark' : 'light';
+        const color = {sunrise:'#fff5e9',day:'#fafbfc',sunset:'#241b34',night:'#090d16'}[sky];
+        root.style.setProperty('--initial-bg',color);
+        document.querySelector('meta[name=theme-color]').content = color;
+      })();
+    </script>
+    <style>html{background-color:var(--bg,var(--initial-bg))}</style>
     <link rel="icon" href="/favicon.ico?v=3" sizes="32x32" />
     <link rel="icon" type="image/png" sizes="32x32" href="/sakthi-32.png?v=3" />
     <link rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg?v=3" />

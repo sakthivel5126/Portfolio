@@ -61,8 +61,34 @@
   .nav-shell .nav-wrap { padding-inline:10px 6px }
   .nav-shell .nav-wrap .wordmark { font-size:clamp(.76rem,3.75vw,.94rem) }
   .theme-switch { margin-right:0 }
-  .orbit-toggle { width:38px; height:38px }
+
 }
 @media(max-width:330px) {
   .nav-shell .nav-wrap .wordmark { white-space:normal; flex-shrink:1 }
 }
+
+@media(max-width:767px), (pointer:coarse) {
+  .theme-switch { flex-shrink:0 }
+  .orbit-toggle { width:44px; height:44px; touch-action:manipulation }
+  .orbit-toggle:active .orbit-disc { transform:scale(.8) }
+  .nav-shell .nav-wrap { gap:6px }
+}
+@media(max-width:767px) and (prefers-reduced-motion:no-preference) {
+  :root[data-theme]::view-transition-new(root) {
+    animation-duration:.72s;
+    filter:none !important;
+  }
+}
+@supports not (view-transition-name:root) {
+  @media(prefers-reduced-motion:no-preference) {
+    .site, .subpage, .theme-switch, .modal, .cert-card, .cert-image, .project-card {
+      transition:background-color .4s,color .4s,border-color .4s,transform .3s,box-shadow .3s;
+    }
+  }
+}
+:root {background-color:var(--bg)}
+.subpage {color:var(--text)}
+[data-sky=sunset] :is(#projects .project-card,.cert-card,.cert-image,.modal) {
+  background:var(--surface); border-color:var(--line);
+}
+[data-sky=sunset] .gallery .cert-card {background:none}
