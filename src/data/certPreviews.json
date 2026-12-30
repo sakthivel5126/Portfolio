@@ -1,0 +1,74 @@
+{
+  "/uploads/certifications/salesforce-platform-developer.png": {
+    "src": "/cert-previews/salesforce-platform-developer.webp",
+    "width": 720,
+    "height": 402,
+    "placeholder": "data:image/webp;base64,UklGRtQAAABXRUJQVlA4IMgAAADwBQCdASowABsAPvVmqk8qpaQiNVgMAVAeiWoAtvagMr/BFMVEMndutJggpFUbVk2yyAVGkGbRAAD+5CRcYz+4Nq9NoD//Ctbr7AzHlJpuSlduc8CdUlQT3Ts/fDpVFzHrOxiwIAXMbMuMTkKTjn95DV6JlSvCY6Mn2vE6sL160vWzwrhP1oKkk84T5clwy8FakaKgtgdwmyEhUU+/Xc9xNMOTkfF0Nne+u+y1/wWbIm9+ovNm5Zr7G5YBNvlc8mL95tpZQqIAAA=="
+  },
+  "/uploads/certifications/decision-trees-python.png": {
+    "src": "/cert-previews/decision-trees-python.webp",
+    "width": 720,
+    "height": 509,
+    "placeholder": "data:image/webp;base64,UklGRpoAAABXRUJQVlA4II4AAAAwBgCdASowACIAPv1irE8rJSQiNVgKqWAfiWcAAL8QCnMvQYVGfhrwgrnsAPH0wqR5OQpuOl3NkWQAAP73AMKk/C1MIk0jS3OsBrmPgmcDJ+AGC77pCYiP1+Q61fxp2Iwuj+0UohiI1+ahlA1lej3ZY/TJcKISITL9jyFa2MY3XrNFJkswAlpiAC+IsAAA"
+  },
+  "/uploads/certifications/aillm-python-completion.png": {
+    "src": "/cert-previews/aillm-python-completion.webp",
+    "width": 720,
+    "height": 403,
+    "placeholder": "data:image/webp;base64,UklGRsgAAABXRUJQVlA4ILwAAADQBQCdASowABsAPwFwr0+rJqQiKqwBYCAJYwDLLEX429Ayk2jLMzhWGinvz/1yofmKFn8N1/gAAM3z6v6toeSWqf9ECNQZRthOkAd0dqAZesOiky0AhLlq5EBD38A1xXs4gvQwGqWN6XzF6iwAIyGpwnZYRH+sY1mQnsJ4NSWRRMnpT0RvXeE054JqX4eWFPQcDk0eM4x2Y4r5UPtRXfUDBxeBRc1C+lAw5XVy+eXf3ycmwXMEwUBoHQAAAA=="
+  },
+  "/uploads/certifications/infosys-cpp.png": {
+    "src": "/cert-previews/infosys-cpp.webp",
+    "width": 720,
+    "height": 487,
+    "placeholder": "data:image/webp;base64,UklGRrAAAABXRUJQVlA4IKQAAAAQBgCdASowACAAPvlqq08qpiQiMBqtUVAfCWcAzNBdbWddRLKL2lpXGdeVxmj6j9iyZAPvs4herAAA/vlpJTofyhxi4sLbaKsn3GAkKvjiaZVRuW4y8KX7VkNx+letzcAIARUAI+wKtXqJJ9ehbxS4E8jLbrDU/m4OPd6FLwVCskD7cQuE1hfpqqCM0KPthVwL51fQ+eCkDGLnNZZv8KoRUXAAAA=="
+  },
+  "/uploads/certifications/ibm-ai-fundamentals.png": {
+    "src": "/cert-previews/ibm-ai-fundamentals.webp",
+    "width": 720,
+    "height": 529,
+    "placeholder": "data:image/webp;base64,UklGRjgBAABXRUJQVlA4ICwBAABQBwCdASowACMAPwFsrU8rJiQiLjQOYWAgCWQAzjBeMkwQT4unDJXZu84FLwlTkN52g5AG403D+R6RnijS+ARnOUhAAM4+tcV0lPDyUxYvn9PJaGU9FNu3q+iC34v0yElJWlkdayJMneNIOu0HHLnPML2STLUC+IAZgAJoCZYBWF47pUNktm70uvHuqBZQBRfxxe0+KbpiG6NAu5CL1cdC2zC1zmxpGW0o2Z9CtO//SfrsTk0FMBJuqDAbA54pmOFBERp6IxhF7BJof4zNZi6h+dATMF4xiiwa/rk7K2qIDShGI0EPH3NGGnFdx+nTI0SQGEOfvtwTAVieoheXWqvdbTMTToAzaZWGB83Xw4CvOpKhLeIf8SzME11qHac/S8t4OVNqF0gM7ipAAAA="
+  },
+  "/uploads/certifications/ibm-getting-started-ai.png": {
+    "src": "/cert-previews/ibm-getting-started-ai.webp",
+    "width": 720,
+    "height": 539,
+    "placeholder": "data:image/webp;base64,UklGRi4BAABXRUJQVlA4ICIBAACwCACdASowACQAPvFcqU8ppKQiNVqtUTAeCWQAvbU1SMbbNKF2pmGAL3WPO8M5fZQ/dxhQbl/p25PLwxJivnLbiv1sYnS0+wVIFVPXvYAA/DcZCx7gJGUODtevnHLaKYUkC4jfaH+JOfqx4273xbhiw6mSjv9LrcjSRRht8amSOqz03786g7InvV2j2hSqgCPQXD/DEimjikEtTtfUCaan4dWSH1QTAsOfR96aoLOO6DhwjoOnS0RfEaqpppN+Augga08rUqFfUyiM2JktmkaPi9sw9mwXRPQpIWmOoC7u5Bal7kWIjvJ5FvF4TwgVuj4+7JQcVp8LalDYOx5vM4uXm7gf5/gEQC88C90WppSz2ZNr+boRwc/7PUK2TkrIsAAAAA=="
+  },
+  "/uploads/certifications/exploratory-data-analysis.png": {
+    "src": "/cert-previews/exploratory-data-analysis.webp",
+    "width": 720,
+    "height": 509,
+    "placeholder": "data:image/webp;base64,UklGRgIBAABXRUJQVlA4IPYAAAAwBgCdASowACIAPwFqqlCrJaOisdZqAWAgCUAZQAHds5fRac3aezlvJyCPezgzxs6tB3BuHF094RAAAP7t4AbcQHMosYmqvQ5SKYWwUEQ4/BDtzxTEV18s88qF7q/fCA+MwNZRqEMvZcifZ7tTH5gljpfo+YPOmivs9cCFweH7sT6KZVL2OJqawDrUrMNaXRujjo5484gt5vuQ5ylxU+DjaX6ye+s/AV/ZcdcodEftqvpoQa4zqnyjam6yAkLG0rUk/7OmNE/4Uc4+nGv+MU7Sp1FMZ2PZY7q7sCTx9R5GoY6L7m88JI4z5Qp5cPrVAJcuvAaAAAA="
+  },
+  "/uploads/certifications/database-management-system-part-1.png": {
+    "src": "/cert-previews/database-management-system-part-1.webp",
+    "width": 720,
+    "height": 509,
+    "placeholder": "data:image/webp;base64,UklGRpoAAABXRUJQVlA4II4AAAAQBgCdASowACIAPv1irE8rJSQiNVgKqWAfiWcAAL8QCnMvQYVGfhrwgtiop7JhkEi370+0mcGjGuAA/vcAwqT8LUwiTSNLc6wGuY+CZwMn4AYLvukJiI/X5DrjAXWIVwMytFP0UTEfoQOE70hS6i5AqafGDUOATsEVlC5BUoksH0PoDvhi4bS4G3vHAAAA"
+  },
+  "/uploads/certifications/agile-software-projects.png": {
+    "src": "/cert-previews/agile-software-projects.webp",
+    "width": 720,
+    "height": 509,
+    "placeholder": "data:image/webp;base64,UklGRqAAAABXRUJQVlA4IJQAAADwBQCdASowACIAPvlirU8qpSSiNVgKqVAfCWcAAL8QCnMvQ8j7yL7WbPXIF1dd03Cvstn1/988AAD+9wDCpPwtTCJNI0uF3b5tlLUbjRF7qmovVvG+XTqr8h1Ifi2u9UFsiOTBV9EVmEMoG4Bg1RB+00AgSAb9gGcCVyS2ZuIkwBeJ1IlAp+kj7y0qaetTlo1wAAAA"
+  },
+  "/uploads/certifications/human-computer-interaction.png": {
+    "src": "/cert-previews/human-computer-interaction.webp",
+    "width": 720,
+    "height": 516,
+    "placeholder": "data:image/webp;base64,UklGRmQBAABXRUJQVlA4IFgBAACQBwCdASowACIAPwFoqE8rJiOiNVVaqWAgCUOAAcLdC2ulTHtSWC2OSDFQTa6nOYHCU3nsAhwO+aLVBqsLIhsvBSL5umYA/usj+JddGDOSCSnkaiz5XBY+thk5wOvHlb6uQzDLNKxbg9qeyuJdjaF4XenUk7YZRk3EdkaR3ah2WsYNfuRZQnap8MMQO99BNo3I83k6FfW3zdXMGDW3fcDbFHNGVSB3ZyHeVVLRBCGWoAu1+Jq+7x9O/L+44BwRcBeRfw9uPW26BAvHIf3X3yAcCCSGr1S0Bkt9s7KaVPBNcBqa0JrUrBTfnnVNJW7nsdWc8T/6quGrPImi2veotikp8dWRQepk4VNmY1snW/BTFPrVAKCp9mMHa9ARY3O1Q/qBEZoiBykoCKtcUTYYA4+wYiSfQ48pF5YI72auRg+RX27MSHzPiZDwtuM2OdKvVD9Fmf37gAAAAA=="
+  },
+  "/uploads/certifications/demystifying-networking.png": {
+    "src": "/cert-previews/demystifying-networking.webp",
+    "width": 720,
+    "height": 510,
+    "placeholder": "data:image/webp;base64,UklGRiQBAABXRUJQVlA4IBgBAADQBgCdASowACIAPwFwtFGrJiUiqrqqqWAgCUAZ+zf+r/BfUVhRu18gr14u0tmL/cFoayU6gyK1PqXMh13mHcYA/vuqdk0c2FQ3eE/ZO0kVBFcs1Hf+ShSF7L6D1coLAh5VXeal17QO0Is0S6WqEEQ425kZ4N0edDx9ziUkA3HzWjunKayGcp/HWSaHaOezK3bMmFtDTWIr0c4leQZbcCx2sDme42oQBrZAFgCSF3kk8RWt2+bZDNDnR1YwYSubv+o9LahqcoJPu1kwmNhi7PpEKNqpM69bob3/CVtxwAOTktFqSV7U2SuSfjWdarK/ideIWx9huZvynw+tm71ndk63bIRRn7Lrg1Ke+McG8WGdppZE76bQAAAA"
+  },
+  "/uploads/certifications/privacy-security-social-media.png": {
+    "src": "/cert-previews/privacy-security-social-media.webp",
+    "width": 720,
+    "height": 510,
+    "placeholder": "data:image/webp;base64,UklGRkABAABXRUJQVlA4IDQBAABwBwCdASowACIAPv1orU8rJiQiNVVaqWAfiUAZ9j/8DTRaGPNCrRc13UtqQR3RyBd3DinVjf421ivWDxlCbixCBR8nAAD+9hPIiwYGN+PbCYqAtvnT/uj1cFym+RM515n7PTXa3ls8rmIWVeYBMqvKGbRNmgoIwU9ZNDDZngjYOcvS2mNMZuA40FC9Q48oqr2GqVxrQUvlR0Hzu7Ndn2C8sISp00LRnVibyXAbDQYypPFDpBrygo1MfvAV2MPhcWq9iNu6xX32U2zdhT0XJxO6TC1V6T3XX7PHIiscZq3OZdKQAxTlVUpIS5lbRq34dBCqR9+Ss6gtTaoRAoOoMCAGTXP53IkGs8eHt5ofvvt3Rdnu03rqiZUlJcci1jJ8A3b7/NFcExX6PzgbPC6zU6cr2lgAAA=="
+  }
+}

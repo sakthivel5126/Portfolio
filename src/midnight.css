@@ -1,0 +1,136 @@
+/* Midnight palette. All overrides are scoped to the dark theme. */
+:root[data-theme=dark] {
+  --bg:#090d16; --surface:#111827; --elevated:#192439;
+  --text:#f1f5f9; --muted:#a9b7ce; --accent:#a5b4fc;
+  --accent-hover:#cfdaff; --accent-bg:#222e50; --line:#293753;
+  --color-white:#090d16; --glass-surface:#111a2de6;
+  --shadow:0 10px 32px #02061144; --shadow-large:0 18px 48px #02061177;
+  --moon:#818cf8;
+}
+[data-theme=dark] .site {
+  background:radial-gradient(ellipse 85% 680px at 75% 0,#172348,transparent),var(--bg);
+}
+[data-theme=dark] .section {
+  background:radial-gradient(ellipse 68% 72% at 94% 14%,#6366f10e,transparent);
+  border-color:#8397d21a;
+}
+[data-theme=dark] .section:nth-of-type(even) {
+  background:radial-gradient(ellipse 64% 70% at 4% 55%,#4788d912,transparent);
+}
+[data-theme=dark] .nav-wrap,[data-theme=dark] #portfolio-menu {
+  background:linear-gradient(115deg,#19253ccf,#0e1629d9);
+  border-color:#a6baff3b;
+  backdrop-filter:blur(23px) saturate(140%);
+  box-shadow:inset 0 1px #ffffff0b,0 6px 28px #02061666,0 0 20px #818cf80d;
+}
+[data-theme=dark] .progress-bar {
+  background:linear-gradient(90deg,#748bff,#94eaff);
+  box-shadow:0 0 8px #818cf8aa;
+}
+[data-theme=dark] .nav-wrap .menu-btn:is(:hover,:focus-visible) {
+  background:var(--accent);color:var(--bg)
+}
+[data-theme=dark] #home>div,[data-theme=dark] .night-intro {
+  background:radial-gradient(ellipse 47% 65% at 73% 48%,#293663 0%,#142040 44%,transparent 100%),
+    linear-gradient(164deg,#090d1600,#090d16 94%);
+}
+[data-theme=dark] .night-intro { background-color:var(--bg) }
+[data-theme=dark] #home>div::before,[data-theme=dark] #home>div::after {
+  content:'';position:absolute;inset:0;pointer-events:none;opacity:.68;
+  background-image:radial-gradient(circle at 13% 21%,#fff 0.8px,transparent 1.5px),
+    radial-gradient(circle at 45% 68%,#a6befa 1px,transparent 1.7px),
+    radial-gradient(circle at 81% 35%,#e5eeff .7px,transparent 1.3px);
+  background-size:217px 193px,347px 283px,269px 229px;
+  mask-image:linear-gradient(90deg,#0001,#0002 40%,black 65%);
+}
+[data-theme=dark] #home>div::after {
+  background-size:383px 297px,255px 401px,457px 327px;
+  background-position:80px 74px;opacity:.4;
+}
+[data-theme=dark] .night-photo {
+  border:1px solid #c4d6ff77;
+  box-shadow:0 0 0 9px #acbdff09,0 0 0 25px #9db0ff08,0 0 74px #818cf859,0 24px 70px #050b2180;
+}
+[data-theme=dark] :is(.bento,.education-card,.timeline-card,.coding-card,.resume-block,.contact-layout,.cert-card) {
+  background:linear-gradient(135deg,#17223ae6,#101828ef);
+  border-color:#a7bcff26;
+}
+[data-theme=dark] .gallery .cert-card { background:none }
+[data-theme=dark] .cert-image {
+  background:linear-gradient(145deg,#202d49cc,#111b31ed 60%,#162045);
+  border-color:#9bb9ff40;
+  box-shadow:inset 0 1px #ffffff0d;
+}
+[data-theme=dark] .cert-image img { filter:drop-shadow(0 10px 15px #0005) }
+[data-theme=dark] .cert-image:is(:hover,:focus-visible) {
+  border-color:var(--accent);box-shadow:0 0 24px #818cf82e;
+}
+[data-theme=dark] .gallery .cert-image .cover-badge { background:#0c1225bd;color:#d7e3ff }
+[data-theme=dark] #projects .project-card {
+  background:#111a2c;outline-color:#95a9ed42;
+}
+[data-theme=dark] #projects .project-card:is(:hover,:focus-within) {
+  outline-color:color-mix(in srgb,var(--cover-tone) 70%,#fff);
+  box-shadow:0 5px 20px color-mix(in srgb,var(--cover-tone) 25%,transparent);
+}
+[data-theme=dark] .education-roadmap::before,
+[data-theme=dark] .timeline-item:not(:last-child)::after {
+  background:linear-gradient(125deg,#506dbf,#a5b4fc,#5483be);
+  box-shadow:0 0 9px #818cf877;
+}
+[data-theme=dark] :is(.education-marker,.timeline-dot) {
+  background:#172648;color:#b4ceff;border-color:#405888;
+  box-shadow:0 0 18px #7187ff38,inset 0 1px #cedaff1a;
+}
+[data-theme=dark] .skill-card .tags span { --tech:var(--tone) }
+[data-theme=dark] .skill-card [data-tech="Java"] { --tech:#ff966e }
+[data-theme=dark] .skill-card [data-tech="Python"] { --tech:#ffd458 }
+[data-theme=dark] .skill-card [data-tech="JavaScript"] { --tech:#ffe45f }
+[data-theme=dark] .skill-card [data-tech="React"] { --tech:#61dafb }
+[data-theme=dark] .skill-card [data-tech="HTML"] { --tech:#fb784c }
+[data-theme=dark] .skill-card [data-tech="CSS"] { --tech:#699bff }
+[data-theme=dark] .skill-card :is([data-tech="MongoDB"],[data-tech="Node.js"],[data-tech="Android Studio"]) { --tech:#66da9b }
+[data-theme=dark] .skill-card .tags span:hover {
+  border-color:var(--tech);color:color-mix(in srgb,var(--tech) 60%,white);
+  background:color-mix(in srgb,var(--tech) 12%,var(--surface));
+}
+[data-theme=dark] .skill-card .tags span:hover b { background:var(--tech);color:var(--bg) }
+[data-theme=dark] .form-panel :is(input,textarea) {
+  color:var(--text);background:#0a1121;border-color:#344563;
+}
+[data-theme=dark] .form-panel :is(input,textarea)::placeholder { color:#94a3b8 }
+[data-theme=dark] .form-panel :is(input,textarea):focus {
+  border-color:var(--accent);box-shadow:0 0 0 3px #818cf82b,0 0 20px #748aff1c;
+}
+[data-theme=dark] :is(.hero-linkedin,.btn.primary,.form-panel button[type=submit],.backtop){
+  background:linear-gradient(115deg,#c8d3ff,#91a6ff 45%,#9fe5fb);
+  background-size:180% 100%;color:#091126;box-shadow:0 5px 22px #778dfa29;
+}
+[data-theme=dark] :is(.hero-linkedin,.btn.primary,.form-panel button[type=submit],.backtop):is(:hover,:focus-visible){
+  background-position:100% 0;box-shadow:0 6px 26px #778dfa50;
+}
+@keyframes starlight { from {opacity:.28} to {opacity:.85} }
+@media(prefers-reduced-motion:no-preference) {
+  [data-theme=dark] #home>div::before {animation:starlight 5s ease-in-out infinite alternate}
+  [data-theme=dark] #home>div::after {animation:starlight 7s -4s ease-in-out infinite alternate}
+  [data-theme=dark] :is(.hero-linkedin,.btn.primary,.form-panel button[type=submit],.backtop) {
+    transition:background-position .65s var(--settle),box-shadow .35s,transform .24s,scale .18s;
+  }
+  [data-theme=dark] .skill-card .tags :is(span,b) { transition:background-color .22s,color .22s,border-color .22s }
+  :root[data-theme=light]::view-transition-new(root) {animation-name:daybreak}
+  @keyframes daybreak {
+    from {clip-path:circle(0 at var(--theme-x) var(--theme-y));filter:sepia(.32) brightness(.9)}
+    to {clip-path:circle(145vmax at var(--theme-x) var(--theme-y));filter:none}
+  }
+  :root[data-theme=dark]::view-transition-new(root) {
+    animation-name:moonrise;
+  }
+  @keyframes moonrise {
+    from {clip-path:circle(0 at var(--theme-x) var(--theme-y));filter:brightness(1.32)}
+    to {clip-path:circle(145vmax at var(--theme-x) var(--theme-y));filter:brightness(1)}
+  }
+}
+@media(max-width:767px) {
+  [data-theme=dark] #home>div {background:radial-gradient(ellipse 80% 44% at 50% 27%,#2b3b70,transparent)}
+  [data-theme=dark] #home>div::before,[data-theme=dark] #home>div::after {mask-image:linear-gradient(black,transparent 65%)}
+}

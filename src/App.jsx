@@ -18,6 +18,8 @@ import {ArrowUp} from 'lucide-react';
 import './portfolio.css';
 import './gallery.css';
 import './motion.css';
+import './midnight.css';
+import certPreviews from './data/certPreviews.json';
 import { scrollToSection } from './scrollToSection';
 
 const ResumeViewer = lazy(() => import('./components/about/ResumeViewer'));
@@ -61,8 +63,13 @@ function ProjectVisual({project, detail=false}) {
     loading={detail ? 'eager' : 'lazy'} decoding="async" draggable={false} />;
 }
 
+const coverTones = {
+  1:'#30c8ca', 2:'#a3ca61', 3:'#ecae50', 4:'#ff833f', 5:'#1ccdaf',
+  6:'#b698ff', 7:'#cc76ee', 8:'#618eff', 9:'#e55c74', 10:'#f6a575',
+  11:'#508dff', 12:'#7380ff', 13:'#e9b155',
+};
 function ProjectCard({project,onOpen,compact}) {
-  return <article className="project-card">
+  return <article className="project-card" style={{'--cover-tone':coverTones[project.id]}}>
     <button type="button" className="cover" onClick={()=>onOpen(project)}
       aria-label={'View case study for '+project.title}>
       <ProjectVisual project={project}/>
@@ -123,23 +130,37 @@ function Summits() {
   </Section>;
 }
 const skillIcons=[Terminal,Code2,Layers3,Database,Globe2,Zap];
-function Skills(){return <Section id="skills" eyebrow="Toolkit" title="Skills & technologies" intro="Languages, frameworks and tools I use to bring projects to life."><div className="skills-grid">{skillGroups.map((g,i)=>{const Icon=skillIcons[i%skillIcons.length];return <Reveal key={g.id} className="skill-card" delay={i%3*.12}><div className="skill-heading"><div className="skill-icon"><Icon size={24}/></div><h3>{g.title.trim()}</h3></div><div className="tags">{g.skills.map(s=><span key={s.name}><b aria-hidden="true">{({Python:"Py",Java:"J",JavaScript:"JS",React:"⚛",HTML:"</>",CSS:"#","Node.js":"N","REST APIs":"{}",MySQL:"SQL",MongoDB:"M",PostgreSQL:"Pg","Adobe Illustrator":"Ai","Adobe Photoshop":"Ps","Adobe Premiere Pro":"Pr"})[s.name]||s.name[0]}</b>{s.name}</span>)}</div></Reveal>;})}</div></Section>}
+function Skills(){return <Section id="skills" eyebrow="Toolkit" title="Skills & technologies" intro="Languages, frameworks and tools I use to bring projects to life."><div className="skills-grid">{skillGroups.map((g,i)=>{const Icon=skillIcons[i%skillIcons.length];return <Reveal key={g.id} className="skill-card" delay={i%3*.12}><div className="skill-heading"><div className="skill-icon"><Icon size={24}/></div><h3>{g.title.trim()}</h3></div><div className="tags">{g.skills.map(s=><span key={s.name} data-tech={s.name}><b aria-hidden="true">{({Python:"Py",Java:"J",JavaScript:"JS",React:"⚛",HTML:"</>",CSS:"#","Node.js":"N","REST APIs":"{}",MySQL:"SQL",MongoDB:"M",PostgreSQL:"Pg","Adobe Illustrator":"Ai","Adobe Photoshop":"Ps","Adobe Premiere Pro":"Pr"})[s.name]||s.name[0]}</b>{s.name}</span>)}</div></Reveal>;})}</div></Section>}
 function Education(){return <Section id="education" eyebrow="Education" title="My academic journey"><div className="education-roadmap">{education.map((e,i)=><Reveal className="education-step" key={e.id} delay={i*.16}><div className="education-marker"><GraduationCap size={23}/></div><div className="education-card"><div className="eyebrow">{e.period}</div><h3>{e.degree}</h3><p>{e.school}</p><strong>{e.description}</strong></div></Reveal>)}</div></Section>}
+function CertificateImage({certificate, full=false}) {
+  const {file, name}=certificate;
+  const preview=certPreviews[file];
+  const [fallback,setFallback]=useState(false);
+  const src=full || fallback || !preview ? file : preview.src;
+  const placeholder=full ? preview?.src : preview?.placeholder;
+  return <img className={full ? 'certificate-full' : undefined}
+    width={preview?.width} height={preview?.height}
+    src={src} alt={name+' certificate'} loading="eager" decoding="async"
+    style={placeholder ? {height:full ? 'auto' : undefined,backgroundImage:'url('+placeholder+')',backgroundSize:'contain',
+      backgroundPosition:'center',backgroundRepeat:'no-repeat'} : undefined}
+    onLoad={e=>{e.currentTarget.style.backgroundImage='none'}}
+    onError={()=>{if(src!==file) setFallback(true)}}/>;
+}
 function CertificateGallery({all=false}) {
   const [selected,setSelected]=useState(null);
-  const cards=certifications.map((c,i)=>
-    <Reveal className="cert-card" key={c.id} delay={i%4*.115}>
+  const cards=certifications.map(c=>
+    <div className="cert-card" key={c.id}>
       <button type="button" className="cert-image" onClick={()=>setSelected(c)} aria-label={'View '+c.name}>
         {!all && <strong className="cover-badge">{c.issuer}</strong>}
-        <img loading="lazy" src={c.file} alt={c.name+' certificate'}/>
+        <CertificateImage certificate={c}/>
         <span><Search size={16}/> View</span>
       </button>
       <div className="cert-meta"><Award size={19}/><div><h3>{c.name}</h3><p>{all && c.issuer+' · '}{c.year}</p></div></div>
-    </Reveal>);
+    </div>);
   return <>
     {all ? <div className="certificate-grid">{cards}</div> : <GalleryRail label="certifications">{cards}</GalleryRail>}
     {!all&&<div className="center"><Link className="btn secondary" to="/certifications">View all {certifications.length} certifications <ArrowRight size={17}/></Link></div>}
-    {selected&&<Modal title={selected.name} wide onClose={()=>setSelected(null)}><img className="certificate-full" src={selected.file} alt={selected.name+' certificate'}/></Modal>}</>;
+    {selected&&<Modal title={selected.name} wide onClose={()=>setSelected(null)}><CertificateImage certificate={selected} full/></Modal>}</>;
 }
 const badges = [
   {
@@ -314,7 +335,7 @@ const finish=useCallback(()=>{
     try { localStorage.setItem('portfolio-intro-v2','seen'); } catch { /* Storage may be unavailable. */ }
     setLoading(false);
   },[]);
-useEffect(()=>{document.documentElement.dataset.theme=theme;try {localStorage.setItem('portfolio-theme',theme);} catch { /* Private browsing */ }document.querySelector('meta[name=theme-color]')?.setAttribute('content',theme==='dark'?'#101218':'#fafbfc');},[theme]);
+useEffect(()=>{document.documentElement.dataset.theme=theme;try {localStorage.setItem('portfolio-theme',theme);} catch { /* Private browsing */ }document.querySelector('meta[name=theme-color]')?.setAttribute('content',theme==='dark'?'#090d16':'#fafbfc');},[theme]);
   useEffect(() => {
     if (!location.hash) {
       window.scrollTo({top:0,behavior:'instant'});
