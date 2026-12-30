@@ -19,6 +19,7 @@ import {ArrowUp} from 'lucide-react';
 import './portfolio.css';
 import './gallery.css';
 import './motion.css';
+import { scrollToSection } from './scrollToSection';
 
 const ResumeViewer = lazy(() => import('./components/about/ResumeViewer'));
 const sections = [
@@ -53,7 +54,7 @@ const social = [
 function Reveal({ children, className='', delay=0, as: Element='div' }) {
   const ref = useRef(null);
   const reduced = useReducedMotion();
-  const visible = useInView(ref, { once: true, amount: .08 });
+  const visible = useInView(ref, { once: true, amount: .14 });
   return <Element ref={ref} className={className} data-reveal={visible || reduced ? 'shown' : 'waiting'}
     style={{'--enter-delay': delay + 's'}}>{children}</Element>;
 }
@@ -95,7 +96,7 @@ function ProjectGallery({all=false}) {
   const [selected,setSelected]=useState(null);
   const categories=['All',...new Set(Object.values(projectCategories))];
   const ranked = [1,10,12,5,4,3,7,8,2,13,6,9,11].map(id=>projects.find(p=>p.id===id)).filter(Boolean); const filtered=ranked.filter(p=>filter==='All'||projectCategories[p.id]===filter);
-  const cards=filtered.map((p,i)=><Reveal key={p.id} delay={i%3*.075}><ProjectCard compact={!all} project={p} onOpen={setSelected}/></Reveal>);
+  const cards=filtered.map((p,i)=><Reveal key={p.id} delay={i%3*.115}><ProjectCard compact={!all} project={p} onOpen={setSelected}/></Reveal>);
   return <>
     <div className="filter-row" aria-label="Project filters">{categories.map(c=><button onClick={()=>setFilter(c)} className={filter===c?'selected':''} key={c}>{c}</button>)}</div>
     {all ? <div className="project-grid">{cards}</div> : <GalleryRail label="projects" key={filter}>{cards}</GalleryRail>}
@@ -116,12 +117,12 @@ function IdentityCard() {
 function About() {
   return <section id="about" className="section about-section"><div className="wrap">
     <Reveal className="about-feature"><div className="about-copy"><h2>About me</h2><p>I’m Sakthivel, a student at Kongu Engineering College who enjoys building practical applications, solving problems, and exploring how technology can improve everyday life.</p><p>My interests span software development, full-stack projects, AI and user-centered design.</p><div className="about-meta"><span><GraduationCap size={18}/> Kongu Engineering College</span></div><div className="signature" aria-label="Sakthivel V">Sakthivel V.</div></div><div className="portrait"><img src="/about.webp" style={{width:"100%",height:"100%",objectFit:"cover",objectPosition:"center 72%"}} alt="Sakthivel V outdoors in a navy suit" loading="lazy"/></div></Reveal>
-    <div className="about-bento"><Reveal className="bento identity-bento"><h3>My developer identity</h3><IdentityCard/></Reveal><Reveal className="bento interests"><div className="eyebrow">What drives me</div><h3>Ideas into working software.</h3><p>Learning continuously through hands-on projects, exploring emerging technology, and building skills for a software development career.</p><a className="text-button" href="#skills">See my skills <ArrowRight size={16}/></a></Reveal></div>
+    <div className="about-bento"><Reveal className="bento identity-bento"><h3>My developer identity</h3><IdentityCard/></Reveal><Reveal className="bento interests"><div className="eyebrow">What drives me</div><h3>Ideas into working software.</h3><p>Learning continuously through hands-on projects, exploring emerging technology, and building skills for a software development career.</p><Link className="text-button" to="/#skills">See my skills <ArrowRight size={16}/></Link></Reveal></div>
   </div></section>;
 }
 
 function Experience() {
-  return <Section id="experience" eyebrow="Experience" title="Training & experience" intro="Training programs and practical learning experiences."><div className="timeline">{[...experience].reverse().map((item,i)=><Reveal key={item.id} className="timeline-item" delay={i*.08}><div className="timeline-dot"><BriefcaseBusiness size={20}/></div><div className="timeline-card"><div className="timeline-top"><span>{item.company}</span><small>{item.period}</small></div><h3>{item.role}</h3><p>{item.description}</p></div></Reveal>)}</div></Section>;
+  return <Section id="experience" eyebrow="Experience" title="Training & experience" intro="Training programs and practical learning experiences."><div className="timeline">{[...experience].reverse().map((item,i)=><Reveal key={item.id} className="timeline-item" delay={i*.14}><div className="timeline-dot"><BriefcaseBusiness size={20}/></div><div className="timeline-card"><div className="timeline-top"><span>{item.company}</span><small>{item.period}</small></div><h3>{item.role}</h3><p>{item.description}</p></div></Reveal>)}</div></Section>;
 }
 function Summits() {
   const [selected,setSelected]=useState(null);
@@ -142,12 +143,12 @@ function Summits() {
   </Section>;
 }
 const skillIcons=[Terminal,Code2,Layers3,Database,Globe2,Zap];
-function Skills(){return <Section id="skills" eyebrow="Toolkit" title="Skills & technologies" intro="Languages, frameworks and tools I use to bring projects to life."><div className="skills-grid">{skillGroups.map((g,i)=>{const Icon=skillIcons[i%skillIcons.length];return <Reveal key={g.id} className="skill-card" delay={i%3*.07}><div className="skill-heading"><div className="skill-icon"><Icon size={24}/></div><h3>{g.title.trim()}</h3></div><div className="tags">{g.skills.map(s=><span key={s.name}><b aria-hidden="true">{({Python:"Py",Java:"J",JavaScript:"JS",React:"⚛",HTML:"</>",CSS:"#","Node.js":"N","REST APIs":"{}",MySQL:"SQL",MongoDB:"M",PostgreSQL:"Pg","Adobe Illustrator":"Ai","Adobe Photoshop":"Ps","Adobe Premiere Pro":"Pr"})[s.name]||s.name[0]}</b>{s.name}</span>)}</div></Reveal>;})}</div></Section>}
-function Education(){return <Section id="education" eyebrow="Education" title="My academic journey"><div className="education-roadmap">{education.map((e,i)=><Reveal className="education-step" key={e.id} delay={i*.1}><div className="education-marker"><GraduationCap size={23}/></div><div className="education-card"><div className="eyebrow">{e.period}</div><h3>{e.degree}</h3><p>{e.school}</p><strong>{e.description}</strong></div></Reveal>)}</div></Section>}
+function Skills(){return <Section id="skills" eyebrow="Toolkit" title="Skills & technologies" intro="Languages, frameworks and tools I use to bring projects to life."><div className="skills-grid">{skillGroups.map((g,i)=>{const Icon=skillIcons[i%skillIcons.length];return <Reveal key={g.id} className="skill-card" delay={i%3*.12}><div className="skill-heading"><div className="skill-icon"><Icon size={24}/></div><h3>{g.title.trim()}</h3></div><div className="tags">{g.skills.map(s=><span key={s.name}><b aria-hidden="true">{({Python:"Py",Java:"J",JavaScript:"JS",React:"⚛",HTML:"</>",CSS:"#","Node.js":"N","REST APIs":"{}",MySQL:"SQL",MongoDB:"M",PostgreSQL:"Pg","Adobe Illustrator":"Ai","Adobe Photoshop":"Ps","Adobe Premiere Pro":"Pr"})[s.name]||s.name[0]}</b>{s.name}</span>)}</div></Reveal>;})}</div></Section>}
+function Education(){return <Section id="education" eyebrow="Education" title="My academic journey"><div className="education-roadmap">{education.map((e,i)=><Reveal className="education-step" key={e.id} delay={i*.16}><div className="education-marker"><GraduationCap size={23}/></div><div className="education-card"><div className="eyebrow">{e.period}</div><h3>{e.degree}</h3><p>{e.school}</p><strong>{e.description}</strong></div></Reveal>)}</div></Section>}
 function CertificateGallery({all=false}) {
   const [selected,setSelected]=useState(null);
   const cards=certifications.map((c,i)=>
-    <Reveal className="cert-card" key={c.id} delay={i%4*.075}>
+    <Reveal className="cert-card" key={c.id} delay={i%4*.115}>
       <button type="button" className="cert-image" onClick={()=>setSelected(c)} aria-label={'View '+c.name}>
         {!all && <strong className="cover-badge">{c.issuer}</strong>}
         <img loading="lazy" src={c.file} alt={c.name+' certificate'}/>
@@ -193,7 +194,7 @@ function Badges() {
   return <Section id="badges" eyebrow="Achievements" title="Badges">
     <div className="badge-gallery">
       {badges.map(({name,issuer,image,url,action},i) => (
-        <Reveal as="article" delay={i*.075} className="credential-badge" key={name}>
+        <Reveal as="article" delay={i*.115} className="credential-badge" key={name}>
           <img className="badge-art" loading="lazy" src={image} alt="" width="140" height="140"/>
           <strong>{name}</strong>
           <small>{issuer}</small>
@@ -305,8 +306,8 @@ function Header({theme,toggleTheme}) {
   </header>
 }
 function CommandPalette({close,toggleTheme}){
-  const [q,setQ]=useState('');const navigate=useNavigate();const location=useLocation();
-  const commands=[...sections.map(([label,id])=>({label:'Go to '+label,action:()=>{if(location.pathname==='/'){document.getElementById(id)?.scrollIntoView();}else{navigate('/#'+id)}}})),{label:'View certifications',action:()=>navigate('/certifications')},{label:'Download resume',action:()=>{const a=document.createElement('a');a.href=resumePath;a.download='Sakthivel_V_Resume.pdf';a.click();}},{label:'Switch theme',action:toggleTheme},{label:'Open GitHub',action:()=>window.open(profile.links.github,'_blank','noopener,noreferrer')}];
+  const [q,setQ]=useState('');const navigate=useNavigate();
+  const commands=[...sections.map(([label,id])=>({label:'Go to '+label,action:()=>{navigate('/#'+id)}})),{label:'View certifications',action:()=>navigate('/certifications')},{label:'Download resume',action:()=>{const a=document.createElement('a');a.href=resumePath;a.download='Sakthivel_V_Resume.pdf';a.click();}},{label:'Switch theme',action:toggleTheme},{label:'Open GitHub',action:()=>window.open(profile.links.github,'_blank','noopener,noreferrer')}];
   const items=commands.filter(c=>c.label.toLowerCase().includes(q.toLowerCase()));
   function run(c){c.action();close();}
   return <Modal title="Quick navigation" onClose={close}><div className="command-search"><Search size={19}/><input autoFocus placeholder="Search for a page or action" value={q} onChange={e=>setQ(e.target.value)} onKeyDown={e=>{if(e.key==='Enter'&&items.length)run(items[0]);}}/></div><div className="command-items">{items.map(c=><button key={c.label} onClick={()=>run(c)}>{c.label}<ArrowRight size={15}/></button>)}{!items.length&&<p>No matching actions.</p>}</div><small>Ctrl / ⌘ + K to open · Esc to close</small></Modal>;
@@ -339,14 +340,15 @@ useEffect(()=>{document.documentElement.dataset.theme=theme;try {localStorage.se
       window.scrollTo({top:0,behavior:'instant'});
       return;
     }
+    let stop;
     const frame = requestAnimationFrame(() => {
       const target = document.getElementById(location.hash.slice(1));
       if (!target) return;
       target.tabIndex = -1;
       target.focus({preventScroll:true});
-      target.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+      stop = scrollToSection(target);
     });
-    return () => cancelAnimationFrame(frame);
+    return () => { cancelAnimationFrame(frame); stop?.(); };
   }, [location.key,location.hash]);
   useEffect(()=>{const handle=e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();setCommand(v=>!v);}};window.addEventListener('keydown',handle);return()=>window.removeEventListener('keydown',handle);},[]);
   return <div className={loading?'site introducing':'site'}><a className="skip-link" href="#projects">Skip to projects</a><Preloader dark={theme==="dark"} isActive={loading} onComplete={finish}/>{!loading&&<><BackTop/><Header theme={theme} toggleTheme={toggleTheme}/></>}<Routes><Route path="/" element={<Home theme={theme}/>}/><Route path="/projects" element={<main className="subpage"><Section id="projects" eyebrow="Portfolio" title="All projects" intro="Browse my applications by category."><ProjectGallery all/></Section><div className="wrap return-home"><Link className="btn secondary" to="/#projects"><ArrowLeft size={18}/> Back to Projects</Link></div></main>}/><Route path="/certifications" element={<main className="subpage"><Section id="credentials" eyebrow="Credentials" title="All certifications"><CertificateGallery all/></Section><div className="wrap return-home"><Link className="btn secondary" to="/#credentials"><ArrowLeft size={18}/> Back to Certifications</Link></div></main>}/><Route path="*" element={<main className="subpage wrap"><h1>Page not found</h1><Link to="/">Return home</Link></main>}/></Routes>{command&&<CommandPalette close={()=>setCommand(false)} toggleTheme={toggleTheme}/>}</div>
