@@ -1,7 +1,9 @@
+import { CloudRain, Sprout, Scale, Utensils, Droplets, NotebookPen, Users, Cpu, CalendarDays, CalendarCheck, CodeXml, Briefcase, Store } from 'lucide-react';
 import { useEffect, useRef, useState, lazy, Suspense } from 'react';
 import { Link, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
-import { ArrowRight, ArrowUpRight, Award, BookOpen, BriefcaseBusiness, Check, Code2, Database, Download, ExternalLink, GraduationCap, Globe2, Layers3, Mail, Menu, Moon, Search, Sun, Terminal, X, Zap } from 'lucide-react';
-import { motion, useReducedMotion } from 'framer-motion';
+import { ArrowLeft, ArrowRight, ArrowUpRight, Award, BookOpen, BriefcaseBusiness, Check, Code2, Database, Download, ExternalLink, GraduationCap, Globe2, Layers3, Mail, Menu, Moon, Search, Sun, Terminal, X, Zap } from 'lucide-react';
+import { useInView, useReducedMotion } from 'framer-motion';
+import { flushSync } from 'react-dom';
 import ContactForm from './components/contact/ContactForm';
 import { GitHubIcon as Github } from './components/ui/BrandIcons';
 import { profile } from './data/profile';
@@ -12,8 +14,11 @@ import { projects } from './data/projects';
 import Hero from './components/home/Hero';
 import Preloader from './components/ui/Preloader';
 import {useCallback} from 'react';
-import {ArrowUp,ChevronLeft,ChevronRight} from 'lucide-react';
+import GalleryRail from './GalleryRail';
+import {ArrowUp} from 'lucide-react';
 import './portfolio.css';
+import './gallery.css';
+import './motion.css';
 
 const ResumeViewer = lazy(() => import('./components/about/ResumeViewer'));
 const sections = [
@@ -45,9 +50,12 @@ const social = [
   {label:'LeetCode',href:profile.links.leetcode,icon:Code2},
 ];
 
-function Reveal({children,className='',delay=0}) {
-  const reduce=useReducedMotion();
-  return <motion.div className={className} initial={reduce?false:{opacity:0,y:18}} whileInView={{opacity:1,y:0}} viewport={{once:true,amount:.1}} transition={{duration:.5,delay}}>{children}</motion.div>;
+function Reveal({ children, className='', delay=0, as: Element='div' }) {
+  const ref = useRef(null);
+  const reduced = useReducedMotion();
+  const visible = useInView(ref, { once: true, amount: .08 });
+  return <Element ref={ref} className={className} data-reveal={visible || reduced ? 'shown' : 'waiting'}
+    style={{'--enter-delay': delay + 's'}}>{children}</Element>;
 }
 function Section({id, eyebrow, title, intro, children, className=''}) {
   return <section id={id} className={'section '+className}><div className="wrap"><Reveal className="section-head"><div className="eyebrow">{eyebrow}</div><h2>{title}</h2>{intro && <p>{intro}</p>}</Reveal>{children}</div></section>;
@@ -70,9 +78,15 @@ function ProjectVisual({project}) {
       <div className="visual-window"><div className="visual-chrome"><i/><i/><i/><small>{v.title}</small></div><div className="visual-body"><div><span>{v.caption}</span><strong>{v.metric}</strong><span className="visual-mini">PROJECT OVERVIEW</span></div><div className="mini-chart"><span style={{height:'35%'}}/><span style={{height:'62%'}}/><span style={{height:'46%'}}/><span style={{height:'82%'}}/><span style={{height:'66%'}}/></div></div><div className="visual-tags">{v.tags.map(tag=><span key={tag}>{tag}</span>)}</div></div><span className="illustration-label">Project illustration</span>
     </div>;
 }
-function ProjectCard({project,onOpen}) {
+const coverIcons=[CloudRain,Sprout,Scale,Utensils,Droplets,NotebookPen,Users,Cpu,CalendarDays,CalendarCheck,CodeXml,Briefcase,Store];
+function ProjectCard({project,onOpen,compact}) {
+  const Icon=coverIcons[project.id-1] || CodeXml;
   return <article className="project-card">
-    <ProjectVisual project={project}/>
+    {compact && !project.image ?
+      <button className="cover" style={{'--tone':projectVisuals[project.id].color}} onClick={()=>onOpen(project)} aria-label={'Open '+project.title}>
+        <span className="cover-badge">{projectCategories[project.id]}</span>
+        <span className="glass-symbol"><Icon strokeWidth={1.45}/></span>
+      </button> : <ProjectVisual project={project}/>}
     <div className="project-content"><div className="project-category">{projectCategories[project.id]}</div><h3>{project.title}</h3><p>{project.description}</p><div className="tags">{project.tech.slice(0,5).map(t=><span key={t}>{t}</span>)}</div><div className="row project-actions"><button className="text-button" onClick={()=>onOpen(project)}>Case study <ArrowUpRight size={16}/></button>{project.github&&<a href={project.github} target="_blank" rel="noreferrer" className="icon-btn" aria-label={'GitHub repository for '+project.title}><Github size={19}/></a>}{project.demo&&<a href={project.demo} target="_blank" rel="noreferrer" className="text-button" aria-label={'Live demo for '+project.title}>Live demo <ExternalLink size={15}/></a>}</div></div>
   </article>;
 }
@@ -81,20 +95,21 @@ function ProjectGallery({all=false}) {
   const [selected,setSelected]=useState(null);
   const categories=['All',...new Set(Object.values(projectCategories))];
   const ranked = [1,10,12,5,4,3,7,8,2,13,6,9,11].map(id=>projects.find(p=>p.id===id)).filter(Boolean); const filtered=ranked.filter(p=>filter==='All'||projectCategories[p.id]===filter);
-  const visible=all||filter!=='All'?filtered:filtered.slice(0,6);
+  const cards=filtered.map((p,i)=><Reveal key={p.id} delay={i%3*.075}><ProjectCard compact={!all} project={p} onOpen={setSelected}/></Reveal>);
   return <>
     <div className="filter-row" aria-label="Project filters">{categories.map(c=><button onClick={()=>setFilter(c)} className={filter===c?'selected':''} key={c}>{c}</button>)}</div>
-    <div className="project-grid">{visible.map((p,i)=><Reveal key={p.id} delay={i%3*.06}><ProjectCard project={p} onOpen={setSelected}/></Reveal>)}</div>
-    {!all&&filter==='All'&&<div className="center"><Link className="btn secondary" to="/projects">All {projects.length} projects <ArrowRight size={17}/></Link></div>}
+    {all ? <div className="project-grid">{cards}</div> : <GalleryRail label="projects" key={filter}>{cards}</GalleryRail>}
+    {!all&&<div className="center"><Link className="btn secondary" to="/projects">View all {projects.length} projects <ArrowRight size={17}/></Link></div>}
     {selected&&<Modal title={selected.title} onClose={()=>setSelected(null)} wide><ProjectVisual project={selected}/><p className="case-intro">{selected.description}</p><h3>What it does</h3><ul className="detail-list">{selected.details.map(d=><li key={d}><Check size={17}/>{d}</li>)}</ul><h3>Technologies used</h3><div className="tags case-tags">{selected.tech.map(t=><span key={t}>{t}</span>)}</div><div className="row">{selected.github&&<a className="btn primary" href={selected.github} target="_blank" rel="noreferrer"><Github size={18}/> Source code <ArrowUpRight size={16}/></a>}{selected.demo&&<a className="btn secondary" href={selected.demo} target="_blank" rel="noreferrer">Live demo <ArrowUpRight size={16}/></a>}</div></Modal>}
   </>;
 }
 
 function IdentityCard() {
+  const reduced = useReducedMotion();
   const [tilt,setTilt]=useState({x:0,y:0});
   const dragging=useRef(null);
   const [pos,setPos]=useState({x:0,y:0});
-  return <div className="id-wrap"><div className="lanyard" aria-hidden="true"/><div className="id-card" role="group" aria-label="Interactive personal identity card" style={{transform:'translate('+pos.x+'px,'+pos.y+'px) rotateX('+tilt.x+'deg) rotateY('+tilt.y+'deg)'}} onPointerDown={e=>{if(e.target.closest('a'))return;dragging.current={x:e.clientX-pos.x,y:e.clientY-pos.y};e.currentTarget.setPointerCapture(e.pointerId);}} onPointerMove={e=>{if(dragging.current){setPos({x:Math.max(-65,Math.min(65,e.clientX-dragging.current.x)),y:Math.max(-35,Math.min(35,e.clientY-dragging.current.y))});}else{const r=e.currentTarget.getBoundingClientRect();setTilt({x:(.5-(e.clientY-r.top)/r.height)*12,y:((e.clientX-r.left)/r.width-.5)*16});}}} onPointerUp={()=>{dragging.current=null;setPos({x:0,y:0});setTilt({x:0,y:0});}} onPointerCancel={()=>{dragging.current=null;setPos({x:0,y:0});setTilt({x:0,y:0});}} onPointerLeave={()=>{if(!dragging.current)setTilt({x:0,y:0});}}>
+  return <div className="id-wrap"><div className="lanyard" aria-hidden="true"/><div className="id-card" role="group" aria-label="Interactive personal identity card" style={{transform:'translate('+pos.x+'px,'+pos.y+'px) rotateX('+tilt.x+'deg) rotateY('+tilt.y+'deg)'}} onPointerDown={e=>{if(reduced || e.target.closest('a'))return;dragging.current={x:e.clientX-pos.x,y:e.clientY-pos.y};e.currentTarget.setPointerCapture(e.pointerId);}} onPointerMove={e=>{if(reduced)return;if(dragging.current){setPos({x:Math.max(-65,Math.min(65,e.clientX-dragging.current.x)),y:Math.max(-35,Math.min(35,e.clientY-dragging.current.y))});}else{const r=e.currentTarget.getBoundingClientRect();setTilt({x:(.5-(e.clientY-r.top)/r.height)*12,y:((e.clientX-r.left)/r.width-.5)*16});}}} onPointerUp={()=>{dragging.current=null;setPos({x:0,y:0});setTilt({x:0,y:0});}} onPointerCancel={()=>{dragging.current=null;setPos({x:0,y:0});setTilt({x:0,y:0});}} onPointerLeave={()=>{if(!dragging.current)setTilt({x:0,y:0});}}>
     <div className="id-top"><span>DEVELOPER ID</span></div><img src={profile.profileImage} alt="Sakthivel V portrait" loading="lazy"/><strong>{profile.name}</strong><span>Full Stack Developer</span><small>Kongu Engineering College</small><a className="id-link" href={profile.links.github} target="_blank" rel="noreferrer"><Github size={16}/> GitHub profile <ArrowUpRight size={13}/></a>
   </div><small className="id-hint">Drag or move your cursor over the card</small></div>;
 }
@@ -131,11 +146,19 @@ function Skills(){return <Section id="skills" eyebrow="Toolkit" title="Skills & 
 function Education(){return <Section id="education" eyebrow="Education" title="My academic journey"><div className="education-roadmap">{education.map((e,i)=><Reveal className="education-step" key={e.id} delay={i*.1}><div className="education-marker"><GraduationCap size={23}/></div><div className="education-card"><div className="eyebrow">{e.period}</div><h3>{e.degree}</h3><p>{e.school}</p><strong>{e.description}</strong></div></Reveal>)}</div></Section>}
 function CertificateGallery({all=false}) {
   const [selected,setSelected]=useState(null);
-  const [page,setPage]=useState(0);
-const count=certifications.length;
-const step=dir=>setPage(v=>(v+dir+count)%count);
-const visible=all?certifications:[certifications[page]];
-  return <><div className={all?'certificate-grid':'cert-slider'}>{!all&&<button className="icon-btn" aria-label="Previous certificate" onClick={()=>step(-1)}><ChevronLeft/></button>}{visible.map((c,i)=><Reveal className="cert-card" key={c.id} delay={i%4*.06}><button type="button" className="cert-image" onClick={()=>setSelected(c)} aria-label={'View '+c.name}><img loading="lazy" src={c.file} alt={c.name+' certificate'}/><span><Search size={18}/> View</span></button><div className="cert-meta"><Award size={19}/><div><h3>{c.name}</h3><p>{c.issuer} · {c.year}</p></div></div></Reveal>)}{!all&&<button className="icon-btn" aria-label="Next certificate" onClick={()=>step(1)}><ChevronRight/></button>}</div>{!all&&<p className="counter" aria-live="polite">{page+1} / {count}</p>}{!all&&<div className="center"><Link className="btn secondary" to="/certifications">All {certifications.length} certifications <ArrowRight size={17}/></Link></div>}{selected&&<Modal title={selected.name} wide onClose={()=>setSelected(null)}><img className="certificate-full" src={selected.file} alt={selected.name+' certificate'}/></Modal>}</>;
+  const cards=certifications.map((c,i)=>
+    <Reveal className="cert-card" key={c.id} delay={i%4*.075}>
+      <button type="button" className="cert-image" onClick={()=>setSelected(c)} aria-label={'View '+c.name}>
+        {!all && <strong className="cover-badge">{c.issuer}</strong>}
+        <img loading="lazy" src={c.file} alt={c.name+' certificate'}/>
+        <span><Search size={16}/> View</span>
+      </button>
+      <div className="cert-meta"><Award size={19}/><div><h3>{c.name}</h3><p>{all && c.issuer+' · '}{c.year}</p></div></div>
+    </Reveal>);
+  return <>
+    {all ? <div className="certificate-grid">{cards}</div> : <GalleryRail label="certifications">{cards}</GalleryRail>}
+    {!all&&<div className="center"><Link className="btn secondary" to="/certifications">View all {certifications.length} certifications <ArrowRight size={17}/></Link></div>}
+    {selected&&<Modal title={selected.name} wide onClose={()=>setSelected(null)}><img className="certificate-full" src={selected.file} alt={selected.name+' certificate'}/></Modal>}</>;
 }
 const badges = [
   {
@@ -169,14 +192,14 @@ const badges = [
 function Badges() {
   return <Section id="badges" eyebrow="Achievements" title="Badges">
     <div className="badge-gallery">
-      {badges.map(({name,issuer,image,url,action}) => (
-        <article className="credential-badge" key={name}>
+      {badges.map(({name,issuer,image,url,action},i) => (
+        <Reveal as="article" delay={i*.075} className="credential-badge" key={name}>
           <img className="badge-art" loading="lazy" src={image} alt="" width="140" height="140"/>
           <strong>{name}</strong>
           <small>{issuer}</small>
           {url && <a href={url} target="_blank" rel="noopener noreferrer" className="badge-open"
             aria-label={action+' - '+name}>{action}<ArrowUpRight size={16}/></a>}
-        </article>
+        </Reveal>
       ))}
     </div>
   </Section>;
@@ -193,11 +216,11 @@ useEffect(()=>{const update=()=>setShow(window.scrollY>450);update();window.addE
 return show?<button className="backtop" title="Back to top" aria-label="Back to top" onClick={()=>window.scrollTo({top:0})}><ArrowUp/></button>:null
 }
 function Header({theme,toggleTheme}) {
-  const location=useLocation();const [menu,setMenu]=useState(false);const [active,setActive]=useState('home');const [progress,setProgress]=useState(0);
+  const location=useLocation();const [menu,setMenu]=useState(false);const [active,setActive]=useState('home');const progress=useRef(null);
   useEffect(() => {
     const update = () => {
       const max = document.documentElement.scrollHeight - window.innerHeight;
-      setProgress(max > 0 ? Math.min(100, Math.max(0, window.scrollY / max * 100)) : 0);
+      if(progress.current) progress.current.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0) + ')';
       const targets = document.querySelectorAll('main section[id]');
       let current = 'home';
       for (const target of targets) {
@@ -271,13 +294,13 @@ function Header({theme,toggleTheme}) {
               </div>
             </div>
             {!matches.length && <p className="section-empty" role="status">No matching section</p>}
-            {matches.map(([label,id])=><Link key={id} to={'/#'+id}
+            {matches.map(([label,id],i)=><Link style={{'--menu-delay':Math.min(i,8)*24+'ms'}} key={id} to={'/#'+id}
               aria-current={active===id && location.pathname==='/'?'location':undefined}
               onClick={()=>setMenu(false)}>{label}</Link>)}
           </nav>
         </div>
       </div>
-      <div className="progress-bar" aria-hidden="true" style={{width:progress+'%'}}/>
+      <div className="progress-bar" aria-hidden="true" ref={progress}/>
     </div>
   </header>
 }
@@ -290,12 +313,27 @@ function CommandPalette({close,toggleTheme}){
 }
 function Home({theme}){return <main><div id="home"><Hero theme={theme}/></div><About/><Skills/><Education/><Experience/><Summits/><Section id="credentials" eyebrow="Credentials" title="Certifications"><CertificateGallery/></Section><Badges/><Section id="projects" eyebrow="Selected work" title="Projects I’ve built." intro="Explore applications across web development, AI, IoT and enterprise software."><ProjectGallery/></Section><Resume/><Contact/><CodingProfiles/></main>}
 function App(){
-  const [theme,setTheme]=useState(()=>localStorage.getItem('portfolio-theme')||'light');
+  const [theme,setTheme]=useState(()=>{try{return localStorage.getItem('portfolio-theme')||'light'}catch{return 'light'}});
   const [command,setCommand]=useState(false);const location=useLocation();
-  const toggleTheme=()=>setTheme(t=>t==='dark'?'light':'dark');
-  const [loading,setLoading]=useState(()=>location.pathname==='/'&&!location.hash);
-const [ready,setReady]=useState(!loading);const finish=useCallback(()=>setLoading(false),[]);
-useEffect(()=>{document.documentElement.dataset.theme=theme;localStorage.setItem('portfolio-theme',theme);document.querySelector('meta[name=theme-color]')?.setAttribute('content',theme==='dark'?'#101218':'#fafbfc');},[theme]);
+  const reduced = useReducedMotion();
+  function toggleTheme(event) {
+    const change = () => setTheme(t=>t==='dark'?'light':'dark');
+    if (reduced || !document.startViewTransition) return change();
+    const rect = event?.currentTarget?.getBoundingClientRect();
+    const root = document.documentElement;
+    root.style.setProperty('--theme-x', rect ? rect.left+rect.width/2+'px' : '50%');
+    root.style.setProperty('--theme-y', rect ? rect.top+rect.height/2+'px' : '40%');
+    document.startViewTransition(() => flushSync(change));
+  }
+  const [loading,setLoading]=useState(()=>{
+    if(location.pathname!=='/' || location.hash || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
+    try { return !localStorage.getItem('portfolio-intro-v2'); } catch { return true; }
+  });
+const finish=useCallback(()=>{
+    try { localStorage.setItem('portfolio-intro-v2','seen'); } catch { /* Storage may be unavailable. */ }
+    setLoading(false);
+  },[]);
+useEffect(()=>{document.documentElement.dataset.theme=theme;try {localStorage.setItem('portfolio-theme',theme);} catch { /* Private browsing */ }document.querySelector('meta[name=theme-color]')?.setAttribute('content',theme==='dark'?'#101218':'#fafbfc');},[theme]);
   useEffect(() => {
     if (!location.hash) {
       window.scrollTo({top:0,behavior:'instant'});
@@ -311,6 +349,6 @@ useEffect(()=>{document.documentElement.dataset.theme=theme;localStorage.setItem
     return () => cancelAnimationFrame(frame);
   }, [location.key,location.hash]);
   useEffect(()=>{const handle=e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();setCommand(v=>!v);}};window.addEventListener('keydown',handle);return()=>window.removeEventListener('keydown',handle);},[]);
-  return <div className='site'><a className="skip-link" href="#projects">Skip to projects</a><Preloader dark={theme==="dark"} isActive={loading} onComplete={finish} onExitComplete={()=>setReady(true)}/>{ready&&<><BackTop/><Header theme={theme} toggleTheme={toggleTheme}/></>}<Routes><Route path="/" element={<Home theme={theme}/>}/><Route path="/projects" element={<main className="subpage"><Section id="projects" eyebrow="Portfolio" title="All projects" intro="Browse my applications by category."><ProjectGallery all/></Section><div className="wrap return-home"><Link className="btn secondary" to="/">Back home <ArrowRight size={18}/></Link></div></main>}/><Route path="/certifications" element={<main className="subpage"><Section id="credentials" eyebrow="Credentials" title="All certifications"><CertificateGallery all/></Section><div className="wrap return-home"><Link to="/" className="btn secondary">Back home <ArrowRight size={18}/></Link></div></main>}/><Route path="*" element={<main className="subpage wrap"><h1>Page not found</h1><Link to="/">Return home</Link></main>}/></Routes>{command&&<CommandPalette close={()=>setCommand(false)} toggleTheme={toggleTheme}/>}</div>
+  return <div className={loading?'site introducing':'site'}><a className="skip-link" href="#projects">Skip to projects</a><Preloader dark={theme==="dark"} isActive={loading} onComplete={finish}/>{!loading&&<><BackTop/><Header theme={theme} toggleTheme={toggleTheme}/></>}<Routes><Route path="/" element={<Home theme={theme}/>}/><Route path="/projects" element={<main className="subpage"><Section id="projects" eyebrow="Portfolio" title="All projects" intro="Browse my applications by category."><ProjectGallery all/></Section><div className="wrap return-home"><Link className="btn secondary" to="/#projects"><ArrowLeft size={18}/> Back to Projects</Link></div></main>}/><Route path="/certifications" element={<main className="subpage"><Section id="credentials" eyebrow="Credentials" title="All certifications"><CertificateGallery all/></Section><div className="wrap return-home"><Link className="btn secondary" to="/#credentials"><ArrowLeft size={18}/> Back to Certifications</Link></div></main>}/><Route path="*" element={<main className="subpage wrap"><h1>Page not found</h1><Link to="/">Return home</Link></main>}/></Routes>{command&&<CommandPalette close={()=>setCommand(false)} toggleTheme={toggleTheme}/>}</div>
 }
 export default App;

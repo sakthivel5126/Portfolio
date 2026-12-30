@@ -1,3 +1,4 @@
+import { useReducedMotion } from 'framer-motion';
 import { LinkedInIcon } from '../ui/BrandIcons';
 import nightBot from '../home/night-bot.svg';
 import { useState } from 'react';
@@ -8,6 +9,7 @@ import AnimatedTextReveal from '../reactbits/AnimatedTextReveal';
 import styles from './Hero.module.css';
 
 function Hero({theme}) {
+  const reduced = useReducedMotion();
   const [pointer, setPointer] = useState({ x: 0, y: 0 });
 
   const handlePointerMove = (event) => {
@@ -27,9 +29,9 @@ function Hero({theme}) {
     <div
       className={styles.section}
       onMouseLeave={handlePointerLeave}
-      onMouseMove={handlePointerMove}
+      onMouseMove={reduced ? undefined : handlePointerMove}
     >
-      <div className={styles.glow} />
+      <div className={styles.glow} aria-hidden="true" style={{ translate: reduced ? "none" : pointer.x*2+"% "+pointer.y*3+"%" }} />
       <div className={styles.grid}>
         <div className={styles.content}>
           <p className={styles.tagline}>{profile.heroTagline}</p>
