@@ -92,3 +92,75 @@
   background:var(--surface); border-color:var(--line);
 }
 [data-sky=sunset] .gallery .cert-card {background:none}
+
+/* Night controls share the active sky's accent. Keep compact controls quieter. */
+:root[data-theme=dark] :is(button,.btn,.hero-linkedin,.icon-btn,.badge-open,.text-button,.resume-block a):not(:disabled,[aria-disabled=true]) {
+  --halo:color-mix(in srgb,var(--accent) 17%,transparent);
+  --rim:color-mix(in srgb,var(--accent) 26%,transparent);
+  --spread:12px;
+  box-shadow:inset 0 0 0 1px var(--rim),0 0 var(--spread) var(--halo);
+}
+:root[data-theme=dark] :is(.btn,.hero-linkedin,.backtop,.resume-block button,.form-panel button[type=submit]):not(:disabled) {
+  --spread:22px;
+  --halo:color-mix(in srgb,var(--accent) 26%,transparent);
+  --rim:color-mix(in srgb,var(--accent) 44%,transparent);
+}
+:root[data-theme=dark] :is(.text-button,.badge-open,.command-items button,.cover,.cert-image,#summits button):not(:disabled) {
+  --spread:9px;
+  --rim:transparent;
+  --halo:color-mix(in srgb,var(--accent) 12%,transparent);
+}
+:root[data-theme=dark] .text-button { border-radius:5px }
+:root[data-theme=dark] :is(button,.btn,.hero-linkedin,.icon-btn,.badge-open,.text-button,.resume-block a):not(:disabled,[aria-disabled=true]):is(:hover,:focus-visible,:active) {
+  box-shadow:inset 0 0 0 1px var(--accent),
+    0 0 8px color-mix(in srgb,var(--accent) 28%,transparent),
+    0 0 calc(var(--spread) * 1.45) color-mix(in srgb,var(--accent) 38%,transparent);
+}
+:root[data-theme=dark] :is(button,.btn,.hero-linkedin,.icon-btn,.badge-open,.text-button,.resume-block a):focus-visible {
+  outline:2px solid var(--accent-hover);
+  outline-offset:4px;
+}
+:root[data-theme=dark] :is(.btn.secondary,.filter-row button:not(.selected),.badge-open,.icon-btn):is(:hover,:focus-visible,:active) {
+  background:var(--accent);
+  color:var(--bg);
+}
+@media(prefers-reduced-motion:no-preference) {
+  :root[data-theme=dark] :is(button,.btn,.hero-linkedin,.icon-btn,.badge-open,.text-button,.resume-block a):not(:disabled,[aria-disabled=true]) {
+    transition:box-shadow .32s ease,border-color .28s,color .22s,background-color .28s,
+      background-position .65s var(--settle),transform .25s,scale .16s,opacity .22s;
+  }
+  :root[data-theme=dark] :is(button,.btn,.hero-linkedin,.icon-btn,.badge-open,.text-button,.resume-block a):not(:disabled,[aria-disabled=true]):active {
+    scale:.97;
+    transition-duration:.1s;
+  }
+}
+
+/* Illuminate the panel surface without washing out photos or document scans. */
+:root[data-theme=dark] .coding-card .text-button { align-self:flex-start }
+:root[data-theme=dark] .site :is(
+  .coding-card,.bento,.id-card,.skill-card,.education-card,.timeline-card,
+  .credential-badge,.resume-block,.contact-layout,.certificate-grid .cert-card,
+  #projects .project-card,.gallery .cert-image
+) {
+  @media (prefers-reduced-motion:no-preference) {
+    transition:box-shadow .34s ease,border-color .3s,outline-color .3s,transform .3s;
+  }
+  --card-glow:
+    inset 0 0 0 1px color-mix(in srgb,var(--accent) 46%,transparent),
+    inset 0 0 65px color-mix(in srgb,var(--accent) 13%,transparent),
+    0 0 12px color-mix(in srgb,var(--accent) 16%,transparent),
+    0 6px 30px color-mix(in srgb,var(--accent) 23%,transparent);
+  --card-edge:color-mix(in srgb,var(--accent) 68%,var(--line));
+  &:is(:focus-visible,:has(:focus-visible),:active) {
+    border-color:var(--card-edge);
+    outline-color:var(--accent);
+    box-shadow:var(--card-glow);
+  }
+  @media (hover:hover) and (pointer:fine) {
+    &:hover {
+      border-color:var(--card-edge);
+      outline-color:var(--accent);
+      box-shadow:var(--card-glow);
+    }
+  }
+}
