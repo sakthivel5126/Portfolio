@@ -12,7 +12,20 @@ export default function GalleryRail({ label, children }) {
 
   useEffect(() => {
     const el = rail.current;
+    let current;
     function sync() {
+      // The phone layout snaps a single, equally spaced slide to the center.
+      const first = el.firstElementChild;
+      if (first) {
+        const stride = parseFloat(getComputedStyle(first).width) + parseFloat(getComputedStyle(el).columnGap);
+        const index = Math.round(el.scrollLeft / stride);
+        const next = el.children[Math.max(0, Math.min(index, el.children.length - 1))];
+        if (next !== current) {
+          current?.removeAttribute('data-current');
+          next?.setAttribute('data-current', '');
+          current = next;
+        }
+      }
       const start = el.scrollLeft <= 1;
       const end = el.scrollWidth - el.clientWidth - el.scrollLeft <= 1;
       if (Math.abs(el.scrollLeft - target.current) < 1) target.current = null;
@@ -20,7 +33,7 @@ export default function GalleryRail({ label, children }) {
     }
     const observer = new ResizeObserver(() => { target.current = null; sync(); });
     observer.observe(el);
-    observer.observe(el.firstElementChild);
+    if (el.firstElementChild) observer.observe(el.firstElementChild);
     el.addEventListener('scroll', sync);
     sync();
     return () => { observer.disconnect(); el.removeEventListener('scroll', sync); };

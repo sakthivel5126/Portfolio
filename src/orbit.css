@@ -142,10 +142,14 @@
   --halo:color-mix(in srgb,var(--accent) 12%,transparent);
 }
 :root[data-theme] .text-button { border-radius:5px }
-:root[data-theme=dark] :is(button,.btn,.hero-linkedin,.icon-btn,.badge-open,.text-button,.resume-block a):not(:disabled,[aria-disabled=true]):is(:hover,:focus-visible,:active) {
-  box-shadow:inset 0 0 0 1px var(--accent),
+:root[data-theme=dark] :is(button,.btn,.hero-linkedin,.icon-btn,.badge-open,.text-button,.resume-block a):not(:disabled,[aria-disabled=true]) {
+  --pressed-halo:inset 0 0 0 1px var(--accent),
     0 0 8px color-mix(in srgb,var(--accent) 28%,transparent),
     0 0 calc(var(--spread) * 1.45) color-mix(in srgb,var(--accent) 38%,transparent);
+  &:is(:focus-visible,:active) { box-shadow:var(--pressed-halo) }
+  @media (hover:hover) and (pointer:fine) {
+    &:hover { box-shadow:var(--pressed-halo) }
+  }
 }
 :root[data-theme] :is(button,.btn,.hero-linkedin,.icon-btn,.badge-open,.text-button,.resume-block a):focus-visible {
   outline:2px solid var(--accent-hover);
@@ -183,6 +187,19 @@
     0 0 12px color-mix(in srgb,var(--accent) 16%,transparent),
     0 6px 30px color-mix(in srgb,var(--accent) 23%,transparent);
   --card-edge:color-mix(in srgb,var(--accent) 68%,var(--line));
+  @media (max-width:680px), (pointer:coarse) {
+    --card-glow:inset 0 0 0 1px var(--card-edge),
+      inset 0 0 32px color-mix(in srgb,var(--accent) 10%,transparent),
+      0 0 12px color-mix(in srgb,var(--accent) 28%,transparent);
+    &:active { transition-duration:.08s }
+  }
+  @media (max-width:680px) {
+    &:is(.gallery-track > [data-current] *) {
+      border-color:var(--panel-edge,var(--card-edge));
+      outline-color:var(--panel-edge,var(--accent));
+      box-shadow:var(--panel-raised,var(--card-glow));
+    }
+  }
   &:is(:focus-visible,:has(:focus-visible),:active) {
     border-color:var(--panel-edge,var(--card-edge));
     outline-color:var(--panel-edge,var(--accent));
@@ -195,4 +212,29 @@
       box-shadow:var(--panel-raised,var(--card-glow));
     }
   }
+}
+
+@media (max-width:680px), (pointer:coarse) {
+  :root[data-theme=light] {
+    --panel-shadow:0 2px 7px #10182812;
+    --panel-raised:0 2px 4px #10182810,0 7px 13px -4px #10182835;
+    --control-raised:0 3px 8px #10182821;
+  }
+  :root[data-theme=dark] .site :is(button,.btn,.hero-linkedin,.backtop,.icon-btn,.badge-open,.text-button,.resume-block a):not(:disabled) {
+    --spread:10px;
+  }
+}
+@media (max-width:680px) {
+  :is(#projects,#credentials) .gallery-track { padding-block:16px 18px }
+  :is(#projects,#credentials) .gallery-arrow { top:calc(16px + var(--card) / 2);width:44px;height:44px }
+  .gallery-arrow.previous { left:calc(var(--gutter) - 22px) }
+  .gallery-arrow.next { right:calc(var(--gutter) - 22px) }
+}
+@media (hover:none) {
+  .site :is(.btn,.hero-linkedin,.gallery-arrow,.project-card,.cert-image,.cert-image img,.project-art):hover {
+    scale:1;
+    transform:none;
+  }
+  .site .gallery-arrow:hover { transform:translateY(-50%) }
+  .site .gallery .cert-image:hover:not(:focus-visible) span { opacity:0 }
 }
