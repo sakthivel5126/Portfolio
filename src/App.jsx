@@ -220,8 +220,32 @@ return show?<button className="backtop" title="Back to top" aria-label="Back to 
 }
 function Header({theme,toggleTheme}) {
   const location=useLocation();const [menu,setMenu]=useState(false);const [active,setActive]=useState('home');const progress=useRef(null);
+  const header = useRef(null);
   useEffect(() => {
+    const bar = header.current;
+    const projects = document.querySelector('main:not(.subpage) #projects');
+    const heading = projects?.querySelector('.section-head');
+    let previous = window.scrollY;
+    const updateVisibility = () => {
+      if (!heading) {
+        bar.removeAttribute('data-tucked');
+        return;
+      }
+      const y = window.scrollY;
+      const delta = y - previous;
+      const top = heading.getBoundingClientRect().top;
+      const bottom = projects.getBoundingClientRect().bottom;
+      const edge = bar.offsetHeight;
+      // Give the heading and artwork room as they pass under the floating bar.
+      if (top > edge + 16 || bottom < edge || delta < -5) {
+        bar.removeAttribute('data-tucked');
+      } else if (delta > 5) {
+        bar.setAttribute('data-tucked','');
+      }
+      if (Math.abs(delta) > 5) previous = y;
+    };
     const update = () => {
+      updateVisibility();
       const max = document.documentElement.scrollHeight - window.innerHeight;
       if(progress.current) progress.current.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0) + ')';
       const targets = document.querySelectorAll('main section[id]');
@@ -269,7 +293,7 @@ function Header({theme,toggleTheme}) {
     };
   }, [menu]);
 
-  return <header className="nav-shell">
+  return <header ref={header} className="nav-shell">
     <div className="nav-wrap">
       <Link className="wordmark" to="/#home">Sakthi's Portfolio</Link>
       <div className="nav-controls">
