@@ -73,7 +73,7 @@
   outline-color:color-mix(in srgb,var(--cover-tone) 70%,#fff);
   box-shadow:0 5px 20px color-mix(in srgb,var(--cover-tone) 25%,transparent);
 }
-[data-theme=dark] .education-roadmap::before,
+[data-theme=dark] .education-step:not(:last-child)::before,
 [data-theme=dark] .timeline-item:not(:last-child)::after {
   background:linear-gradient(125deg,#506dbf,#a5b4fc,#5483be);
   box-shadow:0 0 9px #818cf877;

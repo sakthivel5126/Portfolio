@@ -49,8 +49,8 @@
     animation:mark .85s var(--settle) calc(var(--enter-delay) + .13s) backwards;
   }
   .skill-card[data-reveal="shown"] .tags { animation:lift-in .78s var(--settle) calc(var(--enter-delay) + .12s) backwards }
-  .education-roadmap:has([data-reveal="shown"])::before {
-    transform-origin:top left; animation:draw-across 1.35s var(--settle) .12s backwards;
+  .education-step[data-reveal="shown"]:not(:last-child)::before {
+    transform-origin:top left; animation:draw-across .95s var(--settle) calc(var(--enter-delay) + .3s) backwards;
   }
   .timeline-item[data-reveal="shown"]::after {
     transform-origin:top; animation:draw-down 1.08s var(--settle) calc(var(--enter-delay) + .16s) backwards;
@@ -74,7 +74,7 @@
   .subpage .project-grid > div[data-reveal="shown"],.gallery-track > div[data-reveal="shown"] { animation-name:focus-in }
 }
 @media (prefers-reduced-motion:no-preference) and (max-width:760px) {
-  .education-roadmap:has([data-reveal="shown"])::before { animation-name:draw-down }
+  .education-step[data-reveal="shown"]:not(:last-child)::before { animation-name:draw-down }
 }
 @media (prefers-reduced-motion:no-preference) and (hover:hover) and (pointer:fine) {
   .skill-card:hover .skill-icon,.coding-card:hover .coding-top>svg { rotate:-6deg; scale:1.08 }
