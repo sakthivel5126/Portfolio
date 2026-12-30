@@ -1,4 +1,3 @@
-import { CloudRain, Sprout, Scale, Utensils, Droplets, NotebookPen, Users, Cpu, CalendarDays, CalendarCheck, CodeXml, Briefcase, Store } from 'lucide-react';
 import { useEffect, useRef, useState, lazy, Suspense } from 'react';
 import { Link, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, ArrowUpRight, Award, BookOpen, BriefcaseBusiness, Check, Code2, Database, Download, ExternalLink, GraduationCap, Globe2, Layers3, Mail, Menu, Moon, Search, Sun, Terminal, X, Zap } from 'lucide-react';
@@ -29,22 +28,6 @@ const sections = [
 ];
 const resumePath = profile.resumePaths[0];
 const projectCategories = {1:'AI / IoT',2:'Salesforce',3:'AI / ML',4:'Web',5:'AI / ML',6:'Mobile',7:'Web',8:'Web',9:'Web',10:'Web',11:'Web',12:'Web',13:'Desktop'};
-const projectVisuals = {
-  12:{color:'#425ea1',title:'CareerAI',metric:'Skills',caption:'career planning',tags:['Goals','Resume','Jobs']},
-  13:{color:'#34785b',title:'Direct Market',metric:'Orders',caption:'farm produce',tags:['Stock','Prices','Sales']},
-  1:{ color:'#146c78', icon:'rain', title:'Harvesting advisor', metric:'784', caption:'districts covered', tags:['Rainfall','Tank monitoring','Recommendations'] },
-  2:{ color:'#4867bc', icon:'orders', title:'Order management', metric:'CRM', caption:'centralised workflows', tags:['Inventory','Approvals','Deliveries'] },
-  3:{ color:'#7250aa', icon:'legal', title:'Document assistant', metric:'35,892', caption:'legal sections indexed', tags:['Extract','Review','Export'] },
-  4:{ color:'#b25538', icon:'food', title:'Food ordering', metric:'Web', caption:'ordering experience', tags:['Browse','Select','Order'] },
-  5:{ color:'#268276', icon:'water', title:'Water quality analysis', metric:'WQI', caption:'quality classification', tags:['Sample','Predict','Treat'] },
-  6:{ color:'#4076a5', icon:'notes', title:'Notes app', metric:'Cloud', caption:'Firestore storage', tags:['Create','View','Save'] },
-  7:{ color:'#8b6743', icon:'clubs', title:'Campus events', metric:'KEC', caption:'clubs & cells', tags:['Events','Coordinator','Student'] },
-  8:{ color:'#526c98', icon:'memory', title:'Memory allocation', metric:'OS', caption:'allocation simulation', tags:['Blocks','Requests','Fragmentation'] },
-  10:{ color:'#277a73', title:'Employee leave management', metric:'HR', caption:'policy and approval workflows', tags:['Balance','Eligibility','Review'] },
-  11:{ color:'#4c65bd', title:'Placement preparation', metric:'DSA', caption:'study and practice', tags:['Practice','Revision','Progress'] },
-  9:{ color:'#9c6c46', icon:'hotel', title:'Table booking', metric:'Web', caption:'restaurant interface', tags:['Menu','Booking','Register'] },
-};
-
 const skillGroups = [...skillCategories.slice(0,2), {id:'backend',title:'Backend Development',skills:[{name:'Node.js'},{name:'Express.js'},{name:'REST APIs'}]}, ...skillCategories.slice(2)];
 const social = [
   {label:'GitHub',href:profile.links.github,icon:Github},
@@ -72,22 +55,19 @@ function Modal({title,children,onClose,wide=false}) {
   </dialog>;
 }
 
-function ProjectVisual({project}) {
-  const v=projectVisuals[project.id]||{color:'#526c98',title:project.title,metric:'Project',caption:'',tags:[]};
-  return project.image?<div className="project-picture"><img src={project.image} loading="lazy" alt={project.title+' application screenshot'}/></div>:
-    <div className="project-visual" style={{'--project-color':v.color}} aria-label={project.title+' project concept illustration'}>
-      <div className="visual-window"><div className="visual-chrome"><i/><i/><i/><small>{v.title}</small></div><div className="visual-body"><div><span>{v.caption}</span><strong>{v.metric}</strong><span className="visual-mini">PROJECT OVERVIEW</span></div><div className="mini-chart"><span style={{height:'35%'}}/><span style={{height:'62%'}}/><span style={{height:'46%'}}/><span style={{height:'82%'}}/><span style={{height:'66%'}}/></div></div><div className="visual-tags">{v.tags.map(tag=><span key={tag}>{tag}</span>)}</div></div><span className="illustration-label">Project illustration</span>
-    </div>;
+function ProjectVisual({project, detail=false}) {
+  return <img className={detail ? 'case-art' : 'project-art'}
+    src={project.image} alt={project.imageAlt} width="800" height="1000"
+    loading={detail ? 'eager' : 'lazy'} decoding="async" draggable={false} />;
 }
-const coverIcons=[CloudRain,Sprout,Scale,Utensils,Droplets,NotebookPen,Users,Cpu,CalendarDays,CalendarCheck,CodeXml,Briefcase,Store];
+
 function ProjectCard({project,onOpen,compact}) {
-  const Icon=coverIcons[project.id-1] || CodeXml;
   return <article className="project-card">
-    {compact && !project.image ?
-      <button className="cover" style={{'--tone':projectVisuals[project.id].color}} onClick={()=>onOpen(project)} aria-label={'Open '+project.title}>
-        <span className="cover-badge">{projectCategories[project.id]}</span>
-        <span className="glass-symbol"><Icon strokeWidth={1.45}/></span>
-      </button> : <ProjectVisual project={project}/>}
+    <button type="button" className="cover" onClick={()=>onOpen(project)}
+      aria-label={'View case study for '+project.title}>
+      <ProjectVisual project={project}/>
+      {compact && <span className="cover-badge">{projectCategories[project.id]}</span>}
+    </button>
     <div className="project-content"><div className="project-category">{projectCategories[project.id]}</div><h3>{project.title}</h3><p>{project.description}</p><div className="tags">{project.tech.slice(0,5).map(t=><span key={t}>{t}</span>)}</div><div className="row project-actions"><button className="text-button" onClick={()=>onOpen(project)}>Case study <ArrowUpRight size={16}/></button>{project.github&&<a href={project.github} target="_blank" rel="noreferrer" className="icon-btn" aria-label={'GitHub repository for '+project.title}><Github size={19}/></a>}{project.demo&&<a href={project.demo} target="_blank" rel="noreferrer" className="text-button" aria-label={'Live demo for '+project.title}>Live demo <ExternalLink size={15}/></a>}</div></div>
   </article>;
 }
@@ -101,7 +81,7 @@ function ProjectGallery({all=false}) {
     <div className="filter-row" aria-label="Project filters">{categories.map(c=><button onClick={()=>setFilter(c)} className={filter===c?'selected':''} key={c}>{c}</button>)}</div>
     {all ? <div className="project-grid">{cards}</div> : <GalleryRail label="projects" key={filter}>{cards}</GalleryRail>}
     {!all&&<div className="center"><Link className="btn secondary" to="/projects">View all {projects.length} projects <ArrowRight size={17}/></Link></div>}
-    {selected&&<Modal title={selected.title} onClose={()=>setSelected(null)} wide><ProjectVisual project={selected}/><p className="case-intro">{selected.description}</p><h3>What it does</h3><ul className="detail-list">{selected.details.map(d=><li key={d}><Check size={17}/>{d}</li>)}</ul><h3>Technologies used</h3><div className="tags case-tags">{selected.tech.map(t=><span key={t}>{t}</span>)}</div><div className="row">{selected.github&&<a className="btn primary" href={selected.github} target="_blank" rel="noreferrer"><Github size={18}/> Source code <ArrowUpRight size={16}/></a>}{selected.demo&&<a className="btn secondary" href={selected.demo} target="_blank" rel="noreferrer">Live demo <ArrowUpRight size={16}/></a>}</div></Modal>}
+    {selected&&<Modal title={selected.title} onClose={()=>setSelected(null)} wide><ProjectVisual project={selected} detail/><p className="case-intro">{selected.description}</p><h3>What it does</h3><ul className="detail-list">{selected.details.map(d=><li key={d}><Check size={17}/>{d}</li>)}</ul><h3>Technologies used</h3><div className="tags case-tags">{selected.tech.map(t=><span key={t}>{t}</span>)}</div><div className="row">{selected.github&&<a className="btn primary" href={selected.github} target="_blank" rel="noreferrer"><Github size={18}/> Source code <ArrowUpRight size={16}/></a>}{selected.demo&&<a className="btn secondary" href={selected.demo} target="_blank" rel="noreferrer">Live demo <ArrowUpRight size={16}/></a>}</div></Modal>}
   </>;
 }
 

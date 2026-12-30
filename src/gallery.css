@@ -64,14 +64,31 @@
 .gallery .project-content{padding:20px 0 0;width:100%}
 .gallery .project-content p{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .gallery .project-actions{margin-top:14px;padding-top:8px;gap:6px}
-.gallery .cover{
-  display:grid;place-items:center;border:0;
-  background:radial-gradient(ellipse at 50% 72%,#ffffff65,transparent 43%),
-    radial-gradient(ellipse at 45% 42%,color-mix(in srgb,var(--tone),white 27%),var(--tone) 42%,#081128 100%);
+.project-card .cover {
+  position:relative;
+  display:block;
+  flex:none;
+  width:100%;
+  overflow:hidden;
+  padding:0;
+  border:0;
+  background:var(--elevated);
+  aspect-ratio:4/5;
 }
-.gallery .cover:after{
-  content:"";position:absolute;inset:73% 0 0;background:linear-gradient(#ffffff12,#06132966);
-  mask-image:linear-gradient(transparent,#000 24%);
+.project-card .cover:focus-visible { outline:3px solid white; outline-offset:-6px }
+.project-art { display:block; width:100%; height:100%; object-fit:cover }
+.case-art {
+  display:block;
+  width:min(100%, 360px, 42dvh);
+  height:auto;
+  object-fit:contain;
+  margin:0 auto 24px;
+  border-radius:18px;
+  box-shadow:var(--shadow);
+}
+@media (prefers-reduced-motion:no-preference) {
+  .project-art { transition:transform .65s var(--settle) }
+  .cover:is(:hover,:focus-visible) .project-art { transform:scale(1.045) }
 }
 .gallery .cover-badge{
   position:absolute;left:5.4%;top:4.3%;z-index:1;
@@ -80,16 +97,6 @@
   white-space:nowrap;text-overflow:ellipsis;overflow:hidden;
 }
 .gallery .cert-image .cover-badge{background:var(--elevated);color:var(--text)}
-.gallery .glass-symbol{
-  display:grid;place-items:center;width:54%;aspect-ratio:1;
-  background:linear-gradient(130deg,#fff9,#ffffff13 50%,#ffffff50);
-  border-radius:26%;border:2px solid #ffffffb0;
-  box-shadow:inset 3px 3px 12px #fffc,inset -8px -10px 19px #0003,7px 10px 0 var(--tone),8px 12px 1px #ffffff88,12px 48px 38px #06112777;
-  transform:perspective(700px) rotateY(-24deg) rotateX(13deg) rotateZ(-9deg);
-  transition:transform .65s cubic-bezier(.18,.8,.22,1);
-}
-.glass-symbol svg{color:white;width:60%;height:60%;filter:drop-shadow(1px 4px 3px #07133366)}
-.gallery .cover:is(:hover,:focus-visible) .glass-symbol{transform:perspective(700px) rotateY(5deg) translateY(-5%) scale(1.06)}
 .gallery :is(.cover,.cert-image):hover{transform:translateY(-5px);box-shadow:var(--shadow-large)}
 .site main:not(.subpage) :is(#credentials,#projects) .wrap{width:min(75.5vw,1445px)}
 @media(max-width:1050px){

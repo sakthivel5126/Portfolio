@@ -12,7 +12,8 @@ export const projects = [
     tech: ['React', 'JavaScript', 'Machine Learning', 'ESP32', 'Express.js', 'MongoDB'],
     github: 'https://github.com/sakthivel5126/Rainwater-advisory-system-',
     demo: 'https://rainwise-sv.vercel.app',
-    image: null,
+    image: '/project-covers/rainwise.webp',
+    imageAlt: 'Rainwater from a house roof flowing into a clear storage tank',
   },
   {
     id: 2,
@@ -27,7 +28,8 @@ export const projects = [
     tech: ['Salesforce', 'Apex', 'Flows', 'CRM', 'Reports & Dashboards'],
     github: 'https://github.com/sakthivel5126/SalesForce_project',
     demo: null,
-    image: null,
+    image: '/project-covers/agriedge.webp',
+    imageAlt: 'A produce delivery truck beside an order checklist',
   },
   {
     id: 3,
@@ -42,7 +44,8 @@ export const projects = [
     tech: ['React', 'Tailwind CSS', 'FastAPI', 'Express.js', 'Qwen', 'MongoDB'],
     github: 'https://github.com/sakthivel5126/leagal_AI',
     demo: 'https://legalai-sv.vercel.app',
-    image: null,
+    image: '/project-covers/legal-ai.webp',
+    imageAlt: 'Brass scales and a magnifier over a sealed document',
   },
   {
     id: 4,
@@ -57,7 +60,8 @@ export const projects = [
     tech: ['JavaScript', 'Web Development', 'UI Design'],
     github: 'https://github.com/sakthivel5126/food_application',
     demo: 'https://foodhub-sv.vercel.app',
-    image: null,
+    image: '/project-covers/food-ordering.webp',
+    imageAlt: 'A red delivery scooter and a takeaway bag',
   },
   {
     id: 5,
@@ -72,7 +76,8 @@ export const projects = [
     tech: ['Python', 'Pandas', 'Scikit-learn', 'Matplotlib', 'Seaborn'],
     github: 'https://github.com/sakthivel5126/Waster-water-Analysis-System-',
     demo: 'https://aquasense-sv.vercel.app',
-    image: null,
+    image: '/project-covers/wastewater.webp',
+    imageAlt: 'A filtration column separating cloudy and clear water',
   },
   {
     id: 6,
@@ -87,7 +92,8 @@ export const projects = [
     tech: ['Flutter', 'Dart', 'Firebase', 'Firestore'],
     github: 'https://github.com/sakthivel5126/NOTES-APP_NON-FORMAL',
     demo: null,
-    image: null,
+    image: '/project-covers/notes.webp',
+    imageAlt: 'A phone with a yellow sticky note and pencil',
   },
   {
     id: 7,
@@ -102,7 +108,8 @@ export const projects = [
     tech: ['HTML', 'CSS', 'JavaScript', 'SQL'],
     github: 'https://github.com/sakthivel5126/KEC-CLUBS_AND_CELLS',
     demo: 'https://kecclubs-sv.onrender.com',
-    image: null,
+    image: '/project-covers/kec-clubs.webp',
+    imageAlt: 'A stage with a microphone, camera and guitar',
   },
   {
     id: 8,
@@ -117,7 +124,8 @@ export const projects = [
     tech: ['JavaScript', 'Operating Systems', 'Memory Allocation'],
     github: 'https://github.com/sakthivel5126/Project-in-Os',
     demo: 'https://osmemory-sv.vercel.app',
-    image: null,
+    image: '/project-covers/os-memory.webp',
+    imageAlt: 'A glowing cloud over a grid of memory blocks',
   },
   {
     id: 9,
@@ -132,7 +140,8 @@ export const projects = [
     tech: ['HTML', 'CSS', 'Website Development'],
     github: 'https://github.com/sakthivel5126/Project.1',
     demo: null,
-    image: null,
+    image: '/project-covers/table-booking.webp',
+    imageAlt: 'A candlelit restaurant table set for two',
   },
   {
     id: 10,
@@ -146,7 +155,8 @@ export const projects = [
     tech: ['Python', 'Streamlit', 'SQLite', 'LangGraph', 'Groq'],
     github: 'https://github.com/sakthivel5126/Leave-Desk',
     demo: 'https://leavedesk-sv.onrender.com',
-    image: null,
+    image: '/project-covers/leave-desk.webp',
+    imageAlt: 'A desk calendar with a green approval mark',
   },
   {
     id: 11,
@@ -160,7 +170,8 @@ export const projects = [
     tech: ['React', 'JavaScript', 'Vercel', 'Google Sign-In'],
     github: 'https://github.com/sakthivel5126/Prep-1000',
     demo: null,
-    image: null,
+    image: '/project-covers/prep-1000.webp',
+    imageAlt: 'A laptop with a graduation cap on a stack of textbooks',
   },
   {
     "id": 12,
@@ -178,7 +189,8 @@ export const projects = [
     ],
     "github": "https://github.com/sakthivel5126/Career_Enhancement_System",
     "demo": "https://careerai-sv.vercel.app",
-    "image": null
+    image: '/project-covers/career-ai.webp',
+    imageAlt: 'A briefcase beneath a glass staircase leading to a star'
   },
   {
     "id": 13,
@@ -196,6 +208,7 @@ export const projects = [
     ],
     "github": "https://github.com/sakthivel5126/DirectMarketApp",
     "demo": null,
-    "image": null
+    image: '/project-covers/direct-market.webp',
+    imageAlt: 'A farmers market stall with fresh fruit and vegetables'
   },
 ];
