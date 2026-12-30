@@ -17,8 +17,11 @@ export default function GalleryRail({ label, children }) {
       // The phone layout snaps a single, equally spaced slide to the center.
       const first = el.firstElementChild;
       if (first) {
-        const stride = parseFloat(getComputedStyle(first).width) + parseFloat(getComputedStyle(el).columnGap);
-        const index = Math.round(el.scrollLeft / stride);
+        const gap = parseFloat(getComputedStyle(el).columnGap) || 0;
+        const stride = parseFloat(getComputedStyle(first).width) + gap;
+        // Clamp overscroll (including iOS rubber-banding) and handle a hidden rail.
+        const left = Math.max(0, Math.min(el.scrollLeft, el.scrollWidth - el.clientWidth));
+        const index = stride > 0 ? Math.round(left / stride) : 0;
         const next = el.children[Math.max(0, Math.min(index, el.children.length - 1))];
         if (next !== current) {
           current?.removeAttribute('data-current');
@@ -28,20 +31,27 @@ export default function GalleryRail({ label, children }) {
       }
       const start = el.scrollLeft <= 1;
       const end = el.scrollWidth - el.clientWidth - el.scrollLeft <= 1;
-      if (Math.abs(el.scrollLeft - target.current) < 1) target.current = null;
+      if (target.current !== null && Math.abs(el.scrollLeft - target.current) < 1) target.current = null;
       setEdges(old => old.start === start && old.end === end ? old : { start, end });
     }
     const observer = new ResizeObserver(() => { target.current = null; sync(); });
     observer.observe(el);
     if (el.firstElementChild) observer.observe(el.firstElementChild);
-    el.addEventListener('scroll', sync);
+    el.addEventListener('scroll', sync, { passive: true });
     sync();
-    return () => { observer.disconnect(); el.removeEventListener('scroll', sync); };
+    return () => {
+      observer.disconnect();
+      el.removeEventListener('scroll', sync);
+      current?.removeAttribute('data-current');
+    };
   }, []);
 
   function move(delta) {
     const el = rail.current;
-    const step = el.firstElementChild.offsetWidth + parseFloat(getComputedStyle(el).columnGap);
+    const first = el.firstElementChild;
+    if (!first) return;
+    const step = parseFloat(getComputedStyle(first).width) + (parseFloat(getComputedStyle(el).columnGap) || 0);
+    if (!(step > 0)) return;
     const index = Math.round((target.current ?? el.scrollLeft) / step);
     const left = Math.max(0, Math.min(el.scrollWidth - el.clientWidth, (index + delta) * step));
     target.current = left;
@@ -91,3 +101,4 @@ export default function GalleryRail({ label, children }) {
     </>}
   </div>;
 }
+

@@ -193,13 +193,6 @@
       0 0 12px color-mix(in srgb,var(--accent) 28%,transparent);
     &:active { transition-duration:.08s }
   }
-  @media (max-width:680px) {
-    &:is(.gallery-track > [data-current] *) {
-      border-color:var(--panel-edge,var(--card-edge));
-      outline-color:var(--panel-edge,var(--accent));
-      box-shadow:var(--panel-raised,var(--card-glow));
-    }
-  }
   &:is(:focus-visible,:has(:focus-visible),:active) {
     border-color:var(--panel-edge,var(--card-edge));
     outline-color:var(--panel-edge,var(--accent));
@@ -237,4 +230,51 @@
   }
   .site .gallery-arrow:hover { transform:translateY(-50%) }
   .site .gallery .cert-image:hover:not(:focus-visible) span { opacity:0 }
+}
+
+
+/* Touch feedback must not depend on a mouse hover. */
+@media (hover:none), (pointer:coarse) {
+  :root[data-theme] .site :is(
+    .coding-card,.bento,.id-card,.skill-card,.education-card,.timeline-card,
+    .credential-badge,.resume-block,.contact-layout,.certificate-grid .cert-card,
+    #projects .project-card,.gallery .cert-image
+  ):is(:active,:focus-visible,:has(:focus-visible)) {
+    border-color:var(--card-edge);
+    box-shadow:var(--card-glow);
+  }
+}
+
+/* On phones, only the centered slide gets the persistent glow.
+   Use flat selectors so the effect works in mobile browsers without CSS nesting. */
+@media (max-width:680px) {
+  :is(#projects,#credentials) .gallery-track { padding-block:24px 24px }
+  :is(#projects,#credentials) .gallery-arrow { top:calc(24px + var(--card) / 2) }
+  :root[data-theme] .site #projects .gallery-track > [data-current] .project-card,
+  :root[data-theme] .site #credentials .gallery-track > [data-current] .cert-image {
+    --active-glow:var(--accent);
+    border-color:color-mix(in srgb,var(--active-glow) 75%,var(--line));
+    outline-color:color-mix(in srgb,var(--active-glow) 75%,var(--line));
+    box-shadow:0 0 0 1px color-mix(in srgb,var(--active-glow) 55%,transparent),
+      0 0 8px color-mix(in srgb,var(--active-glow) 36%,transparent),
+      0 4px 18px color-mix(in srgb,var(--active-glow) 30%,transparent);
+  }
+  :root[data-theme=dark] .site #projects .gallery-track > [data-current] .project-card {
+    --active-glow:var(--cover-tone,var(--accent));
+  }
+  :root[data-theme=light] .site :is(#projects,#credentials) .gallery-track > [data-current] :is(.project-card,.cert-image) {
+    --active-glow:color-mix(in srgb,var(--accent) 72%,#b9895c);
+  }
+  :root[data-theme] .site #credentials .gallery-track > [data-current] .cert-image span { opacity:1 }
+}
+@media (max-width:680px) and (hover:none) {
+  /* Mobile Safari can retain :hover after a tap; don't leave a second slide lit. */
+  :root[data-theme=dark] .site #projects .gallery-track > :not([data-current]) .project-card:hover:not(:active,:has(:focus-visible)) {
+    outline-color:#95a9ed42;
+    box-shadow:none;
+  }
+  :root[data-theme=dark] .site #credentials .gallery-track > :not([data-current]) .cert-image:hover:not(:active,:focus-visible) {
+    border-color:#9bb9ff40;
+    box-shadow:inset 0 1px #ffffff0d;
+  }
 }
