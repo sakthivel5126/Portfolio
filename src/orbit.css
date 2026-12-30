@@ -93,52 +93,59 @@
 }
 [data-sky=sunset] .gallery .cert-card {background:none}
 
-/* Warm reflections on pale surfaces, sky-colored halos at night. */
-:root[data-theme=dark] {
-  --glow:var(--accent);
-  --glow-edge:var(--accent);
-}
+/* Day and sunrise use neutral, downward shadows. Night keeps its accent halo. */
 :root[data-theme=light] {
-  --glow:rgb(194 99 69 / .64);
-  --glow-edge:#bc745e;
-}
-:root[data-sky=sunrise] {
-  --glow:rgb(224 122 51 / .68);
-  --glow-edge:#bf7039;
+  --control-shadow:0 1px 2px #1018280d,0 3px 7px #1018280b;
+  --control-raised:0 2px 4px #10182810,0 6px 14px #1018281a;
+  --panel-shadow:0 1px 3px #1018280a,0 5px 14px -4px #10182819;
+  --panel-raised:0 3px 6px -2px #10182812,0 12px 24px -8px #1018282e;
+  --panel-edge:#c9cdd4;
 }
 [data-theme=light] .education-step:not(:last-child)::before,
 [data-theme=light] .timeline-item:not(:last-child)::after {
-  background:linear-gradient(125deg,var(--glow-edge),#efb18b,var(--glow-edge));
-  box-shadow:0 0 8px color-mix(in srgb,var(--glow) 45%,transparent);
+  background:#cbd0d7;
+  box-shadow:0 1px 2px #10182812;
 }
 [data-theme=light] :is(.education-marker,.timeline-dot) {
   background:var(--surface);
-  border-color:color-mix(in srgb,var(--glow-edge) 55%,var(--surface));
-  box-shadow:0 0 15px color-mix(in srgb,var(--glow) 36%,transparent);
+  border-color:#e3e6eb;
+  box-shadow:var(--control-shadow);
+}
+
+:root[data-theme=light] :is(button,.btn,.hero-linkedin,.icon-btn,.badge-open,.text-button,.resume-block a):not(:disabled,[aria-disabled=true]) {
+  box-shadow:var(--control-shadow);
+  &:is(:focus-visible,:active) { box-shadow:var(--control-raised) }
+  @media (hover:hover) and (pointer:fine) {
+    &:hover { box-shadow:var(--control-raised) }
+  }
+  &:is(.text-button,.badge-open,.command-items button,.cover,.cert-image) {
+    --control-shadow:0 1px 3px #1018280d;
+    --control-raised:0 2px 6px #10182816;
+  }
 }
 
 /* Keep compact controls quieter than primary actions. */
-:root[data-theme] :is(button,.btn,.hero-linkedin,.icon-btn,.badge-open,.text-button,.resume-block a):not(:disabled,[aria-disabled=true]) {
-  --halo:color-mix(in srgb,var(--glow) 17%,transparent);
-  --rim:color-mix(in srgb,var(--glow) 26%,transparent);
+:root[data-theme=dark] :is(button,.btn,.hero-linkedin,.icon-btn,.badge-open,.text-button,.resume-block a):not(:disabled,[aria-disabled=true]) {
+  --halo:color-mix(in srgb,var(--accent) 17%,transparent);
+  --rim:color-mix(in srgb,var(--accent) 26%,transparent);
   --spread:12px;
   box-shadow:inset 0 0 0 1px var(--rim),0 0 var(--spread) var(--halo);
 }
-:root[data-theme] :is(.btn,.hero-linkedin,.backtop,.resume-block button,.form-panel button[type=submit]):not(:disabled) {
+:root[data-theme=dark] :is(.btn,.hero-linkedin,.backtop,.resume-block button,.form-panel button[type=submit]):not(:disabled) {
   --spread:22px;
-  --halo:color-mix(in srgb,var(--glow) 26%,transparent);
-  --rim:color-mix(in srgb,var(--glow) 44%,transparent);
+  --halo:color-mix(in srgb,var(--accent) 26%,transparent);
+  --rim:color-mix(in srgb,var(--accent) 44%,transparent);
 }
-:root[data-theme] :is(.text-button,.badge-open,.command-items button,.cover,.cert-image,#summits button):not(:disabled) {
+:root[data-theme=dark] :is(.text-button,.badge-open,.command-items button,.cover,.cert-image,#summits button):not(:disabled) {
   --spread:9px;
   --rim:transparent;
-  --halo:color-mix(in srgb,var(--glow) 12%,transparent);
+  --halo:color-mix(in srgb,var(--accent) 12%,transparent);
 }
 :root[data-theme] .text-button { border-radius:5px }
-:root[data-theme] :is(button,.btn,.hero-linkedin,.icon-btn,.badge-open,.text-button,.resume-block a):not(:disabled,[aria-disabled=true]):is(:hover,:focus-visible,:active) {
-  box-shadow:inset 0 0 0 1px var(--glow-edge),
-    0 0 8px color-mix(in srgb,var(--glow) 28%,transparent),
-    0 0 calc(var(--spread) * 1.45) color-mix(in srgb,var(--glow) 38%,transparent);
+:root[data-theme=dark] :is(button,.btn,.hero-linkedin,.icon-btn,.badge-open,.text-button,.resume-block a):not(:disabled,[aria-disabled=true]):is(:hover,:focus-visible,:active) {
+  box-shadow:inset 0 0 0 1px var(--accent),
+    0 0 8px color-mix(in srgb,var(--accent) 28%,transparent),
+    0 0 calc(var(--spread) * 1.45) color-mix(in srgb,var(--accent) 38%,transparent);
 }
 :root[data-theme] :is(button,.btn,.hero-linkedin,.icon-btn,.badge-open,.text-button,.resume-block a):focus-visible {
   outline:2px solid var(--accent-hover);
@@ -169,22 +176,23 @@
   @media (prefers-reduced-motion:no-preference) {
     transition:box-shadow .34s ease,border-color .3s,outline-color .3s,transform .3s;
   }
+  &:is([data-theme=light] *) { box-shadow:var(--panel-shadow) }
   --card-glow:
-    inset 0 0 0 1px color-mix(in srgb,var(--glow) 46%,transparent),
-    inset 0 0 65px color-mix(in srgb,var(--glow) 13%,transparent),
-    0 0 12px color-mix(in srgb,var(--glow) 16%,transparent),
-    0 6px 30px color-mix(in srgb,var(--glow) 23%,transparent);
-  --card-edge:color-mix(in srgb,var(--glow-edge) 68%,var(--line));
+    inset 0 0 0 1px color-mix(in srgb,var(--accent) 46%,transparent),
+    inset 0 0 65px color-mix(in srgb,var(--accent) 13%,transparent),
+    0 0 12px color-mix(in srgb,var(--accent) 16%,transparent),
+    0 6px 30px color-mix(in srgb,var(--accent) 23%,transparent);
+  --card-edge:color-mix(in srgb,var(--accent) 68%,var(--line));
   &:is(:focus-visible,:has(:focus-visible),:active) {
-    border-color:var(--card-edge);
-    outline-color:var(--glow-edge);
-    box-shadow:var(--card-glow);
+    border-color:var(--panel-edge,var(--card-edge));
+    outline-color:var(--panel-edge,var(--accent));
+    box-shadow:var(--panel-raised,var(--card-glow));
   }
   @media (hover:hover) and (pointer:fine) {
     &:hover {
-      border-color:var(--card-edge);
-      outline-color:var(--glow-edge);
-      box-shadow:var(--card-glow);
+      border-color:var(--panel-edge,var(--card-edge));
+      outline-color:var(--panel-edge,var(--accent));
+      box-shadow:var(--panel-raised,var(--card-glow));
     }
   }
 }
